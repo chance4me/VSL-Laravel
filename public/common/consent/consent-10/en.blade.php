@@ -1,0 +1,58 @@
+<style>
+    .content-manager-step p {
+        color: #b7b3b3;
+        font-size: 14px;
+        line-height: 20px;
+        margin-bottom: 10px;
+    }
+    .content-manager-step .termsLine {
+        font-size: 11px;
+    }
+    .content-manager-step a {
+        color: #b7b3b3;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    .content-manager-step .continue_btn {
+        width: 285px;
+        height: 80px;
+        line-height: 77px;
+        font-size: 24px;
+    }
+</style>
+
+<input name="accept_terms_type" type="hidden" value="2">
+<input name="first_terms_accept" type="hidden" value="false">
+<input name="accept_terms" type="hidden" id="accept_terms" value="denied">
+<input name="consent_version" type="hidden" value="2">
+
+<div class="content-manager-step mt-2" style="display: none;">
+    <div class="consentSecond">
+        <h3 class="{{$titleClasses}}">
+            ❤️ We respect your privacy! Accept now to receive your free personalized reading! 😊
+        </h3>
+        <div class="row justify-content-center">
+            <div class="col-12 text-center mb-0">
+                <p class="{{$contentClasses}}">
+                    By agreeing to the <a href="{{$terms_link ?? 'javascript:void(0)'}}" target="_blank" class="text-decoration-none text-decoration-underline fw-bold">Terms and Conditions</a> and <a href="{{$privacy_link ?? 'javascript:void(0)'}}" target="_blank" class="text-decoration-none text-decoration-underline fw-bold">Privacy Policy</a> I confirm that I will receive my personalized reading and additional offers or updates from this website's partners.
+                </p>
+            </div>
+            
+            <div class="col-12 pt-20 text-center">
+                <ul class="list-unstyled list-inline mt-2 ms-0">
+                    <li class="list-inline-item">
+                        <a href="javascript:void(0);" class="{{$buttonClasses}} isAccept" data-value="accept">
+                            ACCEPT
+                        </a>
+                    </li>
+                    <li class="mt-3">
+                        <a href="javascript:void(0);" class="isAccept" data-value="denied">
+                            Don't Accept
+                        </a>
+                    </li>
+                    <span class="error termsError" style="display: none;">Please accept the Terms and Conditions and the Privacy Policy to receive your reading.</span>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

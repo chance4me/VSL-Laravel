@@ -1,0 +1,112 @@
+<div class="astrology-offerpage-cntpopup modal fade privacy-1" id="include_privacy_policy" tabindex="-1" aria-labelledby="exampleModalLabel" aria-modal="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-0 border-0">
+            <h5 class="modal-title text-center arial text-white fw-bold font-26" id="exampleModalLabel">POLITYKA PRYWATNOŚCI</h5>
+            <button type="button" class="btn-close p-0 rounded-0" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-body">
+                <style>
+                    table{
+                        border: 1px solid black;
+                        border-radius: 15px;
+                        border-color: black !important;
+                    }
+                    th{
+                        border: 1px solid black;
+                        border-radius: 15px;
+                    }
+                    td{
+                        border: 1px solid black;
+                        border-radius: 15px;
+                    }
+                    td span{
+                        border-bottom: 1px solid black
+                    }
+                </style>
+                <table class="table table-bordered mb-5 responsive">
+                    <thead>
+                    <tr>
+                        <th class="text-center" colspan="3">PODSTAWOWE INFORMACJE O PRZETWARZANIU TWOICH DANYCH OSOBOWYCH</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="align-middle"><span>Administrator danych</span></td>
+                        <td>
+                        Administratorem Twoich danych osobowych jest firma <b>AstroVeo B.V.</b> (<b>„AstroVeo”</b>, </b>„MY”</b> lub/i <b>„Nas”</b>) z adresem AstroVeo, Keizersgracht 520 H, 1017EK Amsterdam, oraz numerem identyfikacyjnym KvK 86478672.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="align-middle"><span>Cele</span></td>
+                        <td>
+                            AstroVeo gromadzi Twoje Dane Osobowe w następujących konkretnych celach:
+                            <br><br>
+
+                            1. Aby świadczyć nasze usługi i/lub <b>sprzedawać nasze produkty</b>, o które prosiłeś;
+                            <br><br>
+                            2. Gdy masz pytanie i <b>bezpośrednio</b> podałeś swoje Dane Osobowe w sekcji „Kontakt”;
+                            <br><br>
+                            3. Jeśli zdecydujesz, że chcesz otrzymywać nasze <b>elektroniczne biuletyny i/lub promocyjne e-maile dotyczące produktów, wydarzeń, aktualności</b> i usług oferowanych przez AstroVeo.
+                            <br><br>
+                            Informacje gromadzone przez AstroVeo oraz sposób ich wykorzystania i przetwarzania zależą od tego, w jaki sposób i jak korzystasz z naszej Strony Internetowej, usług i produktów.
+                            <br>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="align-middle"><span>Dane osobiste</span></td>
+                        <td>
+                        Dane osobowe, które gromadzimy to Twoje imię i nazwisko, data urodzenia, adres e-mail, kraj zamieszkania, płeć, horoskop i zainteresowanie uzyskaniem odczytu horoskopu. Dodatkowo i tylko wtedy, gdy chcesz kupić określone produkty i/lub usługi, Twoje dane bankowe
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="align-middle"><span>Odbiorcy</span></td>
+                        <td>
+                            - Dostawcy usług i partnerzy biznesowi. Na przykład, aby świadczyć nasze usługi, Twoje Dane Osobowe otrzymają profesjonalni jasnowidze, znawcy tarota i eksperci od horoskopów współpracujący z AstroVeo, którzy przestrzegają wszystkich obowiązków związanych z ochroną danych i poufnością.
+                            <br><br>
+
+                            - Siły bezpieczeństwa, sędziowie i sądy, podmioty regulacyjne, władze rządowe lub inne kompetentne strony trzecie.
+                            <br><br>
+
+                            - Stronom trzecim tylko wtedy, gdy jest to absolutnie konieczne ze względu na wymogi prawne i/lub stronom trzecim, jeśli wyraziłeś zgodę na przesłanie im swoich Danych osobowych w celu otrzymywania ofert od zewnętrznych dostawców za pośrednictwem poczty elektronicznej i SMS-ów do następujących dostawców: Najlepsze wybory. Aby uniknąć wątpliwości, AstroVeo informuje Cię, że podjęło wszelkie niezbędne środki prawne w odniesieniu do tych osób trzecich, aby zachować zgodność z obowiązującymi przepisami o ochronie danych, na przykład poprzez podpisanie odpowiednich Umów o ochronie danych.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="align-middle"><span>Podstawa prawna </span></td>
+                        <td>
+                            1. Kiedy zakupisz jeden z naszych produktów lub skorzystasz z jednej z naszych usług, AstroVeo będzie mogła przetwarzać Twoje Dane Osobowe, ponieważ będzie istniała relacja handlowa dotycząca zakupu lub świadczenia usług pomiędzy Tobą a AstroVeo. Zgodnie z Twoją wiedzą, niniejsze stosunki handlowe będą regulowane przez nasz Regulamin. Dlatego AstroVeo zaleca uważne przeczytanie naszej Rozszerzonej Polityki Prywatności, a także naszego Regulaminu, aby w pełni zrozumieć niniejszą Podstawę Prawną.
+                            <br><br>
+                            2. Jeśli zdecydujesz się na otrzymywanie naszych biuletynów i/lub promocyjnych e-maili dotyczących produktów, wydarzeń, aktualności i usług i/lub będziesz mógł przekazywać swoje dane stronom trzecim, AstroVeo będzie przetwarzać Twoje Dane Osobowe na podstawie zgody, które nam dobrowolnie dałeś.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="align-middle"><span>Prawa</span></td>
+                        <td>
+                            W każdej chwili możesz skorzystać z następujących praw związanych z przetwarzaniem Twoich Danych Osobowych, m.in.:
+                            <br><br>
+                            - Prawa dostępu.<br>
+                            - Prawa do sprostowania.<br>
+                            - Prawa do usunięcia danych (lub prawa do bycia zapomnianym).<br>
+                            - Prawa do sprzeciwu.<br>
+                            - Prawa do ograniczenia przetwarzania<br><br>
+
+                            Aby skorzystać z powyższych praw, możesz skontaktować się z AstroVeo pod adresem e-mail <a class="montserrat fw-bold text-black text-decoration-none" href="mailto:dpo@mg.astrosanktuarium.com">dpo@mg.astrosanktuarium.com</a>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="align-middle"><span>Więcej informacji</span></td>
+                        <td>AstroVeo zdecydowanie zaleca odwiedzenie podstrony <a href="javascript:void(0);" class="montserrat fw-bold text-decoration-none" id="privacy-2">Polityka Prywatności</a> w celu zapoznania się z naszą rozszerzoną Polityką Prywatności. </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                Ostatnia aktualizacja: {{ print_dynamic_variable('updated_date') }}
+
+                <script type="text/javascript">
+                    $('#privacy-2').on('click',function(){
+                        $('.privacy-1').modal('hide');
+                        $('.privacy-2').modal('show');
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>

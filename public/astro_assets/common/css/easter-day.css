@@ -1,0 +1,23 @@
+html{position: relative;}
+html::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100%;
+    background: url(../images/header.png) no-repeat;
+    height: 100%;
+    z-index: -1;
+    background-size: contain;
+}
+html::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: url(../images/footer.png) no-repeat;
+    height: 500px;
+    top: auto;
+    z-index: -1;
+    background-size: 100%;
+    background-position: center bottom;
+}

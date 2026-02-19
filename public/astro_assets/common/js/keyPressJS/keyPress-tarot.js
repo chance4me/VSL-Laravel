@@ -1,0 +1,53 @@
+let isProcessing = false;
+
+function showErrorText(step) {
+    $('.'+step + '_error').removeClass('d-none');
+}
+
+function hideErrorText(step) {
+    $('.'+step + '_error').addClass('d-none');
+}
+
+$(document).keydown(function (e) {
+    if (e.which == 13) {
+        let stepClass = ".step_"+currentStep;
+
+        switch(currentStep) {
+            case 2:
+                if(!$("input[name='gender']").is(':checked')) {
+                    showErrorText('gender');
+                } else {
+                    hideErrorText('gender');
+                    $(stepClass).find('.continue_btn').trigger('click');
+                }
+                break;
+
+            case 4:
+                if(!$("input[name='know_birth_time']").is(':checked')) {
+                    showErrorText('know_birth_time');
+                } else {
+                    hideErrorText('know_birth_time');
+                    $(stepClass).find('.continue_btn').trigger('click');
+                }
+                break;
+
+            case 7:
+                if(!$(".step_7 input").is(':checked')) {
+                    showErrorText('concerns');
+                } else {
+                    hideErrorText('concerns');
+                    $(stepClass).find('.choose_concerns_btn').trigger('click');
+                }
+                break;
+
+            case 9:
+                $('.step_9 .emailButtonClick').trigger('click');
+                break;
+                
+            default:
+                $(stepClass).find('.continue_btn').trigger('click');
+                break;
+        }
+
+    }
+});
