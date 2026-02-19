@@ -1,0 +1,95 @@
+<style>
+    .content-manager-step p {
+        color: #b7b3b3;
+        font-size: 14px;
+        line-height: 20px;
+        margin-bottom: 10px;
+    }
+    .content-manager-step .termsLine {
+        font-size: 11px;
+    }
+    .content-manager-step a {
+        color: #b7b3b3;
+        font-size: 14px;
+        text-decoration: none;
+    }
+ 
+    .content-manager-step .continue_btn {
+        width: 150px;
+        height: 60px;
+        line-height: 60px;
+        font-size: 18px;
+    }
+
+    .continue_btn_red{
+        background: linear-gradient(180deg, #ee1b2f 0%, rgb(182, 4, 22) 121.79%);        
+        animation: none;
+        color: #ffffff !important;
+    }
+    .continue_btn_red:hover {
+        background: linear-gradient(180deg,rgb(182, 4, 22) 0%, #ee1b2f 121.79%);
+        color: #ffffff !important;
+    }
+
+    @keyframes shadow-pulse-gray {
+        0% {
+            box-shadow: 0 0 0 0px rgb(169 169 169 / 70%);
+        }
+        50% {
+            box-shadow: 0 0 7px 25px rgb(123 124 123 / 50%);
+        }
+    }
+    .ssl_logo{
+        width: 340px;
+        height: 152px;
+    }
+    .continue_btn_red {
+        animation: none;
+    }
+
+    @media only screen and (max-width: 390px) {
+    .ssl_logo {
+        width: 300px;
+        height: 135px;
+    }
+}
+</style>
+
+<input name="accept_terms_type" type="hidden" value="2">
+<input name="first_terms_accept" type="hidden" value="false">
+<input name="accept_terms" type="hidden" id="accept_terms" value="denied">
+<input name="consent_version" type="hidden" value="2">
+
+<div class="content-manager-step mt-2" style="display: none;">
+    <div class="consentSecond">
+        <h3 class="{{$titleClasses}}">
+            ❤️ Rispettiamo la tua privacy! Accetta ora per ricevere la tua lettura personalizzata gratuita! 😊
+        </h3>
+        <div class="row justify-content-center">
+            <div class="col-12 text-center mb-0">
+                <p class="{{$contentClasses}}">
+                    Accettando i <a href="{{$terms_link ?? 'javascript:void(0)'}}" target="_blank" class="text-decoration-none text-decoration-underline fw-bold">Termini e Condizioni</a> e <a href="{{$privacy_link ?? 'javascript:void(0)'}}" target="_blank" class="text-decoration-none text-decoration-underline fw-bold">l'Informativa sulla Privacy</a>, confermo che riceverò la mia lettura personalizzata e offerte aggiuntive o aggiornamenti dai partner di questo sito web.
+                </p>
+            </div>
+            
+            <div class="col-12 pt-20 text-center">
+                <ul class="list-unstyled list-inline mt-2 ms-0">
+                    <li class="list-inline-item">
+                        <a href="javascript:void(0);" class="{{$buttonClasses}} isAccept continue_btn_red" data-value="denied">
+                        No grazie
+                        </a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="javascript:void(0);" class="{{$buttonClasses}} isAccept continue_btn_red" data-value="accept">
+                        ACCETTA
+                        </a>
+                    </li>
+                </ul>
+                <span class="error termsError" style="display: none;">Per favore, accetta i Termini e le Condizioni e l'Informativa sulla Privacy per ricevere la tua lettura.</span>
+                <div class="mt-1">
+                    <img src="/astro_assets/common/images/ssl-logo-white.png" class="ssl_logo" alt="ssl-logo">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

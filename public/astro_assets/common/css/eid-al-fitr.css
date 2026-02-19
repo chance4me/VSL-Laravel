@@ -1,0 +1,29 @@
+html{position: relative;}
+html::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100%;
+    background: url(/astro_assets/common/images/top-header.png) no-repeat;
+    height: 100%;
+    z-index: -1;
+
+}
+html::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: url(../images/bottom-footer.png) no-repeat;
+    height: 200px;
+    top: auto;
+    z-index: -1;
+}
+
+@media screen and (max-width: 768px){
+    html::before {
+        height: 300px;
+        z-index: -1;
+        background-size: 350%;
+    }
+}

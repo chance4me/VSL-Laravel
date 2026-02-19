@@ -1,0 +1,73 @@
+@php
+	$zodiacSetPath = '/astro_assets/sets/set65/';
+
+	$data = [
+		'step_1_title' => 'As estrelas estão prontas para revelar o seu caminho...',
+		'loading_text' => 'CARREGANDO...',
+		'element' => 'Elemento: ',
+		'step_2_title' => 'Com base no seu <span class="signName">[Zodiac Sign]</span>, sua energia de <span class="elementName">[Element]</span> está sendo alinhada com o universo...',
+		'step_3_title' => 'Navegando pela sua vida amorosa...',
+		'step_4_title' => 'Espere energia positiva na sua vida amorosa; a abertura trará conexão.',
+		'step_5_title' => 'Seu horóscopo pessoal está pronto!',
+	];
+
+	$zodiacSigns = [
+		'aries' => 'áries',
+		'taurus' => 'touro',
+		'gemini' => 'gêmeos',
+		'cancer' => 'câncer',
+		'leo' => 'leão',
+		'virgo' => 'virgem',
+		'libra' => 'libra',
+		'scorpio' => 'escorpião',
+		'sagittarius' => 'sagitário',
+		'capricorn' => 'capricórnio',
+		'aquarius' => 'aquário',
+		'pisces' => 'peixes',
+	];
+
+	$elementsText = [
+		'water' => 'água',
+		'air' => 'ar',
+		'fire' => 'fogo',
+		'earth' => 'terra'
+	];
+
+	$concernText = [
+		'love' => 'Navegando pela sua vida amorosa...',
+		'finance' => 'Analisando suas estrelas financeiras...',
+		'work' => 'Mapeando suas estrelas de carreira...',
+		'general' => 'Explorando seu potencial cósmico...'
+	];
+
+	$concernBriefText = [
+		'love' => 'Espere energia positiva na sua vida amorosa; a abertura trará conexão.',
+		'finance' => 'O crescimento financeiro está no seu futuro, mas a paciência é fundamental.',
+		'work' => 'Um avanço na carreira está a caminho; mantenha o foco em seus objetivos.',
+		'general' => 'A energia cósmica traz oportunidades de crescimento em várias áreas da sua vida.'
+	];
+
+	$cssVariables = [
+		'sign_loader_title_text' => '#fff',
+		'sign_loader_text_design_border' => '#fff',
+		'sign_loader_text_design_bg' => '#f3b592',
+		'element_shadow_bg' => '#efa880',
+		'sign_wheel_div_bg' => '#ff8f4e00',
+		'wheel_border' => '#fff',
+		'wheel_div_sec_before_border' => '#fff',
+		'wheel_div_sec_active' => '#eb925f',
+		'spin_bg' => '#f3b592',
+		'spin_border' => '#fff',
+	];	
+
+@endphp
+
+@include('/landers/landingpages/thankyou/loader/pending-screen-animation', [
+	'data' => $data, 
+	'zodiacSetPath' => $zodiacSetPath, 
+	'zodiacSigns' => $zodiacSigns,
+	'elementsText' => $elementsText,
+	'concernText' => $concernText,
+	'concernBriefText' => $concernBriefText,
+	'cssVariables' => $cssVariables
+])

@@ -1,0 +1,34 @@
+<style>
+  .f-20{
+    font-size: 20px;
+  }
+  
+  @media screen and (max-width: 768px) {
+    .f-20{
+      font-size: 16px;
+    }
+  }
+</style>
+
+<div class="content-manager-step text-center mx-3 d-none">
+  <h6 class="f-20 text-white text-center mb-2">
+    You can opt out of email communication from us at any time.
+</h6>
+  <p class="text-white text-center">
+    By continuing, you agree to the <a href="javascript:void(0)" class="text-decoration-none text-decoration-underline fw-bold terms-consent">Terms and Conditions</a> and <a href="javascript:void(0)"  class="text-decoration-none text-decoration-underline fw-bold privacy-consent">Privacy Policy.</a> I confirm that I will receive my personalized reading and offers from the relevant partners.
+  </p>
+</div>
+
+<script>
+    $('.privacy-consent').on('click',function(){
+      $('#privacy-consent-modal').modal('show');
+    });
+
+    $('.terms-consent').on('click',function(){
+      $('#terms-consent-modal').modal('show');
+    });
+
+    var now = new Date();
+    var dateTimeString = now.toISOString().slice(0, 19).replace("T", " ");
+    $("#accept_terms").val(dateTimeString );
+</script>
