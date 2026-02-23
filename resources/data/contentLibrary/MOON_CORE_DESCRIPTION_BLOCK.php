@@ -1,250 +1,913 @@
 <?php
 
+// Import font styles
+$fontStyles = require __DIR__ . '/../fontStyles.php';
+
 /**
- * MOON CORE DESCRIPTION BLOCK
- * Contains all 4 Moon Element modules (Fire, Earth, Air, Water) divided into screen1 and screen2
+ * SUN CORE DESCRIPTION BLOCK
+ * Contains all 12 Sun Sign modules divided into screen1 and screen2
  * Each subtitle has styles defined
  */
 
-$defaultTextStyle = [
-    'color' => '#FFFFFF',
-    'fontSize' => '1.125rem',
-    'fontWeight' => 'normal',
-    'textShadow' => '0 0 6px rgba(255, 255, 255, 0.25), 0 0 3px rgba(255, 255, 255, 0.15)',
-    'fontFamily' => '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-];
-
-$defaultHeadingStyle = [
-    'color' => '#FFFFFF',
-    'fontSize' => '2.75rem',
-    'fontWeight' => 'normal',
-    'textShadow' => '0 2px 8px rgba(0,0,0,0.8), 0 0 6px rgba(255, 255, 255, 0.25), 0 0 3px rgba(255, 255, 255, 0.15)',
-    'fontFamily' => '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-];
-
 return [
-    'Fire' => [
+    'Aries' => [
         'screen1' => [
-            'text' => "Now let's look at your Moon placement, which reveals your emotional nature and what you need to feel secure. At [TIME] on [DATE], your Moon was positioned in [MOON_SIGN]. And this explains something about you that most people never see, [NAME].",
-            'style' => $defaultTextStyle,
-            'layout' => [
-                'type' => 'hero',
-                'sections' => [
-                    [
-                        'id' => 'section-intro',
-                        'position' => 'top',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['top' => '1.5rem'],
-                        'segments' => [
-                            [
-                                'text' => "Now let's look at your Moon placement,\nwhich reveals your emotional nature and what you need to feel secure.",
-                                'style' => $defaultHeadingStyle,
-                            ],
-                        ],
-                    ],
-                    [
-                        'id' => 'section-moon-info',
-                        'position' => 'center',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['top' => '1rem'],
-                        'segments' => [
-                            [
-                                'text' => 'At [TIME] on [DATE], your Moon was positioned in [MOON_SIGN].',
-                                'style' => $defaultTextStyle,
-                                'placeholder' => true,
-                            ],
-                        ],
-                    ],
-                    [
-                        'id' => 'section-bridge',
-                        'position' => 'bottom',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['bottom' => '1.5rem'],
-                        'segments' => [
-                            [
-                                'text' => 'And this explains something about you that most people never see, [NAME].',
-                                'style' => $defaultTextStyle,
-                                'placeholder' => true,
-                            ],
-                        ],
-                    ],
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "But to understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe, alive, and emotionally fulfilled.\nYou were born with your Moon in [ARIES/LEO/SAGITTARIUS] – a fire sign. Your emotional nature operates through energy, movement, and activation.",
+                    'style' => $fontStyles['italic'],
                 ],
             ],
         ],
         'screen2' => [
-            'text' => 'Your Moon is in a Fire sign – [MOON_SIGN]. This means your emotional nature is driven by passion, spontaneity, and a need for action. When you feel something, you feel it intensely and immediately. You don\'t process emotions slowly – they ignite within you. This is why you need movement, expression, and forward momentum to feel emotionally secure. When you\'re stuck or stagnant, your emotions can feel trapped, leading to frustration or restlessness. People might not realize how deeply you feel because you express it through action rather than words. Your emotional security comes from feeling alive, engaged, and moving toward something meaningful. You need space to express your feelings through doing – whether that\'s creating, competing, or taking initiative. When your emotions are blocked or suppressed, they can turn into anger or impatience. But when channeled well, your Fire Moon gives you incredible emotional courage and the ability to inspire others through your passion. The challenge is learning to pause and reflect before acting, so your emotional responses serve you rather than control you.',
-            'style' => $defaultTextStyle,
+            'segments' => [
+                [
+                    'text' => "Your instinctive emotional response is enthusiasm.\nFire Moons don't process emotions quietly. You express them. You act on them.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "You move through them. Feelings aren't something you analyze – they're energy demanding release through action, conversation, or movement.\nAt your core, you need to feel emotionally alive – through freedom, excitement, and stimulation. When life feels stagnant or emotionally flat, restlessness builds quickly.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is room to burn bright.\nProlonged emotional heaviness drains you.\nLong periods of restriction or intensity without movement leave you feeling disconnected from yourself.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you love with warmth, generosity, and passion. When you care about someone, you show it openly.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => " You bring energy and emotional presence.\nBut you need space to move at your own emotional pace.\nWhen relationships feel controlling or restrictive, something inside you shuts down – not because you're avoiding depth, but because your emotional system needs room to breathe.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "Stillness feels uncomfortable emotionally.\nWhen life becomes routine or predictable, you may feel restless or seek stimulation elsewhere.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To others, this looks like avoidance – but it's your natural emotional rhythm. You process feelings by moving through them, not dwelling in them. And here's the pattern that hurts most: people focus on how quickly you move on emotionally, without seeing why you needed to. They don't see that what looks like avoidance is actually emotional courage – the bravery to keep moving forward instead of drowning in what's already past.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for a fire Moon isn't to suppress this heat. It's to channel it.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When your emotional energy is aligned with purpose and inspiration, [NAME], you thrive.\nWhen it's blocked or suppressed, it finds a way out – whether you're ready or not.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
         ],
     ],
-    'Earth' => [
+
+    'Leo' => [
         'screen1' => [
-            'text' => "Now let's look at your Moon placement, which reveals your emotional nature and what you need to feel secure. At [TIME] on [DATE], your Moon was positioned in [MOON_SIGN]. And this explains something about you that most people never see, [NAME].",
-            'style' => $defaultTextStyle,
-            'layout' => [
-                'type' => 'hero',
-                'sections' => [
-                    [
-                        'id' => 'section-intro',
-                        'position' => 'top',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['top' => '1.5rem'],
-                        'segments' => [
-                            [
-                                'text' => "Now let's look at your Moon placement,\nwhich reveals your emotional nature and what you need to feel secure.",
-                                'style' => $defaultHeadingStyle,
-                            ],
-                        ],
-                    ],
-                    [
-                        'id' => 'section-moon-info',
-                        'position' => 'center',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['top' => '1rem'],
-                        'segments' => [
-                            [
-                                'text' => 'At [TIME] on [DATE], your Moon was positioned in [MOON_SIGN].',
-                                'style' => $defaultTextStyle,
-                                'placeholder' => true,
-                            ],
-                        ],
-                    ],
-                    [
-                        'id' => 'section-bridge',
-                        'position' => 'bottom',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['bottom' => '1.5rem'],
-                        'segments' => [
-                            [
-                                'text' => 'And this explains something about you that most people never see, [NAME].',
-                                'style' => $defaultTextStyle,
-                                'placeholder' => true,
-                            ],
-                        ],
-                    ],
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "But to understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe, alive, and emotionally fulfilled.\nYou were born with your Moon in Leo – a fire sign. Your emotional nature operates through energy, movement, and activation.",
+                    'style' => $fontStyles['italic'],
                 ],
             ],
         ],
         'screen2' => [
-            'text' => 'Your Moon is in an Earth sign – [MOON_SIGN]. This means your emotional nature is grounded, practical, and needs tangible security. You process feelings through your body and through concrete actions. You don\'t just feel emotions – you experience them as physical sensations and respond by doing something practical. This is why you need stability, routine, and material security to feel emotionally safe. When your environment is chaotic or uncertain, your emotions can feel overwhelming because you need structure to process them. People might not realize how deeply you feel because you express it through actions, not words. Your emotional security comes from having a solid foundation – a safe home, reliable routines, and tangible evidence that you\'re cared for. You need to see and touch proof of love and security. When your emotions are ignored or dismissed, they can turn into stubbornness or withdrawal. But when honored, your Earth Moon gives you incredible emotional resilience and the ability to create lasting security for yourself and others. The challenge is learning to express your feelings verbally, so others understand the depth of what you experience.',
-            'style' => $defaultTextStyle,
+            'segments' => [
+                [
+                    'text' => "Your instinctive emotional response is enthusiasm.\nFire Moons don't process emotions quietly. You express them. You act on them.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "You move through them. Feelings aren't something you analyze – they're energy demanding release through action, conversation, or movement.\nAt your core, you need to feel emotionally alive – through freedom, excitement, and stimulation. When life feels stagnant or emotionally flat, restlessness builds quickly.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is room to burn bright.\nProlonged emotional heaviness drains you.\nLong periods of restriction or intensity without movement leave you feeling disconnected from yourself.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you love with warmth, generosity, and passion. When you care about someone, you show it openly.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => " You bring energy and emotional presence.\nBut you need space to move at your own emotional pace.\nWhen relationships feel controlling or restrictive, something inside you shuts down – not because you're avoiding depth, but because your emotional system needs room to breathe.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "Stillness feels uncomfortable emotionally.\nWhen life becomes routine or predictable, you may feel restless or seek stimulation elsewhere.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To others, this looks like avoidance – but it's your natural emotional rhythm. You process feelings by moving through them, not dwelling in them. And here's the pattern that hurts most: people focus on how quickly you move on emotionally, without seeing why you needed to. They don't see that what looks like avoidance is actually emotional courage – the bravery to keep moving forward instead of drowning in what's already past.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for a fire Moon isn't to suppress this heat. It's to channel it.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When your emotional energy is aligned with purpose and inspiration, [NAME], you thrive.\nWhen it's blocked or suppressed, it finds a way out – whether you're ready or not.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
         ],
     ],
-    'Air' => [
+
+    'Sagittarius' => [
         'screen1' => [
-            'text' => "Now let's look at your Moon placement, which reveals your emotional nature and what you need to feel secure. At [TIME] on [DATE], your Moon was positioned in [MOON_SIGN]. And this explains something about you that most people never see, [NAME].",
-            'style' => $defaultTextStyle,
-            'layout' => [
-                'type' => 'hero',
-                'sections' => [
-                    [
-                        'id' => 'section-intro',
-                        'position' => 'top',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['top' => '1.5rem'],
-                        'segments' => [
-                            [
-                                'text' => "Now let's look at your Moon placement,\nwhich reveals your emotional nature and what you need to feel secure.",
-                                'style' => $defaultHeadingStyle,
-                            ],
-                        ],
-                    ],
-                    [
-                        'id' => 'section-moon-info',
-                        'position' => 'center',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['top' => '1rem'],
-                        'segments' => [
-                            [
-                                'text' => 'At [TIME] on [DATE], your Moon was positioned in [MOON_SIGN].',
-                                'style' => $defaultTextStyle,
-                                'placeholder' => true,
-                            ],
-                        ],
-                    ],
-                    [
-                        'id' => 'section-bridge',
-                        'position' => 'bottom',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['bottom' => '1.5rem'],
-                        'segments' => [
-                            [
-                                'text' => 'And this explains something about you that most people never see, [NAME].',
-                                'style' => $defaultTextStyle,
-                                'placeholder' => true,
-                            ],
-                        ],
-                    ],
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "But to understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe, alive, and emotionally fulfilled.\nYou were born with your Moon in Sagittarius – a fire sign. Your emotional nature operates through energy, movement, and activation.",
+                    'style' => $fontStyles['italic'],
                 ],
             ],
         ],
         'screen2' => [
-            'text' => 'Your Moon is in an Air sign – [MOON_SIGN]. This means your emotional nature is intellectual, communicative, and needs mental stimulation to feel secure. You process feelings through your mind first, needing to understand and articulate them before you can fully experience them. This is why you need conversation, ideas, and mental connection to feel emotionally safe. When you can\'t talk through your feelings or make sense of them intellectually, they can feel confusing or overwhelming. People might not realize how deeply you feel because you express it through words and ideas rather than dramatic displays. Your emotional security comes from being understood, having your thoughts validated, and engaging in meaningful dialogue. You need space to process emotions through discussion and reflection. When your feelings are dismissed or invalidated, they can turn into detachment or overthinking. But when honored, your Air Moon gives you incredible emotional intelligence and the ability to help others understand their own feelings through communication. The challenge is learning to feel emotions in your body, not just your mind, so you can experience the full depth of what you feel.',
-            'style' => $defaultTextStyle,
+            'segments' => [
+                [
+                    'text' => "Your instinctive emotional response is enthusiasm.\nFire Moons don't process emotions quietly. You express them. You act on them.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "You move through them. Feelings aren't something you analyze – they're energy demanding release through action, conversation, or movement.\nAt your core, you need to feel emotionally alive – through freedom, excitement, and stimulation. When life feels stagnant or emotionally flat, restlessness builds quickly.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is room to burn bright.\nProlonged emotional heaviness drains you.\nLong periods of restriction or intensity without movement leave you feeling disconnected from yourself.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you love with warmth, generosity, and passion. When you care about someone, you show it openly.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => " You bring energy and emotional presence.\nBut you need space to move at your own emotional pace.\nWhen relationships feel controlling or restrictive, something inside you shuts down – not because you're avoiding depth, but because your emotional system needs room to breathe.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "Stillness feels uncomfortable emotionally.\nWhen life becomes routine or predictable, you may feel restless or seek stimulation elsewhere.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To others, this looks like avoidance – but it's your natural emotional rhythm. You process feelings by moving through them, not dwelling in them. And here's the pattern that hurts most: people focus on how quickly you move on emotionally, without seeing why you needed to. They don't see that what looks like avoidance is actually emotional courage – the bravery to keep moving forward instead of drowning in what's already past.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for a fire Moon isn't to suppress this heat. It's to channel it.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When your emotional energy is aligned with purpose and inspiration, [NAME], you thrive.\nWhen it's blocked or suppressed, it finds a way out – whether you're ready or not.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
         ],
     ],
-    'Water' => [
+
+    'Taurus' => [
         'screen1' => [
-            'text' => "Now let's look at your Moon placement, which reveals your emotional nature and what you need to feel secure. At [TIME] on [DATE], your Moon was positioned in [MOON_SIGN]. And this explains something about you that most people never see, [NAME].",
-            'style' => $defaultTextStyle,
-            'layout' => [
-                'type' => 'hero',
-                'sections' => [
-                    [
-                        'id' => 'section-intro',
-                        'position' => 'top',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['top' => '1.5rem'],
-                        'segments' => [
-                            [
-                                'text' => "Now let's look at your Moon placement,\nwhich reveals your emotional nature and what you need to feel secure.",
-                                'style' => $defaultHeadingStyle,
-                            ],
-                        ],
-                    ],
-                    [
-                        'id' => 'section-moon-info',
-                        'position' => 'center',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['top' => '1rem'],
-                        'segments' => [
-                            [
-                                'text' => 'At [TIME] on [DATE], your Moon was positioned in [MOON_SIGN].',
-                                'style' => $defaultTextStyle,
-                                'placeholder' => true,
-                            ],
-                        ],
-                    ],
-                    [
-                        'id' => 'section-bridge',
-                        'position' => 'bottom',
-                        'alignment' => 'center',
-                        'background' => false,
-                        'margin' => ['bottom' => '1.5rem'],
-                        'segments' => [
-                            [
-                                'text' => 'And this explains something about you that most people never see, [NAME].',
-                                'style' => $defaultTextStyle,
-                                'placeholder' => true,
-                            ],
-                        ],
-                    ],
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe and emotionally fulfilled. You were born with your Moon in Taurus, an earth sign, so your emotional nature operates through stability, routine, and tangible security.",
+                    'style' => $fontStyles['italic'],
                 ],
             ],
         ],
         'screen2' => [
-            'text' => 'Your Moon is in a Water sign – [MOON_SIGN]. This means your emotional nature is deeply intuitive, sensitive, and needs emotional safety to feel secure. You process feelings through your intuition and your ability to sense undercurrents that others miss. This is why you need emotional connection, trust, and a safe space to feel vulnerable to feel emotionally safe. When your environment feels emotionally unsafe or disconnected, your feelings can become overwhelming because you absorb the emotions around you. People might not realize how deeply you feel because you process emotions internally and may withdraw when overwhelmed. Your emotional security comes from deep bonds, emotional honesty, and feeling truly seen and understood. You need time alone to process your feelings, but also need connection to feel whole. When your emotions are ignored or invalidated, they can turn into moodiness or withdrawal. But when honored, your Water Moon gives you incredible emotional depth and the ability to create profound emotional connections with others. The challenge is learning to protect your emotional boundaries so you don\'t absorb others\' feelings as your own, while still maintaining your natural empathy and intuition.',
-            'style' => $defaultTextStyle,
+            'segments' => [
+                [
+                    'text' => "Your instinctive emotional response is to ground and stabilize.\nEarth Moons digest feelings slowly. You need time to understand what you're feeling before you can express it.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "Emotions aren't abstract for you – they register in your body, in your environment, in what feels solid or uncertain around you.\nAt your core, you need emotional safety through predictability and trust in what's real. When life feels chaotic or unpredictable, stress builds fast – not just mental worry, but physical tension that settles into your body until things feel stable again.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is a foundation you can rely on. Prolonged chaos exhausts you.\nEmotional upheaval without resolution can leave you feeling unmoored.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you love through consistency, reliability, and practical care. You show it through actions: showing up, following through, creating steadiness.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "But you can struggle when emotions move faster than you can process them. When someone needs immediate answers or constant reassurance, you may go quiet – not because you don't care, but because your system needs time to sort what it's experiencing before it can speak.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "Sudden change can feel destabilizing.\nWhen plans shift without warning or people expect you to adapt quickly, something inside you resists.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To others, this can look like rigidity – but it's your nervous system restoring safety.\nAnd here's the pattern that hurts most: people may see you as cold, when in reality, you feel everything – you just don't perform emotion on demand.\nYour steadiness is how you love. Your silence isn't absence; it's processing.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for an earth Moon isn't to speed up. It's to trust your pace.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When you give yourself the time and structure you need to feel secure, [NAME], you become unshakably grounded.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
         ],
     ],
+
+    'Virgo' => [
+        'screen1' => [
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe and emotionally fulfilled. You were born with your Moon in Virgo, an earth sign, so your emotional nature operates through stability, routine, and tangible security.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen2' => [
+            'segments' => [
+                [
+                    'text' => "Your instinctive emotional response is to ground and stabilize.\nEarth Moons digest feelings slowly. You need time to understand what you're feeling before you can express it.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "Emotions aren't abstract for you – they register in your body, in your environment, in what feels solid or uncertain around you.\nAt your core, you need emotional safety through predictability and trust in what's real. When life feels chaotic or unpredictable, stress builds fast – not just mental worry, but physical tension that settles into your body until things feel stable again.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is a foundation you can rely on. Prolonged chaos exhausts you.\nEmotional upheaval without resolution can leave you feeling unmoored.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you love through consistency, reliability, and practical care. You show it through actions: showing up, following through, creating steadiness.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "But you can struggle when emotions move faster than you can process them. When someone needs immediate answers or constant reassurance, you may go quiet – not because you don't care, but because your system needs time to sort what it's experiencing before it can speak.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "Sudden change can feel destabilizing.\nWhen plans shift without warning or people expect you to adapt quickly, something inside you resists.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To others, this can look like rigidity – but it's your nervous system restoring safety.\nAnd here's the pattern that hurts most: people may see you as cold, when in reality, you feel everything – you just don't perform emotion on demand.\nYour steadiness is how you love. Your silence isn't absence; it's processing.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for an earth Moon isn't to speed up. It's to trust your pace.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When you give yourself the time and structure you need to feel secure, [NAME], you become unshakably grounded.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+    ],
+
+    'Capricorn' => [
+        'screen1' => [
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe and emotionally fulfilled. You were born with your Moon in Capricorn, an earth sign, so your emotional nature operates through stability, routine, and tangible security.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen2' => [
+            'segments' => [
+                [
+                    'text' => "Your instinctive emotional response is to ground and stabilize.\nEarth Moons digest feelings slowly. You need time to understand what you're feeling before you can express it.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "Emotions aren't abstract for you – they register in your body, in your environment, in what feels solid or uncertain around you.\nAt your core, you need emotional safety through predictability and trust in what's real. When life feels chaotic or unpredictable, stress builds fast – not just mental worry, but physical tension that settles into your body until things feel stable again.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is a foundation you can rely on. Prolonged chaos exhausts you.\nEmotional upheaval without resolution can leave you feeling unmoored.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you love through consistency, reliability, and practical care. You show it through actions: showing up, following through, creating steadiness.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "But you can struggle when emotions move faster than you can process them. When someone needs immediate answers or constant reassurance, you may go quiet – not because you don't care, but because your system needs time to sort what it's experiencing before it can speak.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "Sudden change can feel destabilizing.\nWhen plans shift without warning or people expect you to adapt quickly, something inside you resists.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To others, this can look like rigidity – but it's your nervous system restoring safety.\nAnd here's the pattern that hurts most: people may see you as cold, when in reality, you feel everything – you just don't perform emotion on demand.\nYour steadiness is how you love. Your silence isn't absence; it's processing.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for an earth Moon isn't to speed up. It's to trust your pace.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When you give yourself the time and structure you need to feel secure, [NAME], you become unshakably grounded.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+    ],
+
+    'Gemini' => [
+        'screen1' => [
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe and emotionally fulfilled. You were born with your Moon in Gemini, an air sign. This means your emotional nature operates through thought and language.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen2' => [
+            'segments' => [
+                [
+                    'text' => "Your instinctive response is to seek clarity.\nAir Moons don't process feelings by sinking into them first – you name them. You talk them out until they make sense.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "Emotions aren't ignored; they're translated into words you can hold. Understanding what you feel is how you regain balance.\nAt your core, you need mental space to feel emotionally calm. You need perspective and honest conversation. When emotions feel messy or unspoken, anxiety builds quickly – because confusion feels unsafe to your system.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is language. You need room to ask questions, connect the dots, and orient yourself mentally before you can settle. When people demand an immediate reaction – or expect you to \"just feel\" without context – you may go quiet to protect your equilibrium.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you connect emotionally through communication. You show love by listening and making space for real dialogue. You feel safest when emotions can be discussed openly rather than guessed at.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When intensity arrives faster than you can process it, your instinct is to step back and observe – not because you don't care, but because you're trying to stay present without getting overwhelmed. To others, that pause can look like distance. For you, it's regulation.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "And here's the pattern that hurts most: people sometimes assume you're unemotional, when in reality, your mind is how you stay connected.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "They don't see that your thinking is a form of care – taking emotion seriously.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for an air Moon isn't to shut down feeling. It's to give it shape.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When you have room for curiosity and dialogue, [NAME], you feel steady and secure.\nWhen clarity is missing, your nervous system searches for it until you can name what's true.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+    ],
+
+    'Libra' => [
+        'screen1' => [
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe and emotionally fulfilled. You were born with your Moon in Libra, an air sign. This means your emotional nature operates through thought and language.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen2' => [
+            'segments' => [
+                [
+                    'text' => "Your instinctive response is to seek clarity.\nAir Moons don't process feelings by sinking into them first – you name them. You talk them out until they make sense.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "Emotions aren't ignored; they're translated into words you can hold. Understanding what you feel is how you regain balance.\nAt your core, you need mental space to feel emotionally calm. You need perspective and honest conversation. When emotions feel messy or unspoken, anxiety builds quickly – because confusion feels unsafe to your system.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is language. You need room to ask questions, connect the dots, and orient yourself mentally before you can settle. When people demand an immediate reaction – or expect you to \"just feel\" without context – you may go quiet to protect your equilibrium.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you connect emotionally through communication. You show love by listening and making space for real dialogue. You feel safest when emotions can be discussed openly rather than guessed at.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When intensity arrives faster than you can process it, your instinct is to step back and observe – not because you don't care, but because you're trying to stay present without getting overwhelmed. To others, that pause can look like distance. For you, it's regulation.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "And here's the pattern that hurts most: people sometimes assume you're unemotional, when in reality, your mind is how you stay connected.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "They don't see that your thinking is a form of care – taking emotion seriously.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for an air Moon isn't to shut down feeling. It's to give it shape.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When you have room for curiosity and dialogue, [NAME], you feel steady and secure.\nWhen clarity is missing, your nervous system searches for it until you can name what's true.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+    ],
+
+    'Aquarius' => [
+        'screen1' => [
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe and emotionally fulfilled. You were born with your Moon in Aquarius, an air sign. This means your emotional nature operates through thought and language.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen2' => [
+            'segments' => [
+                [
+                    'text' => "Your instinctive response is to seek clarity.\nAir Moons don't process feelings by sinking into them first – you name them. You talk them out until they make sense.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "Emotions aren't ignored; they're translated into words you can hold. Understanding what you feel is how you regain balance.\nAt your core, you need mental space to feel emotionally calm. You need perspective and honest conversation. When emotions feel messy or unspoken, anxiety builds quickly – because confusion feels unsafe to your system.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is language. You need room to ask questions, connect the dots, and orient yourself mentally before you can settle. When people demand an immediate reaction – or expect you to \"just feel\" without context – you may go quiet to protect your equilibrium.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you connect emotionally through communication. You show love by listening and making space for real dialogue. You feel safest when emotions can be discussed openly rather than guessed at.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When intensity arrives faster than you can process it, your instinct is to step back and observe – not because you don't care, but because you're trying to stay present without getting overwhelmed. To others, that pause can look like distance. For you, it's regulation.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "And here's the pattern that hurts most: people sometimes assume you're unemotional, when in reality, your mind is how you stay connected.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "They don't see that your thinking is a form of care – taking emotion seriously.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for an air Moon isn't to shut down feeling. It's to give it shape.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When you have room for curiosity and dialogue, [NAME], you feel steady and secure.\nWhen clarity is missing, your nervous system searches for it until you can name what's true.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+    ],
+
+    'Cancer' => [
+        'screen1' => [
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe and fulfilled. You were born with your Moon in Cancer, a water sign, so your emotional nature operates through feeling and intuition.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen2' => [
+            'segments' => [
+                [
+                    'text' => "Your instinctive response is to feel first.\nWater Moons don't process emotions by explaining them away – you absorb them. You sense what's happening beneath the surface before words arrive.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "Feelings move through you like tides – gentle one moment, intense the next.\nAt your core, you need emotional safety. You need trust, privacy, and a sense that your inner world is protected. When the emotional atmosphere feels harsh or disconnected, your system tightens – and you may retreat to protect what's tender inside you.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is depth and genuine connection. When people skim the surface, dismiss your feelings, or rush you to \"get over it,\" it can feel like abandonment. So you go quiet and guarded until it feels safe again.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you love with devotion. You notice shifts in tone instantly. You show care by remembering and holding space. You feel safest when love is consistent and emotionally present, not just said out loud.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "But your sensitivity is often misunderstood. When others label you \"too much\" or \"moody,\" you may hide what you're feeling. And when you hide it, the emotion doesn't disappear – it collects. That's when you can feel overwhelmed or suddenly reactive.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "And here's the pattern that hurts most: people may think you're unpredictable, when in reality, you're deeply impacted.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "They don't always see that your depth is your strength – and that your need for safety is what allows your love to stay open.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for a water Moon isn't to harden yourself. It's to create boundaries that protect your softness.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When you give yourself permission to feel, rest, and recharge, [NAME], you become resilient. When you don't, your nervous system carries more than it was meant to hold.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+    ],
+
+    'Scorpio' => [
+        'screen1' => [
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe and fulfilled. You were born with your Moon in Scorpio, a water sign, so your emotional nature operates through feeling and intuition.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen2' => [
+            'segments' => [
+                [
+                    'text' => "Your instinctive response is to feel first.\nWater Moons don't process emotions by explaining them away – you absorb them. You sense what's happening beneath the surface before words arrive.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "Feelings move through you like tides – gentle one moment, intense the next.\nAt your core, you need emotional safety. You need trust, privacy, and a sense that your inner world is protected. When the emotional atmosphere feels harsh or disconnected, your system tightens – and you may retreat to protect what's tender inside you.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is depth and genuine connection. When people skim the surface, dismiss your feelings, or rush you to \"get over it,\" it can feel like abandonment. So you go quiet and guarded until it feels safe again.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you love with devotion. You notice shifts in tone instantly. You show care by remembering and holding space. You feel safest when love is consistent and emotionally present, not just said out loud.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "But your sensitivity is often misunderstood. When others label you \"too much\" or \"moody,\" you may hide what you're feeling. And when you hide it, the emotion doesn't disappear – it collects. That's when you can feel overwhelmed or suddenly reactive.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "And here's the pattern that hurts most: people may think you're unpredictable, when in reality, you're deeply impacted.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "They don't always see that your depth is your strength – and that your need for safety is what allows your love to stay open.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for a water Moon isn't to harden yourself. It's to create boundaries that protect your softness.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When you give yourself permission to feel, rest, and recharge, [NAME], you become resilient. When you don't, your nervous system carries more than it was meant to hold.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+    ],
+
+    'Pisces' => [
+        'screen1' => [
+            'segments' => [
+                [
+                    'text' => "Now, [NAME], we've looked at how you think and how you move through the world.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "To understand what drives you emotionally, we need to look at your Moon.\nYour Moon sign reflects your instinctive emotional responses – what you need to feel safe and fulfilled. You were born with your Moon in Pisces, a water sign, so your emotional nature operates through feeling and intuition.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen2' => [
+            'segments' => [
+                [
+                    'text' => "Your instinctive response is to feel first.\nWater Moons don't process emotions by explaining them away – you absorb them. You sense what's happening beneath the surface before words arrive.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "Feelings move through you like tides – gentle one moment, intense the next.\nAt your core, you need emotional safety. You need trust, privacy, and a sense that your inner world is protected. When the emotional atmosphere feels harsh or disconnected, your system tightens – and you may retreat to protect what's tender inside you.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen3' => [
+            'segments' => [
+                [
+                    'text' => "But here's what matters for you specifically, [NAME].\nYour Moon placement describes what you need, not who you are.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "And what you need emotionally is depth and genuine connection. When people skim the surface, dismiss your feelings, or rush you to \"get over it,\" it can feel like abandonment. So you go quiet and guarded until it feels safe again.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen4' => [
+            'segments' => [
+                [
+                    'text' => "In relationships, you love with devotion. You notice shifts in tone instantly. You show care by remembering and holding space. You feel safest when love is consistent and emotionally present, not just said out loud.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "But your sensitivity is often misunderstood. When others label you \"too much\" or \"moody,\" you may hide what you're feeling. And when you hide it, the emotion doesn't disappear – it collects. That's when you can feel overwhelmed or suddenly reactive.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen5' => [
+            'segments' => [
+                [
+                    'text' => "And here's the pattern that hurts most: people may think you're unpredictable, when in reality, you're deeply impacted.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "They don't always see that your depth is your strength – and that your need for safety is what allows your love to stay open.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+        'screen6' => [
+            'segments' => [
+                [
+                    'text' => "The goal for a water Moon isn't to harden yourself. It's to create boundaries that protect your softness.",
+                    'style' => $fontStyles['yellowBig'],
+                ],
+                [
+                    'text' => "When you give yourself permission to feel, rest, and recharge, [NAME], you become resilient. When you don't, your nervous system carries more than it was meant to hold.\nThis becomes especially important when we look at the area of life you're focused on right now.",
+                    'style' => $fontStyles['italic'],
+                ],
+            ],
+        ],
+    ],
+
 ];

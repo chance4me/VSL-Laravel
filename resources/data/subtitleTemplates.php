@@ -1351,30 +1351,393 @@ return [
     ],
     'scene4-moon-sign' => [
         'screens' => [
-            // Screen 1: From MOON_CORE_DESCRIPTION_BLOCK[moon_element]['screen1']
+            // Screen 1: From MOON_CORE_DESCRIPTION_BLOCK[MOON_SIGN]['screen1']
             [
                 'screenId' => 'screen-1',
                 'subtitle' => [
-                    'id' => 'subtitle-moon-core-1',
-                    'dynamicContent' => [
-                        'type' => 'MOON_CORE_DESCRIPTION_BLOCK',
-                        'key' => '[MOON_ELEMENT]',
-                        'subKey' => 'screen1',
-                    ],
+                    'id' => 'subtitle-1',
                     'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen1']['segments']
+                                    // Will be resolved with user's sun sign during personalization
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen1', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [MOON_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen1', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
             ],
-            // Screen 2: From MOON_CORE_DESCRIPTION_BLOCK[moon_element]['screen2']
+            // Screen 2: From MOON_CORE_DESCRIPTION_BLOCK[MOON_SIGN]['screen2']
             [
                 'screenId' => 'screen-2',
                 'subtitle' => [
-                    'id' => 'subtitle-moon-core-2',
-                    'dynamicContent' => [
-                        'type' => 'MOON_CORE_DESCRIPTION_BLOCK',
-                        'key' => '[MOON_ELEMENT]',
-                        'subKey' => 'screen2',
+                    'id' => 'subtitle-2',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen2']['segments'][0]
+                                    // First segment: "On [DATE], at [TIME], in your location, your Sun was in [MOON_SIGN]."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen2', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [MOON_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen2', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
+                ],
+            ],
+            // Screen 3: From MOON_CORE_DESCRIPTION_BLOCK[MOON_SIGN]['screen3']
+            [
+                'screenId' => 'screen-3',
+                'subtitle' => [
+                    'id' => 'subtitle-3',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen3']['segments'][0]
+                                    // First segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen3', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [MOON_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen3', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 4: From MOON_CORE_DESCRIPTION_BLOCK[MOON_SIGN]['screen4']
+            [
+                'screenId' => 'screen-4',
+                'subtitle' => [
+                    'id' => 'subtitle-4',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen3']['segments'][0]
+                                    // First segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen4', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [MOON_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen4', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 5: From MOON_CORE_DESCRIPTION_BLOCK[MOON_SIGN]['screen5']
+            [
+                'screenId' => 'screen-5',
+                'subtitle' => [
+                    'id' => 'subtitle-5',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen3']['segments'][0]
+                                    // First segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen5', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [MOON_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen5', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'screenId' => 'screen-6',
+                'subtitle' => [
+                    'id' => 'subtitle-6',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen3']['segments'][0]
+                                    // First segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen6', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $moonCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [MOON_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'moonCoreDescriptionBlock',
+                                            'key' => '[MOON_SIGN]',
+                                            'path' => ['screen6', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
             ],
         ],
