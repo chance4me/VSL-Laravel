@@ -1294,11 +1294,11 @@ return [
                     ],
                 ],
             ],
-            // Screen 9: This combination shapes...
+            // Screen 7: This combination shapes...
             [
-                'screenId' => 'screen-9',
+                'screenId' => 'screen-7',
                 'subtitle' => [
-                    'id' => 'subtitle-9',
+                    'id' => 'subtitle-7',
                     'position' => 'center',
                     'layout' => [
                         'type' => 'hero',
@@ -1312,46 +1312,6 @@ return [
                                 'segments' => [
                                     [
                                         'text' => "This combination shapes how you initiate experiences, relate to others, and navigate the world before you consciously think about it.",
-                                        'style' => $fontStyles['normal'],
-                                    ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-            ],
-            // Screen 10: Transition to Moon
-            [
-                'screenId' => 'screen-10',
-                'subtitle' => [
-                    'id' => 'subtitle-10',
-                    'position' => 'center',
-                    'layout' => [
-                        'type' => 'hero',
-                        'sections' => [
-                            [
-                                'id' => 'section-title',
-                                'position' => 'top',
-                                'alignment' => 'center',
-                                'background' => false,
-                                'margin' => ['top' => '1.5rem'],
-                                'segments' => [
-                                    [
-                                        'text' => "That pattern becomes even clearer when we look at your Moon placement.",
                                         'style' => $fontStyles['yellowBig'],
                                     ],
                                 ],
@@ -1368,6 +1328,19 @@ return [
                                     'height' => '462px',
                                     'maxWidth' => '90vw',
                                     'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-title',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "That pattern becomes even clearer when we look at your Moon placement.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
                                 ],
                             ],
                         ],
