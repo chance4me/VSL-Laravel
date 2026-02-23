@@ -7,6 +7,7 @@ $fontStyles = require __DIR__ . '/fontStyles.php';
 $sunCoreDescriptionBlock = require __DIR__ . '/contentLibrary/SUN_CORE_DESCRIPTION_BLOCK.php';
 $sunSignBridge = require __DIR__ . '/contentLibrary/SUN_SIGN_BRIDGE.php';
 $risingCoreDescriptionBlock = require __DIR__ . '/contentLibrary/RISING_CORE_DESCRIPTION_BLOCK.php';
+$risingSunFusion = require __DIR__ . '/contentLibrary/RISING_SUN_FUSION.php';
 $moonCoreDescriptionBlock = require __DIR__ . '/contentLibrary/MOON_CORE_DESCRIPTION_BLOCK.php';
 $concernFocus = require __DIR__ . '/contentLibrary/CONCERN_FOCUS.php';
 $concernSunBlock = require __DIR__ . '/contentLibrary/CONCERN_SUN_BLOCK.php';
@@ -1224,7 +1225,7 @@ return [
                     ],
                 ],
             ],
-            // Screen 6: But here's what matters for you specifically
+            // Screen 6: RISING_SUN_FUSION - auto-calculated from Sun element × Rising element
             [
                 'screenId' => 'screen-6',
                 'subtitle' => [
@@ -1241,9 +1242,12 @@ return [
                                 'margin' => ['top' => '1.5rem'],
                                 'segments' => [
                                     [
-                                        'text' => "But here's what matters for you specifically, [NAME].",
-                                        'style' => $fontStyles['yellowBig'],
-                                        'placeholder' => true,
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'risingSunFusion',
+                                            'key' => '[FUSION_KEY]',
+                                            'path' => ['screen6', 'segments'],
+                                            'index' => 0,
+                                        ],
                                     ],
                                 ],
                             ],
@@ -1261,58 +1265,29 @@ return [
                                     'borderRadius' => '0.5rem',
                                 ],
                             ],
-                        ],
-                    ],
-                ],
-            ],
-            // Screen 7: From SUN_SIGN_BRIDGE[sun_sign]
-            [
-                'screenId' => 'screen-7',
-                'subtitle' => [
-                    'id' => 'subtitle-7',
-                    'dynamicContent' => [
-                        'type' => 'SUN_SIGN_BRIDGE',
-                        'key' => '[SUN_SIGN]',
-                        'subKey' => 'screen1',
-                    ],
-                    'position' => 'bottom',
-                ],
-            ],
-            // Screen 8: RISING_SUN_FUSION_SENTENCE (placeholder - needs to be created)
-            [
-                'screenId' => 'screen-8',
-                'subtitle' => [
-                    'id' => 'subtitle-8',
-                    'position' => 'center',
-                    'layout' => [
-                        'type' => 'hero',
-                        'sections' => [
                             [
-                                'id' => 'section-title',
-                                'position' => 'top',
+                                'id' => 'section-description',
+                                'position' => 'bottom',
                                 'alignment' => 'center',
                                 'background' => false,
-                                'margin' => ['top' => '1.5rem'],
+                                'margin' => ['bottom' => '1.5rem'],
                                 'segments' => [
                                     [
-                                        'text' => '[RISING_SUN_FUSION_SENTENCE]',
-                                        'style' => $fontStyles['normal'],
-                                        'placeholder' => true,
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'risingSunFusion',
+                                            'key' => '[FUSION_KEY]',
+                                            'path' => ['screen6', 'segments'],
+                                            'index' => 1,
+                                        ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'risingSunFusion',
+                                            'key' => '[FUSION_KEY]',
+                                            'path' => ['screen6', 'segments'],
+                                            'index' => 2,
+                                        ],
+                                    ],
                                 ],
                             ],
                         ],
@@ -1562,6 +1537,7 @@ return [
         'SUN_CORE_DESCRIPTION_BLOCK' => $sunCoreDescriptionBlock,
         'SUN_SIGN_BRIDGE' => $sunSignBridge,
         'RISING_CORE_DESCRIPTION_BLOCK' => $risingCoreDescriptionBlock,
+        'RISING_SUN_FUSION' => $risingSunFusion,
         'MOON_CORE_DESCRIPTION_BLOCK' => $moonCoreDescriptionBlock,
         'CONCERN_FOCUS' => $concernFocus,
         'CONCERN_SUN_BLOCK' => $concernSunBlock,

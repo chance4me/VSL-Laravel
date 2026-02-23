@@ -17,6 +17,7 @@ class SubtitlePersonalizer
         // Prefer moonElement from Astrology API; fall back to local derivation
         $moonElement = $astrologyData['moon']['element'] ?? self::getMoonElement($moonSign);
         $moonPhase = $astrologyData['moonPhase'] ?? '[MOON_PHASE]';
+        $fusionKey = self::getFusionKey($sunSign, $risingSign);
 
         $dob = self::formatDate($userData['dateOfBirth'] ?? null);
         $tob = self::formatTime($userData['timeOfBirth'] ?? null);
@@ -33,7 +34,7 @@ class SubtitlePersonalizer
             }
 
             $personalizedScenes[$sceneId] = [
-                'screens' => array_map(function($screen) use ($name, $concern, $sunSign, $risingSign, $moonSign, $moonElement, $moonPhase, $dob, $tob, $cob, $astrologyData, $contentLibrary) {
+                'screens' => array_map(function($screen) use ($name, $concern, $sunSign, $risingSign, $moonSign, $moonElement, $moonPhase, $fusionKey, $dob, $tob, $cob, $astrologyData, $contentLibrary) {
                     $subtitle = $screen['subtitle'];
                     
                     // Resolve dynamic content if present
@@ -81,7 +82,8 @@ class SubtitlePersonalizer
                             $risingSign,
                             $moonSign,
                             $moonElement,
-                            $concern
+                            $concern,
+                            $fusionKey
                         );
                     }
                     
@@ -437,26 +439,49 @@ class SubtitlePersonalizer
     }
 
     /**
-     * Get Moon element from Moon sign
+     * Get element from any zodiac sign
+     */
+    private static function getSignElement(string $sign): string
+    {
+        $elementMap = [
+            'Aries' => 'Fire', 'Leo' => 'Fire', 'Sagittarius' => 'Fire',
+            'Taurus' => 'Earth', 'Virgo' => 'Earth', 'Capricorn' => 'Earth',
+            'Gemini' => 'Air', 'Libra' => 'Air', 'Aquarius' => 'Air',
+            'Cancer' => 'Water', 'Scorpio' => 'Water', 'Pisces' => 'Water',
+        ];
+
+        return $elementMap[$sign] ?? 'Fire'; // Default to Fire
+    }
+
+    /**
+     * Get Moon element from Moon sign (alias for backward compatibility)
      */
     private static function getMoonElement(string $moonSign): string
     {
-        $fireSigns = ['Aries', 'Leo', 'Sagittarius'];
-        $earthSigns = ['Taurus', 'Virgo', 'Capricorn'];
-        $airSigns = ['Gemini', 'Libra', 'Aquarius'];
-        $waterSigns = ['Cancer', 'Scorpio', 'Pisces'];
+        return self::getSignElement($moonSign);
+    }
 
-        if (in_array($moonSign, $fireSigns)) {
-            return 'Fire';
-        } elseif (in_array($moonSign, $earthSigns)) {
-            return 'Earth';
-        } elseif (in_array($moonSign, $airSigns)) {
-            return 'Air';
-        } elseif (in_array($moonSign, $waterSigns)) {
-            return 'Water';
+    /**
+     * Get fusion key from Sun sign and Rising sign elements
+     * Returns normalized key like "Fire_Fire", "Fire_Air", "Earth_Water", etc.
+     * Order priority: Fire > Earth > Air > Water
+     */
+    private static function getFusionKey(string $sunSign, string $risingSign): string
+    {
+        $sunElement = self::getSignElement($sunSign);
+        $risingElement = self::getSignElement($risingSign);
+
+        // Normalize order: Fire(1) > Earth(2) > Air(3) > Water(4)
+        $priority = ['Fire' => 1, 'Earth' => 2, 'Air' => 3, 'Water' => 4];
+
+        $sunPriority = $priority[$sunElement] ?? 99;
+        $risingPriority = $priority[$risingElement] ?? 99;
+
+        if ($sunPriority <= $risingPriority) {
+            return $sunElement . '_' . $risingElement;
+        } else {
+            return $risingElement . '_' . $sunElement;
         }
-
-        return 'Fire'; // Default
     }
 
     /**
@@ -548,7 +573,8 @@ class SubtitlePersonalizer
         string $risingSign,
         string $moonSign,
         string $moonElement,
-        string $concern
+        string $concern,
+        string $fusionKey = ''
     ): array {
         if (!isset($layout['sections'])) {
             return $layout;
@@ -566,10 +592,10 @@ class SubtitlePersonalizer
                         $key = $ref['key'] ?? '';
                         $path = $ref['path'] ?? [];
                         
-                        // Resolve the key (replace placeholders like [SUN_SIGN])
+                        // Resolve the key (replace placeholders like [SUN_SIGN], [FUSION_KEY], etc.)
                         $resolvedKey = str_replace(
-                            ['[SUN_SIGN]', '[RISING_SIGN]', '[MOON_SIGN]', '[MOON_ELEMENT]', '[CONCERN]'],
-                            [$sunSign, $risingSign, $moonSign, $moonElement, $concern],
+                            ['[SUN_SIGN]', '[RISING_SIGN]', '[MOON_SIGN]', '[MOON_ELEMENT]', '[CONCERN]', '[FUSION_KEY]'],
+                            [$sunSign, $risingSign, $moonSign, $moonElement, $concern, $fusionKey],
                             $key
                         );
                         
