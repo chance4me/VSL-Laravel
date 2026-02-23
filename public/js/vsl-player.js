@@ -647,6 +647,7 @@ var AudioController = /*#__PURE__*/function () {
     key: "onEnded",
     value: function onEnded() {
       var _currentScene$screens2,
+        _currentScene$screens3,
         _this5 = this;
       this.isPlaying = false;
 
@@ -655,22 +656,38 @@ var AudioController = /*#__PURE__*/function () {
       var currentScene = player.scenes[player.currentScene];
       if (!currentScene) return;
 
+      // Stop at Scene1 screen 6 (scene index 0 or sceneId 'scene1-opening', screen index 5 or screenId 'screen-6')
+      var currentScreen = (_currentScene$screens2 = currentScene.screens) === null || _currentScene$screens2 === void 0 ? void 0 : _currentScene$screens2[player.currentScreen];
+      var isScene1 = player.currentScene === 0 || currentScene.id === 'scene1-opening';
+      var isScreen6 = player.currentScreen === 5 || (currentScreen === null || currentScreen === void 0 ? void 0 : currentScreen.screenId) === 'screen-6';
+      if (isScene1 && isScreen6) {
+        console.log('[AudioController] Scene1 screen 6 finished - stopping playback', {
+          sceneIndex: player.currentScene,
+          sceneId: currentScene.id,
+          screenIndex: player.currentScreen,
+          screenId: currentScreen === null || currentScreen === void 0 ? void 0 : currentScreen.screenId
+        });
+        player.pause();
+        // Ensure screen doesn't change by explicitly preventing any further transitions
+        return;
+      }
+
       // Check if there are more screens in the current scene
-      if (player.currentScreen < (((_currentScene$screens2 = currentScene.screens) === null || _currentScene$screens2 === void 0 ? void 0 : _currentScene$screens2.length) || 0) - 1) {
-        var _currentScene$screens3;
+      if (player.currentScreen < (((_currentScene$screens3 = currentScene.screens) === null || _currentScene$screens3 === void 0 ? void 0 : _currentScene$screens3.length) || 0) - 1) {
+        var _currentScene$screens4;
         // Move to next screen in current scene
         console.log('[AudioController] Moving to next screen:', {
           sceneId: currentScene.id,
           currentScreen: player.currentScreen,
           nextScreen: player.currentScreen + 1,
-          totalScreens: ((_currentScene$screens3 = currentScene.screens) === null || _currentScene$screens3 === void 0 ? void 0 : _currentScene$screens3.length) || 0
+          totalScreens: ((_currentScene$screens4 = currentScene.screens) === null || _currentScene$screens4 === void 0 ? void 0 : _currentScene$screens4.length) || 0
         });
         player.currentScreen++;
         player.handleScreenChange();
 
         // Load and play next screen audio
         setTimeout(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8() {
-          var _currentScene$screens4;
+          var _currentScene$screens5;
           var nextScreen;
           return _regenerator().w(function (_context8) {
             while (1) switch (_context8.n) {
@@ -678,7 +695,7 @@ var AudioController = /*#__PURE__*/function () {
                 _context8.n = 1;
                 return player.ensureCurrentScreenAudio();
               case 1:
-                nextScreen = (_currentScene$screens4 = currentScene.screens) === null || _currentScene$screens4 === void 0 ? void 0 : _currentScene$screens4[player.currentScreen];
+                nextScreen = (_currentScene$screens5 = currentScene.screens) === null || _currentScene$screens5 === void 0 ? void 0 : _currentScene$screens5[player.currentScreen];
                 if (nextScreen !== null && nextScreen !== void 0 && nextScreen.audioUrl) {
                   _this5.loadAudio(nextScreen.audioUrl);
                   if (player.isPlaying) {
@@ -754,6 +771,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   return _createClass(SubtitleRenderer, [{
     key: "init",
     value: function init() {
+      var _this6 = this;
       var root = document.getElementById('vsl-player-root');
       if (!root) {
         console.error('[SubtitleRenderer] Root element not found');
@@ -763,6 +781,72 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       this.container.className = 'subtitle-container';
       this.container.style.cssText = 'position: absolute; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none;';
       root.appendChild(this.container);
+
+      // Event delegation for button clicks (e.g. "LET'S GET STARTED" on Scene1 screen 6)
+      // Using delegation so it works regardless of re-renders
+      this.container.addEventListener('click', function (e) {
+        var _currentScene$screens6;
+        var btn = e.target.closest('.vsl-button-twinkle');
+        if (!btn) return;
+        console.log('[SubtitleRenderer] Button clicked - continuing to next screen');
+        var player = _this6.player;
+        var currentScene = player.scenes[player.currentScene];
+        if (!currentScene) return;
+        if (player.currentScreen < (((_currentScene$screens6 = currentScene.screens) === null || _currentScene$screens6 === void 0 ? void 0 : _currentScene$screens6.length) || 0) - 1) {
+          player.currentScreen++;
+          player.handleScreenChange();
+          setTimeout(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0() {
+            var _currentScene$screens7;
+            var nextScreen;
+            return _regenerator().w(function (_context0) {
+              while (1) switch (_context0.n) {
+                case 0:
+                  _context0.n = 1;
+                  return player.ensureCurrentScreenAudio();
+                case 1:
+                  nextScreen = (_currentScene$screens7 = currentScene.screens) === null || _currentScene$screens7 === void 0 ? void 0 : _currentScene$screens7[player.currentScreen];
+                  if (nextScreen !== null && nextScreen !== void 0 && nextScreen.audioUrl) {
+                    player.audioController.loadAudio(nextScreen.audioUrl);
+                    player.isPlaying = true;
+                    player.audioController.play();
+                    player.startTimeUpdate();
+                  }
+                case 2:
+                  return _context0.a(2);
+              }
+            }, _callee0);
+          })), 100);
+        } else {
+          if (player.currentScene < player.scenes.length - 1) {
+            player.currentScene++;
+            player.currentScreen = 0;
+            player.handleSceneChange();
+            player.handleScreenChange();
+            setTimeout(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1() {
+              var _nextScene$screens3;
+              var nextScene, nextScreen;
+              return _regenerator().w(function (_context1) {
+                while (1) switch (_context1.n) {
+                  case 0:
+                    _context1.n = 1;
+                    return player.ensureCurrentScreenAudio();
+                  case 1:
+                    nextScene = player.scenes[player.currentScene];
+                    nextScreen = nextScene === null || nextScene === void 0 || (_nextScene$screens3 = nextScene.screens) === null || _nextScene$screens3 === void 0 ? void 0 : _nextScene$screens3[0];
+                    if (nextScreen !== null && nextScreen !== void 0 && nextScreen.audioUrl) {
+                      player.audioController.loadAudio(nextScreen.audioUrl);
+                      player.isPlaying = true;
+                      player.audioController.play();
+                      player.startTimeUpdate();
+                    }
+                  case 2:
+                    return _context1.a(2);
+                }
+              }, _callee1);
+            })), 100);
+          }
+        }
+      });
       this.update();
     }
   }, {
@@ -781,6 +865,11 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       }
       var subtitle = currentScreenData.subtitle;
       var audioElement = (_this$player$audioCon = this.player.audioController) === null || _this$player$audioCon === void 0 ? void 0 : _this$player$audioCon.audioElement;
+
+      // Check if we're at Scene1 screen 6 - if so, keep it displayed even after audio ends
+      var isScene1 = this.player.currentScene === 0 || (currentSceneData === null || currentSceneData === void 0 ? void 0 : currentSceneData.id) === 'scene1-opening';
+      var isScreen6 = this.player.currentScreen === 5 || (currentScreenData === null || currentScreenData === void 0 ? void 0 : currentScreenData.screenId) === 'screen-6';
+      var isScene1Screen6 = isScene1 && isScreen6;
       if (this.player.isPlaying && audioElement && !audioElement.paused) {
         var currentAudioTime = audioElement.currentTime;
         this.audioTimeRef = currentAudioTime;
@@ -791,10 +880,20 @@ var SubtitleRenderer = /*#__PURE__*/function () {
             this.render();
           }
         } else if (currentAudioTime > subtitle.endTime) {
-          this.clear();
+          // Don't clear if we're at Scene1 screen 6 - keep it displayed
+          if (!isScene1Screen6) {
+            this.clear();
+          } else {
+            // Keep Scene1 screen 6 displayed even after audio ends
+            this.render();
+          }
         }
       } else if (((_this$displayedSubtit2 = this.displayedSubtitle) === null || _this$displayedSubtit2 === void 0 ? void 0 : _this$displayedSubtit2.id) === subtitle.id) {
-        // Keep displaying if already shown
+        // Keep displaying if already shown (especially for Scene1 screen 6)
+        this.render();
+      } else if (isScene1Screen6) {
+        // If we're at Scene1 screen 6, render it even if not playing
+        this.displayedSubtitle = subtitle;
         this.render();
       } else {
         this.clear();
@@ -803,7 +902,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "render",
     value: function render() {
-      var _this6 = this;
+      var _this7 = this;
       if (!this.displayedSubtitle || !this.container) return;
       this.container.innerHTML = '';
 
@@ -820,11 +919,17 @@ var SubtitleRenderer = /*#__PURE__*/function () {
           return 0;
         });
         sortedSections.forEach(function (section) {
-          var sectionEl = _this6.renderSection(section);
+          var sectionEl = _this7.renderSection(section);
           if (sectionEl) {
-            _this6.container.appendChild(sectionEl);
+            _this7.container.appendChild(sectionEl);
           }
         });
+
+        // Enable pointer-events on the container when buttons are present
+        var hasButtons = this.container.querySelectorAll('.vsl-button-twinkle').length > 0;
+        if (hasButtons) {
+          this.container.style.pointerEvents = 'auto';
+        }
       } else {
         // Plain text fallback
         var position = this.displayedSubtitle.position || 'bottom';
@@ -837,17 +942,17 @@ var SubtitleRenderer = /*#__PURE__*/function () {
           'font-weight': 'normal',
           'text-shadow': '0 0 6px rgba(255, 255, 255, 0.25), 0 0 3px rgba(255, 255, 255, 0.15)'
         };
-        var textStyleStr = Object.entries(textStyle).map(function (_ref4) {
-          var _ref5 = _slicedToArray(_ref4, 2),
-            k = _ref5[0],
-            v = _ref5[1];
-          return "".concat(k, ": ").concat(v);
-        }).join('; ');
-        var subtitleEl = document.createElement('div');
-        subtitleEl.style.cssText = Object.entries(positionStyle).map(function (_ref6) {
+        var textStyleStr = Object.entries(textStyle).map(function (_ref6) {
           var _ref7 = _slicedToArray(_ref6, 2),
             k = _ref7[0],
             v = _ref7[1];
+          return "".concat(k, ": ").concat(v);
+        }).join('; ');
+        var subtitleEl = document.createElement('div');
+        subtitleEl.style.cssText = Object.entries(positionStyle).map(function (_ref8) {
+          var _ref9 = _slicedToArray(_ref8, 2),
+            k = _ref9[0],
+            v = _ref9[1];
           return "".concat(k, ": ").concat(v);
         }).join('; ') + ';';
         subtitleEl.className = 'subtitle-text';
@@ -875,27 +980,15 @@ var SubtitleRenderer = /*#__PURE__*/function () {
         posStyle.display = 'flex';
         posStyle['justify-content'] = 'center';
         posStyle['align-items'] = 'center';
-        sectionEl.style.cssText = Object.entries(posStyle).map(function (_ref8) {
-          var _ref9 = _slicedToArray(_ref8, 2),
-            k = _ref9[0],
-            v = _ref9[1];
-          return "".concat(k, ": ").concat(v);
-        }).join('; ') + ';';
-        sectionEl.innerHTML = this.renderBirthInfoCard(section);
-      } else if (section.sectionType === 'image') {
-        // Add flex centering for image sections
-        posStyle.display = 'flex';
-        posStyle['justify-content'] = 'center';
-        posStyle['align-items'] = 'center';
         sectionEl.style.cssText = Object.entries(posStyle).map(function (_ref0) {
           var _ref1 = _slicedToArray(_ref0, 2),
             k = _ref1[0],
             v = _ref1[1];
           return "".concat(k, ": ").concat(v);
         }).join('; ') + ';';
-        sectionEl.innerHTML = this.renderImageSection(section);
-      } else if (section.sectionType === 'video') {
-        // Add flex centering for video sections
+        sectionEl.innerHTML = this.renderBirthInfoCard(section);
+      } else if (section.sectionType === 'image') {
+        // Add flex centering for image sections
         posStyle.display = 'flex';
         posStyle['justify-content'] = 'center';
         posStyle['align-items'] = 'center';
@@ -905,15 +998,27 @@ var SubtitleRenderer = /*#__PURE__*/function () {
             v = _ref11[1];
           return "".concat(k, ": ").concat(v);
         }).join('; ') + ';';
+        sectionEl.innerHTML = this.renderImageSection(section);
+      } else if (section.sectionType === 'video') {
+        // Add flex centering for video sections
+        posStyle.display = 'flex';
+        posStyle['justify-content'] = 'center';
+        posStyle['align-items'] = 'center';
+        sectionEl.style.cssText = Object.entries(posStyle).map(function (_ref12) {
+          var _ref13 = _slicedToArray(_ref12, 2),
+            k = _ref13[0],
+            v = _ref13[1];
+          return "".concat(k, ": ").concat(v);
+        }).join('; ') + ';';
         var videoElement = this.renderVideoSection(section);
         if (videoElement) {
           sectionEl.appendChild(videoElement);
         }
       } else {
-        sectionEl.style.cssText = Object.entries(posStyle).map(function (_ref12) {
-          var _ref13 = _slicedToArray(_ref12, 2),
-            k = _ref13[0],
-            v = _ref13[1];
+        sectionEl.style.cssText = Object.entries(posStyle).map(function (_ref14) {
+          var _ref15 = _slicedToArray(_ref14, 2),
+            k = _ref15[0],
+            v = _ref15[1];
           return "".concat(k, ": ").concat(v);
         }).join('; ') + ';';
         sectionEl.innerHTML = this.renderTextSection(section);
@@ -923,23 +1028,23 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "renderTextSection",
     value: function renderTextSection(section) {
-      var _this7 = this;
+      var _this8 = this;
       var hasBackground = section.background !== false;
       var alignment = section.alignment || 'center';
       var html = '<div style="line-height: 1.4; text-align: ' + alignment + ';">';
       (section.segments || []).forEach(function (segment) {
-        var style = _this7.getSegmentStyle(segment.style, segment.elementType);
-        var styleStr = Object.entries(style).map(function (_ref14) {
-          var _ref15 = _slicedToArray(_ref14, 2),
-            k = _ref15[0],
-            v = _ref15[1];
+        var style = _this8.getSegmentStyle(segment.style, segment.elementType);
+        var styleStr = Object.entries(style).map(function (_ref16) {
+          var _ref17 = _slicedToArray(_ref16, 2),
+            k = _ref17[0],
+            v = _ref17[1];
           return "".concat(k, ": ").concat(v);
         }).join('; ');
         var text = segment.text.replace(/\n/g, '<br>');
 
         // Render as button if elementType is 'button', otherwise as span
         if (segment.elementType === 'button') {
-          html += "<button style=\"".concat(styleStr, "\" class=\"vsl-button-twinkle\">").concat(text, "</button>");
+          html += "<button style=\"".concat(styleStr, "; pointer-events: auto;\" class=\"vsl-button-twinkle\">").concat(text, "</button>");
         } else {
           html += "<span style=\"".concat(styleStr, "\">").concat(text, "</span>");
         }
@@ -954,7 +1059,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
     key: "renderBirthInfoCard",
     value: function renderBirthInfoCard(section) {
       var columns = section.columns || [];
-      var html = '<div style="display: inline-flex; border-radius: 0.75rem; border: 1px solid rgba(180, 180, 200, 0.2); background-color: rgba(15, 20, 40, 0.55); padding: 1rem 2.5rem; gap: 3rem;">';
+      var html = '<div style="display: inline-flex; border-radius: 0.75rem; border: 1px solid rgba(180, 180, 200, 0.2); margin-bottom: 1rem; background-color: rgba(15, 20, 40, 0.55); padding: 1rem 2.5rem; gap: 3rem;">';
       columns.forEach(function (col) {
         html += "\n                <div style=\"text-align: center;\">\n                    <p style=\"color: #FAED7D; font-size: 1rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.35rem; text-shadow: 0 1px 2px rgba(0,0,0,0.5), 0 0 6px rgba(255, 255, 255, 0.25), 0 0 3px rgba(255, 255, 255, 0.15);\">".concat(col.label, "</p>\n                    <p style=\"color: #FFFFFF; font-size: 1.25rem; font-weight: 400; text-shadow: 0 1px 2px rgba(0,0,0,0.5), 0 0 6px rgba(255, 255, 255, 0.25), 0 0 3px rgba(255, 255, 255, 0.15);\">").concat(col.value, "</p>\n                </div>\n            ");
       });
@@ -975,10 +1080,10 @@ var SubtitleRenderer = /*#__PURE__*/function () {
         borderRadius: imageStyle.borderRadius || '0.5rem',
         objectFit: 'contain',
         boxShadow: '0 20px 60px rgba(0,0,0,0.5)'
-      }).map(function (_ref16) {
-        var _ref17 = _slicedToArray(_ref16, 2),
-          k = _ref17[0],
-          v = _ref17[1];
+      }).map(function (_ref18) {
+        var _ref19 = _slicedToArray(_ref18, 2),
+          k = _ref19[0],
+          v = _ref19[1];
         return "".concat(k, ": ").concat(v);
       }).join('; ');
       return "<img src=\"".concat(imageUrl, "\" alt=\"Natal Chart\" style=\"").concat(styleStr, "\" class=\"transition-opacity\" loading=\"eager\" />");
@@ -997,10 +1102,10 @@ var SubtitleRenderer = /*#__PURE__*/function () {
         borderRadius: videoStyle.borderRadius || '0.5rem',
         objectFit: 'contain',
         boxShadow: '0 20px 60px rgba(0,0,0,0.5)'
-      }).map(function (_ref18) {
-        var _ref19 = _slicedToArray(_ref18, 2),
-          k = _ref19[0],
-          v = _ref19[1];
+      }).map(function (_ref20) {
+        var _ref21 = _slicedToArray(_ref20, 2),
+          k = _ref21[0],
+          v = _ref21[1];
         return "".concat(k, ": ").concat(v);
       }).join('; ');
 
@@ -1085,6 +1190,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       } else if (position === 'bottom') {
         css.bottom = '0';
         if (margin !== null && margin !== void 0 && margin.bottom) css['margin-bottom'] = margin.bottom;
+        if (margin !== null && margin !== void 0 && margin.top) css['margin-top'] = margin.top; // Allow top margin to move bottom-positioned elements up
       } else if (position === 'center') {
         css.top = '50%';
         css.transform = 'translate(-50%, -50%)';
@@ -1097,6 +1203,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
     value: function clear() {
       if (this.container) {
         this.container.innerHTML = '';
+        this.container.style.pointerEvents = 'none';
       }
       this.displayedSubtitle = null;
     }
@@ -1127,7 +1234,6 @@ var SceneManager = /*#__PURE__*/function () {
   }, {
     key: "updateScenes",
     value: function updateScenes() {
-      var _this8 = this;
       if (!this.container) return;
       var currentScene = this.player.scenes[this.player.currentScene];
       if (!currentScene) return;
@@ -1139,56 +1245,40 @@ var SceneManager = /*#__PURE__*/function () {
       overlay.style.cssText = 'position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.4);';
       sceneEl.appendChild(overlay);
 
-      // Play/Pause button
-      var controls = document.createElement('div');
-      controls.style.cssText = 'position: absolute; top: 1rem; left: 1rem; z-index: 20;';
-      var playPauseBtn = document.createElement('button');
-      playPauseBtn.id = 'play-pause-btn';
-      playPauseBtn.className = 'vsl-play-pause-btn';
-      playPauseBtn.textContent = this.player.isPlaying ? 'Pause' : 'Play';
-      controls.appendChild(playPauseBtn);
-      sceneEl.appendChild(controls);
+      // Play/Pause button - HIDDEN
+      // const controls = document.createElement('div');
+      // controls.style.cssText = 'position: absolute; top: 1rem; left: 1rem; z-index: 20;';
+      // const playPauseBtn = document.createElement('button');
+      // playPauseBtn.id = 'play-pause-btn';
+      // playPauseBtn.className = 'vsl-play-pause-btn';
+      // playPauseBtn.textContent = this.player.isPlaying ? 'Pause' : 'Play';
+      // controls.appendChild(playPauseBtn);
+      // sceneEl.appendChild(controls);
 
       // Bind click handler to the button element directly
-      playPauseBtn.addEventListener('click', /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0() {
-        var _t4;
-        return _regenerator().w(function (_context0) {
-          while (1) switch (_context0.p = _context0.n) {
-            case 0:
-              if (!_this8.player.isPlaying) {
-                _context0.n = 1;
-                break;
-              }
-              _this8.player.pause();
-              playPauseBtn.textContent = 'Play';
-              _context0.n = 4;
-              break;
-            case 1:
-              _context0.p = 1;
-              _context0.n = 2;
-              return _this8.player.play();
-            case 2:
-              playPauseBtn.textContent = 'Pause';
-              _context0.n = 4;
-              break;
-            case 3:
-              _context0.p = 3;
-              _t4 = _context0.v;
-              console.error('[SceneManager] Play failed:', _t4);
-              playPauseBtn.textContent = 'Play';
-            case 4:
-              return _context0.a(2);
-          }
-        }, _callee0, null, [[1, 3]]);
-      })));
+      // playPauseBtn.addEventListener('click', async () => {
+      //     if (this.player.isPlaying) {
+      //         this.player.pause();
+      //         playPauseBtn.textContent = 'Play';
+      //     } else {
+      //         try {
+      //             await this.player.play();
+      //             playPauseBtn.textContent = 'Pause';
+      //         } catch (error) {
+      //             console.error('[SceneManager] Play failed:', error);
+      //             playPauseBtn.textContent = 'Play';
+      //         }
+      //     }
+      // });
+
       this.container.appendChild(sceneEl);
     }
   }, {
     key: "getCurrentScreen",
     value: function getCurrentScreen() {
-      var _currentScene$screens5;
+      var _currentScene$screens8;
       var currentScene = this.player.scenes[this.player.currentScene];
-      return (currentScene === null || currentScene === void 0 || (_currentScene$screens5 = currentScene.screens) === null || _currentScene$screens5 === void 0 ? void 0 : _currentScene$screens5[this.player.currentScreen]) || null;
+      return (currentScene === null || currentScene === void 0 || (_currentScene$screens8 = currentScene.screens) === null || _currentScene$screens8 === void 0 ? void 0 : _currentScene$screens8[this.player.currentScreen]) || null;
     }
   }, {
     key: "preloadNextScreen",
@@ -1217,71 +1307,71 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "startPreloading",
     value: function () {
-      var _startPreloading = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1() {
-        var firstScreen, screenKey, _t5;
-        return _regenerator().w(function (_context1) {
-          while (1) switch (_context1.p = _context1.n) {
+      var _startPreloading = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10() {
+        var firstScreen, screenKey, _t4;
+        return _regenerator().w(function (_context10) {
+          while (1) switch (_context10.p = _context10.n) {
             case 0:
               if (!this.isPreloading) {
-                _context1.n = 1;
+                _context10.n = 1;
                 break;
               }
               console.warn('[ScreenPreloader] Already preloading, skipping');
               // Return a resolved promise so auto-play can still proceed
-              return _context1.a(2, Promise.resolve());
+              return _context10.a(2, Promise.resolve());
             case 1:
               if (this.player.subtitleContent) {
-                _context1.n = 2;
+                _context10.n = 2;
                 break;
               }
               console.warn('[ScreenPreloader] No subtitle content available');
               // Return a resolved promise so auto-play can still proceed (might already be loaded)
-              return _context1.a(2, Promise.resolve());
+              return _context10.a(2, Promise.resolve());
             case 2:
               this.isPreloading = true;
               this.buildPreloadQueue();
-              _context1.p = 3;
+              _context10.p = 3;
               // Preload first screen immediately and wait for it to complete
               firstScreen = this.getFirstScreen();
               if (!firstScreen) {
-                _context1.n = 6;
+                _context10.n = 6;
                 break;
               }
               screenKey = "".concat(firstScreen.sceneId, "-").concat(firstScreen.screenId); // Check if already loaded
               if (!this.loadedScreens.has(screenKey)) {
-                _context1.n = 4;
+                _context10.n = 4;
                 break;
               }
               console.log('[ScreenPreloader] First screen already loaded:', screenKey);
               this.isPreloading = false;
-              return _context1.a(2, Promise.resolve());
+              return _context10.a(2, Promise.resolve());
             case 4:
-              _context1.n = 5;
+              _context10.n = 5;
               return this.preloadScreen(firstScreen.sceneId, firstScreen.screenId, firstScreen.subtitleText);
             case 5:
               console.log('[ScreenPreloader] First screen preloaded, ready for auto-play');
-              _context1.n = 7;
+              _context10.n = 7;
               break;
             case 6:
               console.warn('[ScreenPreloader] No first screen found to preload');
             case 7:
               // Preload remaining screens in background (don't wait)
               this.preloadRemainingScreens();
-              _context1.n = 9;
+              _context10.n = 9;
               break;
             case 8:
-              _context1.p = 8;
-              _t5 = _context1.v;
-              console.error('[ScreenPreloader] Error during preloading:', _t5);
+              _context10.p = 8;
+              _t4 = _context10.v;
+              console.error('[ScreenPreloader] Error during preloading:', _t4);
               // Don't throw - let auto-play try anyway
             case 9:
-              _context1.p = 9;
+              _context10.p = 9;
               this.isPreloading = false;
-              return _context1.f(9);
+              return _context10.f(9);
             case 10:
-              return _context1.a(2);
+              return _context10.a(2);
           }
-        }, _callee1, this, [[3, 8, 9, 10]]);
+        }, _callee10, this, [[3, 8, 9, 10]]);
       }));
       function startPreloading() {
         return _startPreloading.apply(this, arguments);
@@ -1291,19 +1381,19 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "preloadRemainingScreens",
     value: function () {
-      var _preloadRemainingScreens = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee10() {
+      var _preloadRemainingScreens = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11() {
         var _this9 = this;
-        var _iterator, _step, _loop, _t6;
-        return _regenerator().w(function (_context11) {
-          while (1) switch (_context11.p = _context11.n) {
+        var _iterator, _step, _loop, _t5;
+        return _regenerator().w(function (_context12) {
+          while (1) switch (_context12.p = _context12.n) {
             case 0:
               // Preload remaining screens in background
               _iterator = _createForOfIteratorHelper(this.preloadQueue);
-              _context11.p = 1;
+              _context12.p = 1;
               _loop = /*#__PURE__*/_regenerator().m(function _loop() {
                 var item;
-                return _regenerator().w(function (_context10) {
-                  while (1) switch (_context10.n) {
+                return _regenerator().w(function (_context11) {
+                  while (1) switch (_context11.n) {
                     case 0:
                       item = _step.value;
                       if (!_this9.loadedScreens.has("".concat(item.sceneId, "-").concat(item.screenId))) {
@@ -1313,35 +1403,35 @@ var ScreenPreloader = /*#__PURE__*/function () {
                         });
                       }
                     case 1:
-                      return _context10.a(2);
+                      return _context11.a(2);
                   }
                 }, _loop);
               });
               _iterator.s();
             case 2:
               if ((_step = _iterator.n()).done) {
-                _context11.n = 4;
+                _context12.n = 4;
                 break;
               }
-              return _context11.d(_regeneratorValues(_loop()), 3);
+              return _context12.d(_regeneratorValues(_loop()), 3);
             case 3:
-              _context11.n = 2;
+              _context12.n = 2;
               break;
             case 4:
-              _context11.n = 6;
+              _context12.n = 6;
               break;
             case 5:
-              _context11.p = 5;
-              _t6 = _context11.v;
-              _iterator.e(_t6);
+              _context12.p = 5;
+              _t5 = _context12.v;
+              _iterator.e(_t5);
             case 6:
-              _context11.p = 6;
+              _context12.p = 6;
               _iterator.f();
-              return _context11.f(6);
+              return _context12.f(6);
             case 7:
-              return _context11.a(2);
+              return _context12.a(2);
           }
-        }, _callee10, this, [[1, 5, 6, 7]]);
+        }, _callee11, this, [[1, 5, 6, 7]]);
       }));
       function preloadRemainingScreens() {
         return _preloadRemainingScreens.apply(this, arguments);
@@ -1396,7 +1486,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "preloadScreen",
     value: function () {
-      var _preloadScreen = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11(sceneId, screenId, subtitleText) {
+      var _preloadScreen = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12(sceneId, screenId, subtitleText) {
         var retries,
           screenKey,
           _document$querySelect2,
@@ -1413,14 +1503,14 @@ var ScreenPreloader = /*#__PURE__*/function () {
           screen,
           existingSubtitle,
           _result$error,
-          _args12 = arguments,
-          _t7;
-        return _regenerator().w(function (_context12) {
-          while (1) switch (_context12.p = _context12.n) {
+          _args13 = arguments,
+          _t6;
+        return _regenerator().w(function (_context13) {
+          while (1) switch (_context13.p = _context13.n) {
             case 0:
-              retries = _args12.length > 3 && _args12[3] !== undefined ? _args12[3] : 3;
+              retries = _args13.length > 3 && _args13[3] !== undefined ? _args13[3] : 3;
               screenKey = "".concat(sceneId, "-").concat(screenId);
-              _context12.p = 1;
+              _context13.p = 1;
               requestBody = {
                 sceneId: sceneId,
                 screenId: screenId,
@@ -1433,7 +1523,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
               console.log('Request Body:', JSON.stringify(requestBody, null, 2));
               console.log('Subtitle Text Length:', (subtitleText === null || subtitleText === void 0 ? void 0 : subtitleText.length) || 0);
               console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-              _context12.n = 2;
+              _context13.n = 2;
               return fetch('/api/vsl/screen-audio', {
                 method: 'POST',
                 headers: {
@@ -1443,24 +1533,24 @@ var ScreenPreloader = /*#__PURE__*/function () {
                 body: JSON.stringify(requestBody)
               });
             case 2:
-              response = _context12.v;
+              response = _context13.v;
               console.log("\uD83D\uDCE5 [VSL Player] RESPONSE: /api/vsl/screen-audio (".concat(screenKey, ")"));
               console.log('Status:', response.status, response.statusText);
               if (response.ok) {
-                _context12.n = 4;
+                _context13.n = 4;
                 break;
               }
-              _context12.n = 3;
+              _context13.n = 3;
               return response.text();
             case 3:
-              errorText = _context12.v;
+              errorText = _context13.v;
               console.error("\u274C [VSL Player] Error Response (".concat(screenKey, "):"), errorText);
               throw new Error("HTTP ".concat(response.status, ": ").concat(response.statusText));
             case 4:
-              _context12.n = 5;
+              _context13.n = 5;
               return response.json();
             case 5:
-              result = _context12.v;
+              result = _context13.v;
               console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
               console.log("\uD83D\uDCE5 [VSL Player] RESPONSE DATA: /api/vsl/screen-audio (".concat(screenKey, ")"));
               console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
@@ -1474,7 +1564,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
               }
               console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
               if (!(result.success && result.data)) {
-                _context12.n = 7;
+                _context13.n = 7;
                 break;
               }
               _result$data2 = result.data, audioUrl = _result$data2.audioUrl, subtitle = _result$data2.subtitle, duration = _result$data2.duration; // Update screen data in scenes
@@ -1482,14 +1572,14 @@ var ScreenPreloader = /*#__PURE__*/function () {
                 return s.id === sceneId;
               });
               if (!scene) {
-                _context12.n = 6;
+                _context13.n = 6;
                 break;
               }
               screen = scene.screens.find(function (sc) {
                 return sc.screenId === screenId;
               });
               if (!screen) {
-                _context12.n = 6;
+                _context13.n = 6;
                 break;
               }
               existingSubtitle = screen.subtitle || {};
@@ -1509,36 +1599,36 @@ var ScreenPreloader = /*#__PURE__*/function () {
               screen.isLoaded = true;
 
               // Preload images/videos for this screen
-              _context12.n = 6;
+              _context13.n = 6;
               return this.preloadScreenImages(sceneId, screenId);
             case 6:
               this.loadedScreens.add(screenKey);
-              return _context12.a(2, true);
+              return _context13.a(2, true);
             case 7:
               throw new Error(((_result$error = result.error) === null || _result$error === void 0 ? void 0 : _result$error.message) || 'Unknown error');
             case 8:
-              _context12.n = 12;
+              _context13.n = 12;
               break;
             case 9:
-              _context12.p = 9;
-              _t7 = _context12.v;
-              console.error("[ScreenPreloader] Error loading screen ".concat(screenKey, " (").concat(retries, " retries left):"), _t7);
+              _context13.p = 9;
+              _t6 = _context13.v;
+              console.error("[ScreenPreloader] Error loading screen ".concat(screenKey, " (").concat(retries, " retries left):"), _t6);
               if (!(retries > 0)) {
-                _context12.n = 11;
+                _context13.n = 11;
                 break;
               }
-              _context12.n = 10;
+              _context13.n = 10;
               return new Promise(function (resolve) {
                 return setTimeout(resolve, 1000);
               });
             case 10:
-              return _context12.a(2, this.preloadScreen(sceneId, screenId, subtitleText, retries - 1));
+              return _context13.a(2, this.preloadScreen(sceneId, screenId, subtitleText, retries - 1));
             case 11:
-              return _context12.a(2, false);
+              return _context13.a(2, false);
             case 12:
-              return _context12.a(2);
+              return _context13.a(2);
           }
-        }, _callee11, this, [[1, 9]]);
+        }, _callee12, this, [[1, 9]]);
       }));
       function preloadScreen(_x, _x2, _x3) {
         return _preloadScreen.apply(this, arguments);
@@ -1671,31 +1761,31 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "preloadScreenImages",
     value: function () {
-      var _preloadScreenImages = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12(sceneId, screenId) {
+      var _preloadScreenImages = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(sceneId, screenId) {
         var _scene$screens3,
           _this11 = this,
           _this$player$astrolog2;
         var scene, screen, preloadPromises, _screen$mediaInfo, format, url, _screen$subtitle4;
-        return _regenerator().w(function (_context13) {
-          while (1) switch (_context13.n) {
+        return _regenerator().w(function (_context14) {
+          while (1) switch (_context14.n) {
             case 0:
               scene = this.player.scenes.find(function (s) {
                 return s.id === sceneId;
               });
               if (scene) {
-                _context13.n = 1;
+                _context14.n = 1;
                 break;
               }
-              return _context13.a(2);
+              return _context14.a(2);
             case 1:
               screen = (_scene$screens3 = scene.screens) === null || _scene$screens3 === void 0 ? void 0 : _scene$screens3.find(function (sc) {
                 return sc.screenId === screenId;
               });
               if (screen) {
-                _context13.n = 2;
+                _context14.n = 2;
                 break;
               }
-              return _context13.a(2);
+              return _context14.a(2);
             case 2:
               preloadPromises = []; // Use mediaInfo if available (from server)
               if (screen.mediaInfo) {
@@ -1724,12 +1814,12 @@ var ScreenPreloader = /*#__PURE__*/function () {
               if ((_this$player$astrolog2 = this.player.astrologyData) !== null && _this$player$astrolog2 !== void 0 && _this$player$astrolog2.chartImageUrl) {
                 preloadPromises.push(this.preloadImage(this.player.astrologyData.chartImageUrl));
               }
-              _context13.n = 3;
+              _context14.n = 3;
               return Promise.all(preloadPromises);
             case 3:
-              return _context13.a(2);
+              return _context14.a(2);
           }
-        }, _callee12, this);
+        }, _callee13, this);
       }));
       function preloadScreenImages(_x4, _x5) {
         return _preloadScreenImages.apply(this, arguments);

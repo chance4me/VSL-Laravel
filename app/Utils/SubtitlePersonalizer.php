@@ -72,6 +72,19 @@ class SubtitlePersonalizer
                         }
                     }
                     
+                    // Resolve content library references in layout (e.g., $sunCoreDescriptionBlock[$sunSign]['screen1']['segments'])
+                    if (isset($subtitle['layout']['sections'])) {
+                        $subtitle['layout'] = self::resolveContentLibraryReferences(
+                            $subtitle['layout'],
+                            $contentLibrary,
+                            $sunSign,
+                            $risingSign,
+                            $moonSign,
+                            $moonElement,
+                            $concern
+                        );
+                    }
+                    
                     // Fallback: If text is not set but layout exists, extract text from layout
                     if (!isset($subtitle['text']) && isset($subtitle['layout'])) {
                         $subtitle['text'] = self::extractTextFromLayout($subtitle['layout']);
@@ -523,4 +536,89 @@ class SubtitlePersonalizer
 
         return $layout;
     }
+
+    /**
+     * Resolve content library references in layout (e.g., _contentLibraryRef structures)
+     * Replaces placeholder references with actual content from content library
+     */
+    private static function resolveContentLibraryReferences(
+        array $layout,
+        array $contentLibrary,
+        string $sunSign,
+        string $risingSign,
+        string $moonSign,
+        string $moonElement,
+        string $concern
+    ): array {
+        if (!isset($layout['sections'])) {
+            return $layout;
+        }
+
+        foreach ($layout['sections'] as &$section) {
+            if (isset($section['segments'])) {
+                $resolvedSegments = [];
+                
+                foreach ($section['segments'] as $segment) {
+                    // Check if segment has _contentLibraryRef
+                    if (isset($segment['_contentLibraryRef'])) {
+                        $ref = $segment['_contentLibraryRef'];
+                        $variable = $ref['variable'] ?? '';
+                        $key = $ref['key'] ?? '';
+                        $path = $ref['path'] ?? [];
+                        
+                        // Resolve the key (replace placeholders like [SUN_SIGN])
+                        $resolvedKey = str_replace(
+                            ['[SUN_SIGN]', '[RISING_SIGN]', '[MOON_SIGN]', '[MOON_ELEMENT]', '[CONCERN]'],
+                            [$sunSign, $risingSign, $moonSign, $moonElement, $concern],
+                            $key
+                        );
+                        
+                        // Auto-convert camelCase variable name to UPPER_SNAKE_CASE library key
+                        // e.g. sunCoreDescriptionBlock → SUN_CORE_DESCRIPTION_BLOCK
+                        $libraryKey = strtoupper(preg_replace('/([a-z])([A-Z])/', '$1_$2', $variable));
+                        
+                        // Get content from library automatically
+                        $content = null;
+                        if (isset($contentLibrary[$libraryKey])) {
+                            $library = $contentLibrary[$libraryKey];
+                            if (isset($library[$resolvedKey])) {
+                                $content = $library[$resolvedKey];
+                                
+                                // Navigate through the path (e.g., ['screen1', 'segments'])
+                                foreach ($path as $pathKey) {
+                                    if (isset($content[$pathKey])) {
+                                        $content = $content[$pathKey];
+                                    } else {
+                                        $content = null;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        
+                        // If we got segments, merge them into resolved segments
+                        if (is_array($content)) {
+                            // Check if we need a specific segment by index
+                            $segmentIndex = $ref['index'] ?? null;
+                            if ($segmentIndex !== null && isset($content[$segmentIndex])) {
+                                // Get specific segment by index
+                                $resolvedSegments[] = $content[$segmentIndex];
+                            } else {
+                                // Get all segments
+                                $resolvedSegments = array_merge($resolvedSegments, $content);
+                            }
+                        }
+                    } else {
+                        // Regular segment, keep as is
+                        $resolvedSegments[] = $segment;
+                    }
+                }
+                
+                $section['segments'] = $resolvedSegments;
+            }
+        }
+
+        return $layout;
+    }
+
 }

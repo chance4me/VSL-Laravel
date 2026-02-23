@@ -47,7 +47,7 @@ $yellowNormal = [
 // 4. normal - Normal size white text with faint glow
 $normal = [
     'color' => $whiteColor,
-    'fontSize' => '1.125rem',
+    'fontSize' => '1.5rem',
     'fontWeight' => 'normal',
     'textShadow' => $faintGlow,
     'fontFamily' => $fontFamily,

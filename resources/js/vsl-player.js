@@ -452,6 +452,23 @@ class AudioController {
         
         if (!currentScene) return;
         
+        // Stop at Scene1 screen 6 (scene index 0 or sceneId 'scene1-opening', screen index 5 or screenId 'screen-6')
+        const currentScreen = currentScene.screens?.[player.currentScreen];
+        const isScene1 = player.currentScene === 0 || currentScene.id === 'scene1-opening';
+        const isScreen6 = player.currentScreen === 5 || currentScreen?.screenId === 'screen-6';
+        
+        if (isScene1 && isScreen6) {
+            console.log('[AudioController] Scene1 screen 6 finished - stopping playback', {
+                sceneIndex: player.currentScene,
+                sceneId: currentScene.id,
+                screenIndex: player.currentScreen,
+                screenId: currentScreen?.screenId
+            });
+            player.pause();
+            // Ensure screen doesn't change by explicitly preventing any further transitions
+            return;
+        }
+        
         // Check if there are more screens in the current scene
         if (player.currentScreen < (currentScene.screens?.length || 0) - 1) {
             // Move to next screen in current scene
@@ -540,6 +557,51 @@ class SubtitleRenderer {
         this.container.style.cssText = 'position: absolute; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none;';
         root.appendChild(this.container);
         
+        // Event delegation for button clicks (e.g. "LET'S GET STARTED" on Scene1 screen 6)
+        // Using delegation so it works regardless of re-renders
+        this.container.addEventListener('click', (e) => {
+            const btn = e.target.closest('.vsl-button-twinkle');
+            if (!btn) return;
+            
+            console.log('[SubtitleRenderer] Button clicked - continuing to next screen');
+            const player = this.player;
+            const currentScene = player.scenes[player.currentScene];
+            if (!currentScene) return;
+            
+            if (player.currentScreen < (currentScene.screens?.length || 0) - 1) {
+                player.currentScreen++;
+                player.handleScreenChange();
+                setTimeout(async () => {
+                    await player.ensureCurrentScreenAudio();
+                    const nextScreen = currentScene.screens?.[player.currentScreen];
+                    if (nextScreen?.audioUrl) {
+                        player.audioController.loadAudio(nextScreen.audioUrl);
+                        player.isPlaying = true;
+                        player.audioController.play();
+                        player.startTimeUpdate();
+                    }
+                }, 100);
+            } else {
+                if (player.currentScene < player.scenes.length - 1) {
+                    player.currentScene++;
+                    player.currentScreen = 0;
+                    player.handleSceneChange();
+                    player.handleScreenChange();
+                    setTimeout(async () => {
+                        await player.ensureCurrentScreenAudio();
+                        const nextScene = player.scenes[player.currentScene];
+                        const nextScreen = nextScene?.screens?.[0];
+                        if (nextScreen?.audioUrl) {
+                            player.audioController.loadAudio(nextScreen.audioUrl);
+                            player.isPlaying = true;
+                            player.audioController.play();
+                            player.startTimeUpdate();
+                        }
+                    }, 100);
+                }
+            }
+        });
+        
         this.update();
     }
 
@@ -560,6 +622,11 @@ class SubtitleRenderer {
         const subtitle = currentScreenData.subtitle;
         const audioElement = this.player.audioController?.audioElement;
         
+        // Check if we're at Scene1 screen 6 - if so, keep it displayed even after audio ends
+        const isScene1 = this.player.currentScene === 0 || currentSceneData?.id === 'scene1-opening';
+        const isScreen6 = this.player.currentScreen === 5 || currentScreenData?.screenId === 'screen-6';
+        const isScene1Screen6 = isScene1 && isScreen6;
+        
         if (this.player.isPlaying && audioElement && !audioElement.paused) {
             const currentAudioTime = audioElement.currentTime;
             this.audioTimeRef = currentAudioTime;
@@ -570,10 +637,20 @@ class SubtitleRenderer {
                     this.render();
                 }
             } else if (currentAudioTime > subtitle.endTime) {
-                this.clear();
+                // Don't clear if we're at Scene1 screen 6 - keep it displayed
+                if (!isScene1Screen6) {
+                    this.clear();
+                } else {
+                    // Keep Scene1 screen 6 displayed even after audio ends
+                    this.render();
+                }
             }
         } else if (this.displayedSubtitle?.id === subtitle.id) {
-            // Keep displaying if already shown
+            // Keep displaying if already shown (especially for Scene1 screen 6)
+            this.render();
+        } else if (isScene1Screen6) {
+            // If we're at Scene1 screen 6, render it even if not playing
+            this.displayedSubtitle = subtitle;
             this.render();
         } else {
             this.clear();
@@ -604,6 +681,12 @@ class SubtitleRenderer {
                     this.container.appendChild(sectionEl);
                 }
             });
+            
+            // Enable pointer-events on the container when buttons are present
+            const hasButtons = this.container.querySelectorAll('.vsl-button-twinkle').length > 0;
+            if (hasButtons) {
+                this.container.style.pointerEvents = 'auto';
+            }
         } else {
             // Plain text fallback
             const position = this.displayedSubtitle.position || 'bottom';
@@ -691,7 +774,7 @@ class SubtitleRenderer {
             
             // Render as button if elementType is 'button', otherwise as span
             if (segment.elementType === 'button') {
-                html += `<button style="${styleStr}" class="vsl-button-twinkle">${text}</button>`;
+                html += `<button style="${styleStr}; pointer-events: auto;" class="vsl-button-twinkle">${text}</button>`;
             } else {
                 html += `<span style="${styleStr}">${text}</span>`;
             }
@@ -707,7 +790,7 @@ class SubtitleRenderer {
 
     renderBirthInfoCard(section) {
         const columns = section.columns || [];
-        let html = '<div style="display: inline-flex; border-radius: 0.75rem; border: 1px solid rgba(180, 180, 200, 0.2); background-color: rgba(15, 20, 40, 0.55); padding: 1rem 2.5rem; gap: 3rem;">';
+        let html = '<div style="display: inline-flex; border-radius: 0.75rem; border: 1px solid rgba(180, 180, 200, 0.2); margin-bottom: 1rem; background-color: rgba(15, 20, 40, 0.55); padding: 1rem 2.5rem; gap: 3rem;">';
         
         columns.forEach(col => {
             html += `
@@ -841,6 +924,7 @@ class SubtitleRenderer {
         } else if (position === 'bottom') {
             css.bottom = '0';
             if (margin?.bottom) css['margin-bottom'] = margin.bottom;
+            if (margin?.top) css['margin-top'] = margin.top; // Allow top margin to move bottom-positioned elements up
         } else if (position === 'center') {
             css.top = '50%';
             css.transform = 'translate(-50%, -50%)';
@@ -853,6 +937,7 @@ class SubtitleRenderer {
     clear() {
         if (this.container) {
             this.container.innerHTML = '';
+            this.container.style.pointerEvents = 'none';
         }
         this.displayedSubtitle = null;
     }
@@ -908,31 +993,31 @@ class SceneManager {
         overlay.style.cssText = 'position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.4);';
         sceneEl.appendChild(overlay);
         
-        // Play/Pause button
-        const controls = document.createElement('div');
-        controls.style.cssText = 'position: absolute; top: 1rem; left: 1rem; z-index: 20;';
-        const playPauseBtn = document.createElement('button');
-        playPauseBtn.id = 'play-pause-btn';
-        playPauseBtn.className = 'vsl-play-pause-btn';
-        playPauseBtn.textContent = this.player.isPlaying ? 'Pause' : 'Play';
-        controls.appendChild(playPauseBtn);
-        sceneEl.appendChild(controls);
+        // Play/Pause button - HIDDEN
+        // const controls = document.createElement('div');
+        // controls.style.cssText = 'position: absolute; top: 1rem; left: 1rem; z-index: 20;';
+        // const playPauseBtn = document.createElement('button');
+        // playPauseBtn.id = 'play-pause-btn';
+        // playPauseBtn.className = 'vsl-play-pause-btn';
+        // playPauseBtn.textContent = this.player.isPlaying ? 'Pause' : 'Play';
+        // controls.appendChild(playPauseBtn);
+        // sceneEl.appendChild(controls);
         
         // Bind click handler to the button element directly
-        playPauseBtn.addEventListener('click', async () => {
-            if (this.player.isPlaying) {
-                this.player.pause();
-                playPauseBtn.textContent = 'Play';
-            } else {
-                try {
-                    await this.player.play();
-                    playPauseBtn.textContent = 'Pause';
-                } catch (error) {
-                    console.error('[SceneManager] Play failed:', error);
-                    playPauseBtn.textContent = 'Play';
-                }
-            }
-        });
+        // playPauseBtn.addEventListener('click', async () => {
+        //     if (this.player.isPlaying) {
+        //         this.player.pause();
+        //         playPauseBtn.textContent = 'Play';
+        //     } else {
+        //         try {
+        //             await this.player.play();
+        //             playPauseBtn.textContent = 'Pause';
+        //         } catch (error) {
+        //             console.error('[SceneManager] Play failed:', error);
+        //             playPauseBtn.textContent = 'Play';
+        //         }
+        //     }
+        // });
         
         this.container.appendChild(sceneEl);
     }

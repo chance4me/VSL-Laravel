@@ -185,15 +185,15 @@ return [
                                 'margin' => ['bottom' => '1.5rem'],
                                 'segments' => [
                                     [
-                                        'text' => "your natal reading reveals why you do what you do – your natural strengths \n and weaknesses, subconscious motivations, potential life challenges, and \n opportunities for growth in",
+                                        'text' => "your natal reading reveals why you do what you do – your natural strengths and weaknesses, subconscious motivations, potential life challenges, and opportunities for growth in",
                                         'style' => $fontStyles['italic'],
                                     ],
                                     [
-                                        'text' => " career, finance, relationships, and self-awareness.\n\n",
+                                        'text' => " career, finance, relationships, and self-awareness.\n",
                                         'style' => $fontStyles['yellowItalic'],
                                     ],
                                     [
-                                        'text' => "Because it gives you this unparalleled clarity around your soul purpose, many\n astrologers now believe that your natal chart is even more important than\n your Star Sign.",
+                                        'text' => "Because it gives you this unparalleled clarity around your soul purpose, many astrologers now believe that your natal chart is even more important than your Star Sign.",
                                         'style' => $fontStyles['italic'],
                                     ],
                                 ],
@@ -262,7 +262,7 @@ return [
                                         'style' => $fontStyles['yellowItalic'],
                                     ],
                                     [
-                                        'text' => "a snapshot of the sky the \n exact moment you were born.\n\n",
+                                        'text' => "a snapshot of the sky the exact moment you were born.\n\n",
                                         'style' => $fontStyles['italic'],
                                     ],
                                     [
@@ -274,7 +274,7 @@ return [
                                         'style' => $fontStyles['yellowItalic'],
                                     ],
                                     [
-                                        'text' => "your patterns… and \n your purpose",
+                                        'text' => "your patterns… and your purpose",
                                         'style' => $fontStyles['italic'],
                                     ],
                                 ],
@@ -375,20 +375,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -438,32 +424,58 @@ return [
     ],
     'scene2-sun-sign' => [
         'screens' => [
-            // Screen 1: From SUN_SIGN_BRIDGE[sun_sign]['screen1']
+            // Screen 1: From SUN_CORE_DESCRIPTION_BLOCK[sun_sign]['screen1']
             [
                 'screenId' => 'screen-1',
                 'subtitle' => [
-                    'id' => 'subtitle-sun-bridge-1',
-                    'dynamicContent' => [
-                        'type' => 'SUN_SIGN_BRIDGE',
-                        'key' => '[SUN_SIGN]',
-                        'subKey' => 'screen1',
-                    ],
+                    'id' => 'subtitle-1',
                     'position' => 'center',
                     'layout' => [
                         'type' => 'hero',
                         'sections' => [
                             [
-                                'id' => 'section-content',
-                                'position' => 'center',
+                                'id' => 'section-title',
+                                'position' => 'top',
                                 'alignment' => 'center',
                                 'background' => false,
-                                'margin' => ['top' => '1.5rem', 'bottom' => '1.5rem'],
+                                'margin' => ['top' => '1.5rem'],
                                 'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen1']['segments']
+                                    // Will be resolved with user's sun sign during personalization
                                     [
-                                        'text' => '', // Will be replaced with resolved text and style from dynamicContent
-                                        'style' => $fontStyles['normal'], // Default, will be overridden by resolved style
-                                        'placeholder' => true,
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen1', 'segments'],
+                                        ],
                                     ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-birth-info',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'sectionType' => 'birth-info-card',
+                                'background' => true,
+                                'margin' => ['top' => '-15rem'],
+                                'columns' => [
+                                    ['label' => 'DATE OF BIRTH', 'value' => '[DOB]', 'placeholder' => true],
+                                    ['label' => 'CITY OF BIRTH', 'value' => '[COB]', 'placeholder' => true],
+                                    ['label' => 'TIME OF BIRTH', 'value' => '[TOB]', 'placeholder' => true],
                                 ],
                             ],
                         ],
@@ -474,39 +486,427 @@ return [
             [
                 'screenId' => 'screen-2',
                 'subtitle' => [
-                    'id' => 'subtitle-sun-bridge-1',
-                    'dynamicContent' => [
-                        'type' => 'SUN_SIGN_BRIDGE',
-                        'key' => '[SUN_SIGN]',
-                        'subKey' => 'screen2',
+                    'id' => 'subtitle-2',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen2']['segments'][0]
+                                    // First segment: "On [DATE], at [TIME], in your location, your Sun was in [SUN_SIGN]."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen2', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [SUN_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen2', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
                 ],
             ],
             // Screen 3: From SUN_SIGN_BRIDGE[sun_sign]['screen1']
             [
                 'screenId' => 'screen-3',
                 'subtitle' => [
-                    'id' => 'subtitle-sun-bridge-1',
-                    'dynamicContent' => [
-                        'type' => 'SUN_SIGN_BRIDGE',
-                        'key' => '[SUN_SIGN]',
-                        'subKey' => 'screen1',
+                    'id' => 'subtitle-3',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen3']['segments'][0]
+                                    // First segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen3', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen3']['segments'][1]
+                                    // Second segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen3', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [SUN_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen3', 'segments'],
+                                            'index' => 2, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
                 ],
             ],
             // Screen 4: From SUN_SIGN_BRIDGE[sun_sign]['screen2']
             [
                 'screenId' => 'screen-4',
                 'subtitle' => [
-                    'id' => 'subtitle-sun-bridge-2',
-                    'dynamicContent' => [
-                        'type' => 'SUN_SIGN_BRIDGE',
-                        'key' => '[SUN_SIGN]',
-                        'subKey' => 'screen1',
+                    'id' => 'subtitle-4',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen3']['segments'][0]
+                                    // First segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen4', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen3']['segments'][1]
+                                    // Second segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen4', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [SUN_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen4', 'segments'],
+                                            'index' => 2, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
+                ],
+            ],
+            [
+                'screenId' => 'screen-5',
+                'subtitle' => [
+                    'id' => 'subtitle-5',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen3']['segments'][0]
+                                    // First segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen5', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [SUN_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen5', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'screenId' => 'screen-6',
+                'subtitle' => [
+                    'id' => 'subtitle-6',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen3']['segments'][0]
+                                    // First segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen6', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen3']['segments'][1]
+                                    // Second segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen6', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [SUN_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen6', 'segments'],
+                                            'index' => 2, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'screenId' => 'screen-7',
+                'subtitle' => [
+                    'id' => 'subtitle-7',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen3']['segments'][0]
+                                    // First segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen7', 'segments'],
+                                            'index' => 0, // Get first segment
+                                        ],
+                                    ],
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen3']['segments'][1]
+                                    // Second segment
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen7', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [SUN_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunCoreDescriptionBlock',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen7', 'segments'],
+                                            'index' => 2, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
             ],
         ],
@@ -517,26 +917,486 @@ return [
             [
                 'screenId' => 'screen-1',
                 'subtitle' => [
-                    'id' => 'subtitle-rising-core-1',
-                    'dynamicContent' => [
-                        'type' => 'RISING_CORE_DESCRIPTION_BLOCK',
-                        'key' => '[RISING_SIGN]',
-                        'subKey' => 'screen1',
-                    ],
+                    'id' => 'subtitle-1',
                     'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "Now, [NAME], your Sun sign reveals your core identity.\n",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                    [
+                                        'text' => "But there's another piece most people overlook – your Rising sign.",
+                                        'style' => $fontStyles['normal'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "Your Rising sign is calculated from your exact birth time and location.\n",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                    [
+                                        'text' => "It determines how you move through the world and the energy others perceive before you even speak.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
             ],
-            // Screen 2: From RISING_CORE_DESCRIPTION_BLOCK[rising_sign]['screen2']
+            // Screen 2: Rising sign identification
             [
                 'screenId' => 'screen-2',
                 'subtitle' => [
-                    'id' => 'subtitle-rising-core-2',
+                    'id' => 'subtitle-2',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "Based on your [TOB] in [COB], your Rising sign is [RISING_SIGN].\n",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "This gives you a mental quickness that people notice immediately.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 3: From RISING_CORE_DESCRIPTION_BLOCK[rising_sign]['screen2']
+            [
+                'screenId' => 'screen-3',
+                'subtitle' => [
+                    'id' => 'subtitle-3',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'risingCoreDescriptionBlock',
+                                            'key' => '[RISING_SIGN]',
+                                            'path' => ['screen3', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $risingCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [RISING_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'risingCoreDescriptionBlock',
+                                            'key' => '[RISING_SIGN]',
+                                            'path' => ['screen3', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'risingCoreDescriptionBlock',
+                                            'key' => '[RISING_SIGN]',
+                                            'path' => ['screen3', 'segments'],
+                                            'index' => 2, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 4: From RISING_CORE_DESCRIPTION_BLOCK[rising_sign]['screen3']
+            [
+                'screenId' => 'screen-4',
+                'subtitle' => [
+                    'id' => 'subtitle-4',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'risingCoreDescriptionBlock',
+                                            'key' => '[RISING_SIGN]',
+                                            'path' => ['screen4', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $risingCoreDescriptionBlock[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [RISING_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'risingCoreDescriptionBlock',
+                                            'key' => '[RISING_SIGN]',
+                                            'path' => ['screen4', 'segments'],
+                                            'index' => 1, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 5: Strengths can become exhausting
+            [
+                'screenId' => 'screen-5',
+                'subtitle' => [
+                    'id' => 'subtitle-5',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "strengths can become exhausting when you're not conscious of how much energy they require.\n",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                    [
+                                        'text' => "But here's what matters for you specifically, [NAME].",
+                                        'style' => $fontStyles['normal'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    // Reference: $sunsignbridge[$sunSign]['screen2']['segments'][1]
+                                    // Second segment: "As an [RISING_SIGN] Sun, you're bold, independent..."
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'sunSignBridge',
+                                            'key' => '[SUN_SIGN]',
+                                            'path' => ['screen5', 'segments'],
+                                            'index' => 0, // Get second segment
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 6: But here's what matters for you specifically
+            [
+                'screenId' => 'screen-6',
+                'subtitle' => [
+                    'id' => 'subtitle-6',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "But here's what matters for you specifically, [NAME].",
+                                        'style' => $fontStyles['yellowBig'],
+                                        'placeholder' => true,
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 7: From SUN_SIGN_BRIDGE[sun_sign]
+            [
+                'screenId' => 'screen-7',
+                'subtitle' => [
+                    'id' => 'subtitle-7',
                     'dynamicContent' => [
-                        'type' => 'RISING_CORE_DESCRIPTION_BLOCK',
-                        'key' => '[RISING_SIGN]',
-                        'subKey' => 'screen2',
+                        'type' => 'SUN_SIGN_BRIDGE',
+                        'key' => '[SUN_SIGN]',
+                        'subKey' => 'screen1',
                     ],
                     'position' => 'bottom',
+                ],
+            ],
+            // Screen 8: RISING_SUN_FUSION_SENTENCE (placeholder - needs to be created)
+            [
+                'screenId' => 'screen-8',
+                'subtitle' => [
+                    'id' => 'subtitle-8',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => '[RISING_SUN_FUSION_SENTENCE]',
+                                        'style' => $fontStyles['normal'],
+                                        'placeholder' => true,
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 9: This combination shapes...
+            [
+                'screenId' => 'screen-9',
+                'subtitle' => [
+                    'id' => 'subtitle-9',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "This combination shapes how you initiate experiences, relate to others, and navigate the world before you consciously think about it.",
+                                        'style' => $fontStyles['normal'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 10: Transition to Moon
+            [
+                'screenId' => 'screen-10',
+                'subtitle' => [
+                    'id' => 'subtitle-10',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "That pattern becomes even clearer when we look at your Moon placement.",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
             ],
         ],
