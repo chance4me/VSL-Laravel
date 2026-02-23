@@ -30,4 +30,15 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'astrology' => [
+        'user_id' => env('ASTROLOGY_API_USER_ID'),
+        'api_key' => env('ASTROLOGY_API_KEY'),
+        'base_url' => env('ASTROLOGY_API_BASE_URL', 'https://json.astrologyapi.com/v1'),
+    ],
+
+    'inworld' => [
+        'api_key' => env('INWORLD_API_KEY'),
+        'base_url' => env('INWORLD_API_BASE_URL', 'https://api.inworld.ai'),
+    ],
+
 ];

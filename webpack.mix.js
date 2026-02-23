@@ -12,6 +12,10 @@ const mix = require('laravel-mix');
  */
 
 mix.js('resources/js/app.js', 'public/js')
+    .js('resources/js/vsl-player.js', 'public/js')
+    .js('resources/js/vsl-landing-form.js', 'public/js')
+    .postCss('resources/css/vsl.css', 'public/css')
     .postCss('resources/css/app.css', 'public/css', [
         //
     ]);
+

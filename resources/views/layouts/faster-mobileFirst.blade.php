@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
-    @if($agent->isMobile())
+    @if(isset($agent) && $agent->isMobile())
         <link rel="stylesheet" href="{{ asset('assets') }}/css/datePicker.css"/>
     @endif
 
@@ -38,7 +38,7 @@
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA8ukcsqEp0kqUjnhq7ZBlNhl4RZkL3Ecw&libraries=places"></script>
 
 
-    @if($gtmContainerId)
+    @if(!empty($gtmContainerId))
         @include('google.gtmcontainer')
     @endif
 
@@ -49,6 +49,7 @@
     @yield('pre-script')
 
     <title> @yield('title', $texts->title ?? '')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
 </head>
 
@@ -79,23 +80,29 @@
 @yield('footer')
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" defer></script>
+{{-- Only load landing page scripts if we're on a landing page (check for nameForm) --}}
+@if(isset($texts) && isset($design_id))
 <script src="{{ asset('assets') }}/js/compositions/consentComposition.js"></script>
 <script src="{{ asset('assets') }}/js/compositions/propertyComposition.js"></script>
 <script src="{{ asset('assets') }}/js/compositions/leadComposition.js"></script>
 <script src="{{ asset('assets') }}/js/landerDynamic.js" type="module"></script>
 <script src="/astro_assets/common/js/cityAutofillHelper.js" ></script>
+@endif
 
 <script>
-    let isMobile = '{{ $agent->isMobile() ? 1 : 0 }}';
+    let isMobile = '{{ isset($agent) && $agent->isMobile() ? 1 : 0 }}';
 </script>
 
 @yield('scripts')
 
-@if($agent->isMobile())
-    <script src="{{ asset('assets') }}/js/date.js"  crossorigin="anonymous"></script>
-@else
-    <script src="/astro_assets/common/js/keyPressJS/keyPressWithArrowKey.js" ></script>
-    <script src="/astro_assets/common/js/dateHelperFunction.js" ></script>
+{{-- Only load date picker scripts if we're on a landing page --}}
+@if(isset($texts) && isset($design_id))
+    @if(isset($agent) && $agent->isMobile())
+        <script src="{{ asset('assets') }}/js/date.js"  crossorigin="anonymous"></script>
+    @else
+        <script src="/astro_assets/common/js/keyPressJS/keyPressWithArrowKey.js" ></script>
+        <script src="/astro_assets/common/js/dateHelperFunction.js" ></script>
+    @endif
 @endif
 
 </body>

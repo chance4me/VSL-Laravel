@@ -620,6 +620,7 @@ endif
 
 @section('scripts')
     <script type="text/javascript" src="{{ versionize($asset_path.'assets/js/custom.js') }}"></script>
+    <script src="{{ mix('js/vsl-landing-form.js') }}"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             let vh = window.innerHeight * 0.01;
