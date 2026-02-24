@@ -191,6 +191,268 @@
     background-color: rgba(0, 0, 0, 0.9);
 }
 
+/* Sales Page Layout */
+.sales-page-scroll {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(250, 237, 125, 0.3) transparent;
+}
+
+.sales-page-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sales-page-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sales-page-scroll::-webkit-scrollbar-thumb {
+    background: rgba(250, 237, 125, 0.3);
+    border-radius: 3px;
+}
+
+.sales-page-inner {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+/* Testimonial Cards */
+.sp-testimonials {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.sp-testimonials-heading {
+    color: #FFFFFF;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin: 0 0 0.15rem;
+    line-height: 1.3;
+    font-family: Georgia, 'Times New Roman', serif;
+    text-shadow: 0 0 10px rgba(250, 237, 125, 0.4), 0 0 20px rgba(250, 237, 125, 0.25);
+    animation: heading-glow 2.4s ease-in-out infinite alternate;
+}
+
+.sp-testimonials-heading-highlight {
+    color: #FAED7D;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 0 1.5rem;
+    line-height: 1.3;
+    font-family: Georgia, 'Times New Roman', serif;
+    text-shadow: 0 0 14px rgba(250, 237, 125, 0.7), 0 0 28px rgba(250, 237, 125, 0.4);
+    animation: heading-glow 2.4s ease-in-out infinite alternate;
+}
+
+.sp-testimonials-grid {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.sp-testimonial-card {
+    background: rgba(12, 18, 45, 0.8);
+    border-radius: 0.75rem;
+    padding: 1rem 1rem 1.25rem;
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px);
+}
+
+.sp-testimonial-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.sp-testimonial-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: #fff;
+    font-weight: 600;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.sp-testimonial-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    line-height: 1.2;
+}
+
+.sp-testimonial-stars {
+    color: #FAED7D;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.sp-testimonial-text {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    font-style: italic;
+    margin: 0;
+}
+
+.sp-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+.sp-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.sp-dot.active {
+    background: #FAED7D;
+}
+
+/* CTA Card */
+.sp-cta-card {
+    border: 2px solid rgba(250, 193, 7, 0.45);
+    border-radius: 1rem;
+    padding: 2rem 1.75rem;
+    background: rgba(8, 12, 32, 0.88);
+    backdrop-filter: blur(10px);
+    margin-bottom: 2rem;
+}
+
+.sp-cta-heading {
+    color: #FFFFFF;
+    font-size: 1.85rem;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 1.5rem;
+    line-height: 1.3;
+    text-shadow: 0 0 12px rgba(250, 237, 125, 0.6), 0 0 26px rgba(250, 237, 125, 0.35);
+    animation: heading-glow 2.4s ease-in-out infinite alternate;
+}
+
+.sp-cta-heading strong {
+    font-weight: 800;
+    color: #FAED7D;
+}
+
+/* Inline highlighted phrase inside paragraphs */
+.sp-inline-highlight {
+    color: #FAED7D;
+    text-shadow: 0 0 10px rgba(250, 237, 125, 0.7), 0 0 20px rgba(250, 237, 125, 0.4);
+}
+
+@keyframes heading-glow {
+    0% {
+        text-shadow: 0 0 6px rgba(250, 237, 125, 0.4), 0 0 14px rgba(250, 237, 125, 0.2);
+    }
+    100% {
+        text-shadow: 0 0 16px rgba(250, 237, 125, 0.9), 0 0 32px rgba(250, 237, 125, 0.6);
+    }
+}
+
+.sp-cta-paragraph {
+    text-align: center;
+    line-height: 1.65;
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+}
+
+.sp-cta-highlight {
+    text-align: center;
+    margin: 1.25rem 0;
+    font-size: 1.05rem;
+}
+
+/* Guarantee Card */
+.sp-guarantee-card {
+    border: 1px solid rgba(250, 193, 7, 0.25);
+    border-radius: 1rem;
+    padding: 1.75rem 1.5rem;
+    background: rgba(8, 12, 32, 0.72);
+    backdrop-filter: blur(6px);
+    margin-bottom: 2rem;
+}
+
+.sp-guarantee-paragraph {
+    text-align: center;
+    line-height: 1.6;
+    margin: 0 0 0.85rem;
+    font-size: 0.95rem;
+}
+
+.sp-guarantee-highlight-box {
+    border: 1px solid rgba(250, 193, 7, 0.35);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: rgba(250, 193, 7, 0.04);
+    margin-top: 1rem;
+}
+
+.sp-guarantee-highlight-box p {
+    margin: 0;
+    text-align: center;
+    line-height: 1.5;
+    font-size: 0.92rem;
+}
+
+/* Final CTA */
+.sp-final-cta {
+    text-align: center;
+    padding: 0.5rem 0 1rem;
+}
+
+.sp-final-cta-paragraph {
+    text-align: center;
+    line-height: 1.6;
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+}
+
+.sp-cta-button {
+    display: inline-block;
+    background: linear-gradient(to right, #F59E0B, #D97706);
+    color: #000 !important;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 1rem 2.25rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), 0 0 40px rgba(245, 158, 11, 0.2);
+    animation: twinkle 2s ease-in-out infinite;
+    margin-top: 0.5rem;
+    text-shadow: none !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sp-cta-button:hover {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.6), 0 0 50px rgba(245, 158, 11, 0.3);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .vsl-quiz-container {
@@ -217,5 +479,42 @@
     .subtitle-bg-container-light {
         padding: 1rem;
         max-width: 90%;
+    }
+
+    /* Sales page mobile */
+    .sales-page-inner {
+        padding: 1.25rem 1rem 2rem;
+    }
+
+    .sp-testimonials-heading,
+    .sp-testimonials-heading-highlight {
+        font-size: 1.25rem;
+    }
+
+    .sp-testimonials-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .sp-testimonial-card {
+        width: 90%;
+        max-width: 320px;
+    }
+
+    .sp-cta-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .sp-cta-heading {
+        font-size: 1.4rem;
+    }
+
+    .sp-guarantee-card {
+        padding: 1.25rem 1rem;
+    }
+
+    .sp-cta-button {
+        font-size: 0.85rem;
+        padding: 0.9rem 1.5rem;
     }
 }

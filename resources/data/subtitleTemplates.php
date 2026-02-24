@@ -15,6 +15,7 @@ $concernMoonBlock = require __DIR__ . '/contentLibrary/CONCERN_MOON_BLOCK.php';
 $closeConcernBlock1 = require __DIR__ . '/contentLibrary/CLOSE_CONCERN_BLOCK1.php';
 $closeConcernBlock2 = require __DIR__ . '/contentLibrary/CLOSE_CONCERN_BLOCK2.php';
 $closeConcernBlock3 = require __DIR__ . '/contentLibrary/CLOSE_CONCERN_BLOCK3.php';
+$closeSalesPage = require __DIR__ . '/contentLibrary/CLOSE_SALES_PAGE.php';
 
 return [
     'scene1-opening' => [
@@ -2402,40 +2403,576 @@ return [
     ],
     'scene6-closing' => [
         'screens' => [
-            // Screen 1: From CLOSE_CONCERN_BLOCK1[concern]
             [
                 'screenId' => 'screen-1',
                 'subtitle' => [
-                    'id' => 'subtitle-closing-1',
-                    'dynamicContent' => [
-                        'type' => 'CLOSE_CONCERN_BLOCK1',
-                        'key' => '[CONCERN]',
+                    'id' => 'subtitle-1',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "[NAME], over the last few minutes, we've explored your [SUN_SIGN], [RISING_SIGN] and your [MOON_SIGN].",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
                 ],
             ],
-            // Screen 2: From CLOSE_CONCERN_BLOCK2[concern]
             [
                 'screenId' => 'screen-2',
                 'subtitle' => [
-                    'id' => 'subtitle-closing-2',
-                    'dynamicContent' => [
-                        'type' => 'CLOSE_CONCERN_BLOCK2',
-                        'key' => '[CONCERN]',
+                    'id' => 'subtitle-2',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "And you've seen how these placements connect to ",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'closeConcernBlock1',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen1', 'segments'],
+                                            'index' => 0, // Get second segment
+                                        ],
+                                    ],
+                                    [
+                                        'text' => " right now.",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "But I need to be honest with you.\nWhat we’ve explored today is only a fraction of what your chart reveals.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
                 ],
             ],
-            // Screen 3: From CLOSE_CONCERN_BLOCK3[concern]
             [
                 'screenId' => 'screen-3',
                 'subtitle' => [
-                    'id' => 'subtitle-closing-3',
-                    'dynamicContent' => [
-                        'type' => 'CLOSE_CONCERN_BLOCK3',
-                        'key' => '[CONCERN]',
+                    'id' => 'subtitle-3',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "There are hidden patterns – what astrologers call aspects – that explain why you keep repeating certain cycles in career, money, relationships, home, and health.",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "These don’t show up in your Big 3… they live in your chart’s shadow zone, and they’re only revealed in the full report\nWe also haven’t looked at the powerful influence the 12 houses are having on different areas of life, ranging from personal identity and finances to relationships and career – and that’s where the real clarity comes from.\n\nThe Big 3 we covered today are the foundation – they explain your core identity, your life approach, and your emotional nature.\n\nBut your chart contains so much more that we haven't touched yet.\n\nFor someone with a [SUN_SIGN] Sun and [MOON_ELEMENT] Moon, your biggest opportunities rarely come from brute force — they come from alignment.\n\nHere's what's still hidden:",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
+                ],
+            ],
+            [
+                'screenId' => 'screen-4',
+                'subtitle' => [
+                    'id' => 'subtitle-4',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "Mercury – which determines how you think, communicate, and make decisions.",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "This is what shows you why certain choices feel right and others create internal conflict.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'screenId' => 'screen-5',
+                'subtitle' => [
+                    'id' => 'subtitle-5',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "Venus – which reveals how you love, what you value, and how you attract resources.",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "This explains your relationship patterns and why money flows the way it does for you.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'screenId' => 'screen-6',
+                'subtitle' => [
+                    'id' => 'subtitle-6',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "Mars – which shows how you take action, handle conflict, and pursue your goals.",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "This is the key to understanding why you move forward in some areas and stay stuck in others.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'screenId' => 'screen-7',
+                'subtitle' => [
+                    'id' => 'subtitle-7',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "Jupiter – which governs where opportunities flow most easily and where expansion happens naturally.",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "This placement alone can show you where to focus your energy for the fastest results.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'screenId' => 'screen-8',
+                'subtitle' => [
+                    'id' => 'subtitle-8',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "Saturn – which reveals where you're building mastery and long-term success.",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "This shows you what takes time but creates lasting stability.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'screenId' => 'screen-9',
+                'subtitle' => [
+                    'id' => 'subtitle-9',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "Together, these placements form the operating system behind your decisions, relationships, and results.",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "And we haven’t even explored the transformational forces shaping your creativity, love life, and how burnout may be draining your energy from within. That’s where Pluto and Neptune come in – and their message for you is powerful.\n\nEach of these planets sits in a specific area of your chart, governing everything from how you earn money to how you handle conflict to what you need from a partner. That's the level of detail your complete chart reveals.\n\nWe haven't looked at your aspect patterns yet, either – how these planets interact with each other in ways that create your unique strengths and challenges.\n\nAnd because your natal chart is your permanent blueprint, you'll be able to reference it every time life shifts – understanding why certain periods feel aligned and others feel like you're swimming upstream.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'screenId' => 'screen-10',
+                'subtitle' => [
+                    'id' => 'subtitle-10',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "This is why I want to offer you your Complete Natal Chart Report.",
+                                        'style' => $fontStyles['yellowBig'],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        'text' => "You'll get all ten planetary placements with detailed interpretations – not just what each planet means, but where in your life it's operating and how it shapes your decisions.\n\nYou'll see aspect patterns between your planets – the hidden connections creating tension or harmony that you've been feeling but couldn't explain.\n\nPlus your relationship patterns, career direction, financial tendencies, and your life purpose – all mapped through your unique planetary placements.\n\nIt's a comprehensive fifty-plus page personalized PDF delivered to you within minutes, filled with insights about yourself you've never known until now.\n\nNow, a professional astrologer would typically charge ninety-seven dollars or more for this level of detailed chart interpretation.\n\nBut because you've already started your reading here today, I can offer you the Complete Natal Chart Report for just thirty-seven dollars.\n\nThat's less than dinner out. A one-time investment for a lifetime of guidance.\n\nAnd this price is only available on this page right now.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 11: Sales Page (no audio - visual CTA)
+            [
+                'screenId' => 'screen-11',
+                'subtitle' => [
+                    'id' => 'subtitle-11-sales',
+                    'text' => '',
+                    'noAudio' => true,
+                    'layout' => [
+                        'type' => 'salesPage',
+                        'sections' => [
+                            // 1. Testimonials section
+                            [
+                                'id' => 'section-testimonials',
+                                'sectionType' => 'testimonials',
+                                'heading' => "Here's What Others Have Said",
+                                'headingHighlight' => "About Their Reports:",
+                                'items' => [
+                                    [
+                                        'name' => 'Sarah Mitchell',
+                                        'avatar' => '/images/avatars/1.png',
+                                        'stars' => 5,
+                                        'text' => "The biorhythm feature is genuinely useful. I check it before scheduling important things and it's been surprisingly accurate for tracking my energy levels.",
+                                    ],
+                                    [
+                                        'name' => 'Marcus Chen',
+                                        'avatar' => '/images/avatars/2.png',
+                                        'stars' => 5,
+                                        'text' => "Got the Transit Window Report for \$1 and it was actually worth way more. Helped me understand when to make my career move. Smart timing advice.",
+                                    ],
+                                    [
+                                        'name' => 'Elena Rodriguez',
+                                        'avatar' => '/images/avatars/3.png',
+                                        'stars' => 5,
+                                        'text' => "Daily horoscopes are personalized to my chart, not just my sun sign. That alone makes it better than the free stuff I used to read.",
+                                    ],
+                                ],
+                            ],
+                            // 2. CTA Card
+                            [
+                                'id' => 'section-cta-card',
+                                'sectionType' => 'ctaCard',
+                                'heading' => '[NAME],',
+                                'headingSuffix' => " You're\nHere Right Now For A Reason.",
+                                'segments' => [
+                                    // 0: Concern-specific opening paragraph
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'closeSalesPage',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen1', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                    // 1: Complete chart paragraph (same for all)
+                                    [
+                                        'text' => "The longer you go without seeing your <span class=\"sp-inline-highlight\">complete chart,</span> the longer these patterns keep running in the background, influencing your decisions without you realizing it.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                    // 2: Choice heading
+                                    [
+                                        'text' => "You have a choice right now.",
+                                        'style' => [
+                                            'color' => '#FAED7D',
+                                            'fontSize' => '1.1rem',
+                                            'fontWeight' => 'bold',
+                                        ],
+                                    ],
+                                    // 3: Concern-specific choice paragraph
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'closeSalesPage',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen1', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                    // 4: CTA paragraph
+                                    [
+                                        'text' => "Or you can click the button below right now and get your <span class=\"sp-inline-highlight\">Complete Natal Chart Report</span> delivered within minutes.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                            // 3. Guarantee Card
+                            [
+                                'id' => 'section-guarantee',
+                                'sectionType' => 'guaranteeCard',
+                                'segments' => [
+                                    // 0: Guarantee heading
+                                    [
+                                        'text' => "You'll finally see the full map of who you are and where you're going.",
+                                        'style' => [
+                                            'color' => '#FAED7D',
+                                            'fontSize' => '1.05rem',
+                                            'fontWeight' => 'semibold',
+                                            'fontStyle' => 'italic',
+                                        ],
+                                    ],
+                                    // 1: Money-back guarantee
+                                    [
+                                        'text' => "And I'm so confident this report will give you the clarity you're searching for that I'm including a <span class=\"sp-inline-highlight\">sixty-day money-back guarantee.</span>",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                    // 2: Refund text
+                                    [
+                                        'text' => "If you're not completely amazed by what you discover in your complete chart, just send us one email. We'll refund every penny. No questions asked. No hassle.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                    // 3: Highlight box (94% stat)
+                                    [
+                                        'text' => "<span class=\"sp-inline-highlight\">Ninety-four percent</span> of people who get their Complete Natal Chart Report say it's one of the most valuable investments they've made in understanding themselves.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                ],
+                            ],
+                            // 4. Final CTA
+                            [
+                                'id' => 'section-final-cta',
+                                'sectionType' => 'finalCta',
+                                'segments' => [
+                                    // 0: Urgency heading
+                                    [
+                                        'text' => "This moment won't last.",
+                                        'style' => [
+                                            'color' => '#FAED7D',
+                                            'fontSize' => '1.2rem',
+                                            'fontWeight' => 'bold',
+                                            'fontStyle' => 'italic',
+                                        ],
+                                    ],
+                                    // 1: Urgency text
+                                    [
+                                        'text' => "The insights waiting for you in your complete chart are available right now – but only if you take action before you leave this page.",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                    // 2: CTA prompt
+                                    [
+                                        'text' => "Click the button below now",
+                                        'style' => $fontStyles['italic'],
+                                    ],
+                                    // 3: CTA Button
+                                    [
+                                        'text' => "GET MY COMPLETE NATAL CHART REPORT - JUST \$37",
+                                        'elementType' => 'button',
+                                        'style' => [
+                                            'backgroundColor' => 'linear-gradient(to right, #F59E0B, #D97706)',
+                                            'color' => '#000000',
+                                            'fontSize' => '1rem',
+                                            'fontWeight' => 'bold',
+                                            'padding' => '1rem 2rem',
+                                            'borderRadius' => '2rem',
+                                            'textTransform' => 'uppercase',
+                                            'letterSpacing' => '0.05em',
+                                            'cursor' => 'pointer',
+                                            'boxShadow' => '0 0 20px rgba(245, 158, 11, 0.4), 0 0 40px rgba(245, 158, 11, 0.2)',
+                                            'border' => 'none',
+                                        ],
+                                        'buttonUrl' => '/checkout',
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
             ],
         ],
@@ -2453,5 +2990,6 @@ return [
         'CLOSE_CONCERN_BLOCK1' => $closeConcernBlock1,
         'CLOSE_CONCERN_BLOCK2' => $closeConcernBlock2,
         'CLOSE_CONCERN_BLOCK3' => $closeConcernBlock3,
+        'CLOSE_SALES_PAGE' => $closeSalesPage,
     ],
 ];

@@ -88,8 +88,13 @@ class SubtitlePersonalizer
                     }
                     
                     // Fallback: If text is not set but layout exists, extract text from layout
+                    // Skip for salesPage layouts (no TTS audio needed)
                     if (!isset($subtitle['text']) && isset($subtitle['layout'])) {
-                        $subtitle['text'] = self::extractTextFromLayout($subtitle['layout']);
+                        if (($subtitle['layout']['type'] ?? 'hero') !== 'salesPage') {
+                            $subtitle['text'] = self::extractTextFromLayout($subtitle['layout']);
+                        } else {
+                            $subtitle['text'] = '';
+                        }
                     }
                     
                     // Personalize text if it exists
@@ -293,6 +298,14 @@ class SubtitlePersonalizer
                     $text = self::personalizeText($text, $name, $concern, $sunSign, $risingSign, $moonSign, $dob, $tob, $cob, $moonElement, $moonPhase);
                     return array_merge($segment, ['text' => $text]);
                 }, $section['segments']);
+            }
+
+            // Handle heading property (for salesPage sections)
+            if (isset($section['heading'])) {
+                $updated['heading'] = self::personalizeText($section['heading'], $name, $concern, $sunSign, $risingSign, $moonSign, $dob, $tob, $cob, $moonElement, $moonPhase);
+            }
+            if (isset($section['headingSuffix'])) {
+                $updated['headingSuffix'] = self::personalizeText($section['headingSuffix'], $name, $concern, $sunSign, $risingSign, $moonSign, $dob, $tob, $cob, $moonElement, $moonPhase);
             }
 
             // Handle birth-info-card columns

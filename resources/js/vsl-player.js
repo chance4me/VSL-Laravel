@@ -60,6 +60,12 @@ class VSLPlayer {
         const screen = scene?.screens?.[this.currentScreen];
         if (!scene || !screen) return;
 
+        // Skip audio for noAudio screens (e.g., sales page)
+        if (screen.subtitle?.noAudio) {
+            console.log('[VSLPlayer] Screen has noAudio flag, skipping audio fetch:', screen.screenId);
+            return;
+        }
+
         // If already loaded, nothing to do
         if (screen.audioUrl && screen.subtitle?.startTime !== undefined) {
             console.log('[VSLPlayer] Current screen audio already loaded:', {
@@ -482,6 +488,19 @@ class AudioController {
             player.currentScreen++;
             player.handleScreenChange();
             
+            // Check if next screen is noAudio (e.g., sales page)
+            const nextScreenCheck = currentScene.screens?.[player.currentScreen];
+            if (nextScreenCheck?.subtitle?.noAudio) {
+                console.log('[AudioController] Next screen is noAudio, stopping playback and displaying screen');
+                player.isPlaying = false;
+                // Force render the subtitle
+                if (player.subtitleRenderer) {
+                    player.subtitleRenderer.displayedSubtitle = nextScreenCheck.subtitle;
+                    player.subtitleRenderer.render();
+                }
+                return;
+            }
+            
             // Load and play next screen audio
             setTimeout(async () => {
                 await player.ensureCurrentScreenAudio();
@@ -627,6 +646,17 @@ class SubtitleRenderer {
         const isScreen6 = this.player.currentScreen === 5 || currentScreenData?.screenId === 'screen-6';
         const isScene1Screen6 = isScene1 && isScreen6;
         
+        // Check if this is a noAudio screen (e.g., sales page) - render once, then preserve DOM for scrolling
+        const isNoAudio = subtitle?.noAudio === true;
+        if (isNoAudio) {
+            if (this.displayedSubtitle?.id !== subtitle.id) {
+                this.displayedSubtitle = subtitle;
+                this.render();
+            }
+            // Already rendered — skip re-render to preserve scroll position
+            return;
+        }
+        
         if (this.player.isPlaying && audioElement && !audioElement.paused) {
             const currentAudioTime = audioElement.currentTime;
             this.audioTimeRef = currentAudioTime;
@@ -661,6 +691,13 @@ class SubtitleRenderer {
         if (!this.displayedSubtitle || !this.container) return;
 
         this.container.innerHTML = '';
+
+        // Sales page layout - scrollable full-page CTA
+        if (this.displayedSubtitle.layout?.type === 'salesPage') {
+            this.renderSalesPageLayout(this.displayedSubtitle.layout);
+            this.container.style.pointerEvents = 'auto';
+            return;
+        }
 
         // Rich layout rendering
         if (this.displayedSubtitle.layout && this.displayedSubtitle.layout.sections) {
@@ -776,7 +813,9 @@ class SubtitleRenderer {
             if (segment.elementType === 'button') {
                 html += `<button style="${styleStr}; pointer-events: auto;" class="vsl-button-twinkle">${text}</button>`;
             } else {
-                html += `<span style="${styleStr}">${text}</span>`;
+                const isItalic = segment.style?.fontStyle === 'italic';
+                const inner = isItalic ? `<em>${text}</em>` : text;
+                html += `<span style="${styleStr}">${inner}</span>`;
             }
         });
         html += '</div>';
@@ -857,6 +896,182 @@ class SubtitleRenderer {
         
         return video;
     }
+
+    // ─── Sales Page Rendering ───────────────────────────────────────────
+
+    renderSalesPageLayout(layout) {
+        const scrollContainer = document.createElement('div');
+        scrollContainer.className = 'sales-page-scroll';
+
+        const inner = document.createElement('div');
+        inner.className = 'sales-page-inner';
+
+        (layout.sections || []).forEach(section => {
+            const el = this.renderSalesPageSection(section);
+            if (el) inner.appendChild(el);
+        });
+
+        scrollContainer.appendChild(inner);
+        this.container.appendChild(scrollContainer);
+    }
+
+    renderSalesPageSection(section) {
+        const type = section.sectionType;
+        if (type === 'testimonials') return this.renderTestimonialsSection(section);
+        if (type === 'ctaCard') return this.renderCtaCardSection(section);
+        if (type === 'guaranteeCard') return this.renderGuaranteeCardSection(section);
+        if (type === 'finalCta') return this.renderFinalCtaSection(section);
+        return null;
+    }
+
+    renderTestimonialsSection(section) {
+        const wrap = document.createElement('div');
+        wrap.className = 'sp-testimonials';
+
+        // Heading
+        const h = document.createElement('h2');
+        h.className = 'sp-testimonials-heading';
+        h.textContent = section.heading || '';
+        wrap.appendChild(h);
+
+        if (section.headingHighlight) {
+            const hh = document.createElement('h2');
+            hh.className = 'sp-testimonials-heading-highlight';
+            hh.textContent = section.headingHighlight;
+            wrap.appendChild(hh);
+        }
+
+        // Cards grid
+        const grid = document.createElement('div');
+        grid.className = 'sp-testimonials-grid';
+
+        (section.items || []).forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'sp-testimonial-card';
+            const avatarHtml = item.avatar
+                ? `<img class="sp-testimonial-avatar" src="${item.avatar}" alt="${item.name || ''}">`
+                : `<div class="sp-testimonial-avatar">${item.initials || ''}</div>`;
+            card.innerHTML = `
+                <div class="sp-testimonial-header">
+                    ${avatarHtml}
+                    <div>
+                        <div class="sp-testimonial-name">${item.name || ''}</div>
+                        <div class="sp-testimonial-stars">${'★'.repeat(item.stars || 5)}</div>
+                    </div>
+                </div>
+                <p class="sp-testimonial-text">${item.text || ''}</p>
+            `;
+            grid.appendChild(card);
+        });
+        wrap.appendChild(grid);
+
+        // Dots
+        const dots = document.createElement('div');
+        dots.className = 'sp-dots';
+        dots.innerHTML = '<span class="sp-dot"></span><span class="sp-dot active"></span><span class="sp-dot"></span>';
+        wrap.appendChild(dots);
+
+        return wrap;
+    }
+
+    renderCtaCardSection(section) {
+        const card = document.createElement('div');
+        card.className = 'sp-cta-card';
+
+        // Heading
+        const heading = document.createElement('h2');
+        heading.className = 'sp-cta-heading';
+        if (section.heading) {
+            const strong = document.createElement('strong');
+            strong.textContent = section.heading;
+            heading.appendChild(strong);
+        }
+        if (section.headingSuffix) {
+            heading.appendChild(document.createTextNode(section.headingSuffix));
+        }
+        card.appendChild(heading);
+
+        // Segments as paragraphs
+        (section.segments || []).forEach(seg => {
+            if (!seg.text) return;
+            const style = this.getSegmentStyle(seg.style);
+            const styleStr = Object.entries(style).map(([k, v]) => `${k}: ${v}`).join('; ');
+            const text = seg.text.replace(/\n/g, '<br>');
+
+            // Yellow bold segments → highlight style
+            const isHighlight = seg.style?.color === '#FAED7D' && (seg.style?.fontWeight === 'bold' || seg.style?.fontWeight === '700');
+
+            const p = document.createElement('p');
+            p.className = isHighlight ? 'sp-cta-highlight' : 'sp-cta-paragraph';
+            p.style.cssText = styleStr;
+            p.innerHTML = text;
+            card.appendChild(p);
+        });
+
+        return card;
+    }
+
+    renderGuaranteeCardSection(section) {
+        const card = document.createElement('div');
+        card.className = 'sp-guarantee-card';
+
+        (section.segments || []).forEach(seg => {
+            if (!seg.text) return;
+            const style = this.getSegmentStyle(seg.style);
+            const styleStr = Object.entries(style).map(([k, v]) => `${k}: ${v}`).join('; ');
+            const text = seg.text.replace(/\n/g, '<br>');
+
+            if (seg.highlightBox) {
+                // Render inside highlight box
+                const box = document.createElement('div');
+                box.className = 'sp-guarantee-highlight-box';
+                const p = document.createElement('p');
+                p.style.cssText = styleStr;
+                p.innerHTML = text;
+                box.appendChild(p);
+                card.appendChild(box);
+            } else {
+                const p = document.createElement('p');
+                p.className = 'sp-guarantee-paragraph';
+                p.style.cssText = styleStr;
+                p.innerHTML = text;
+                card.appendChild(p);
+            }
+        });
+
+        return card;
+    }
+
+    renderFinalCtaSection(section) {
+        const wrap = document.createElement('div');
+        wrap.className = 'sp-final-cta';
+
+        (section.segments || []).forEach(seg => {
+            if (!seg.text) return;
+
+            if (seg.elementType === 'button') {
+                const btn = document.createElement('a');
+                btn.className = 'sp-cta-button vsl-button-twinkle';
+                btn.href = seg.buttonUrl || '/checkout';
+                btn.textContent = seg.text;
+                btn.style.pointerEvents = 'auto';
+                wrap.appendChild(btn);
+            } else {
+                const style = this.getSegmentStyle(seg.style);
+                const styleStr = Object.entries(style).map(([k, v]) => `${k}: ${v}`).join('; ');
+                const text = seg.text.replace(/\n/g, '<br>');
+                const p = document.createElement('p');
+                p.className = 'sp-final-cta-paragraph';
+                p.style.cssText = styleStr;
+                p.innerHTML = text;
+                wrap.appendChild(p);
+            }
+        });
+
+        return wrap;
+    }
+
+    // ─── End Sales Page Rendering ────────────────────────────────────────
 
     getSegmentStyle(style, elementType = null) {
         if (!style) return {};

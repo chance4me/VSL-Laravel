@@ -102,7 +102,7 @@ var VSLPlayer = /*#__PURE__*/function () {
     key: "ensureCurrentScreenAudio",
     value: function () {
       var _ensureCurrentScreenAudio = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
-        var _scene$screens, _screen$subtitle, _screen$subtitle2, _this$subtitleContent;
+        var _scene$screens, _screen$subtitle, _screen$subtitle2, _screen$subtitle3, _this$subtitleContent;
         var scene, screen, subtitleText;
         return _regenerator().w(function (_context2) {
           while (1) switch (_context2.n) {
@@ -115,8 +115,15 @@ var VSLPlayer = /*#__PURE__*/function () {
               }
               return _context2.a(2);
             case 1:
-              if (!(screen.audioUrl && ((_screen$subtitle = screen.subtitle) === null || _screen$subtitle === void 0 ? void 0 : _screen$subtitle.startTime) !== undefined)) {
+              if (!((_screen$subtitle = screen.subtitle) !== null && _screen$subtitle !== void 0 && _screen$subtitle.noAudio)) {
                 _context2.n = 2;
+                break;
+              }
+              console.log('[VSLPlayer] Screen has noAudio flag, skipping audio fetch:', screen.screenId);
+              return _context2.a(2);
+            case 2:
+              if (!(screen.audioUrl && ((_screen$subtitle2 = screen.subtitle) === null || _screen$subtitle2 === void 0 ? void 0 : _screen$subtitle2.startTime) !== undefined)) {
+                _context2.n = 3;
                 break;
               }
               console.log('[VSLPlayer] Current screen audio already loaded:', {
@@ -125,13 +132,13 @@ var VSLPlayer = /*#__PURE__*/function () {
                 audioUrl: screen.audioUrl
               });
               return _context2.a(2);
-            case 2:
+            case 3:
               // Get subtitle text (same strategy as ScreenPreloader)
-              subtitleText = ((_screen$subtitle2 = screen.subtitle) === null || _screen$subtitle2 === void 0 ? void 0 : _screen$subtitle2.text) || ((_this$subtitleContent = this.subtitleContent) === null || _this$subtitleContent === void 0 || (_this$subtitleContent = _this$subtitleContent[scene.id]) === null || _this$subtitleContent === void 0 || (_this$subtitleContent = _this$subtitleContent.screens) === null || _this$subtitleContent === void 0 || (_this$subtitleContent = _this$subtitleContent.find(function (s) {
+              subtitleText = ((_screen$subtitle3 = screen.subtitle) === null || _screen$subtitle3 === void 0 ? void 0 : _screen$subtitle3.text) || ((_this$subtitleContent = this.subtitleContent) === null || _this$subtitleContent === void 0 || (_this$subtitleContent = _this$subtitleContent[scene.id]) === null || _this$subtitleContent === void 0 || (_this$subtitleContent = _this$subtitleContent.screens) === null || _this$subtitleContent === void 0 || (_this$subtitleContent = _this$subtitleContent.find(function (s) {
                 return s.screenId === screen.screenId;
               })) === null || _this$subtitleContent === void 0 || (_this$subtitleContent = _this$subtitleContent.subtitle) === null || _this$subtitleContent === void 0 ? void 0 : _this$subtitleContent.text);
               if (subtitleText) {
-                _context2.n = 3;
+                _context2.n = 4;
                 break;
               }
               console.warn('[VSLPlayer] No subtitleText found for current screen. Cannot fetch audio.', {
@@ -139,7 +146,7 @@ var VSLPlayer = /*#__PURE__*/function () {
                 screenId: screen.screenId
               });
               return _context2.a(2);
-            case 3:
+            case 4:
               console.log('[VSLPlayer] Loading audio for current screen:', {
                 sceneId: scene.id,
                 screenId: screen.screenId,
@@ -147,9 +154,9 @@ var VSLPlayer = /*#__PURE__*/function () {
               });
 
               // Fetch audio+timings for THIS screen (on-demand)
-              _context2.n = 4;
+              _context2.n = 5;
               return this.screenPreloader.preloadScreen(scene.id, screen.screenId, subtitleText);
-            case 4:
+            case 5:
               return _context2.a(2);
           }
         }, _callee2, this);
@@ -674,7 +681,7 @@ var AudioController = /*#__PURE__*/function () {
 
       // Check if there are more screens in the current scene
       if (player.currentScreen < (((_currentScene$screens3 = currentScene.screens) === null || _currentScene$screens3 === void 0 ? void 0 : _currentScene$screens3.length) || 0) - 1) {
-        var _currentScene$screens4;
+        var _currentScene$screens4, _currentScene$screens5, _nextScreenCheck$subt;
         // Move to next screen in current scene
         console.log('[AudioController] Moving to next screen:', {
           sceneId: currentScene.id,
@@ -685,9 +692,22 @@ var AudioController = /*#__PURE__*/function () {
         player.currentScreen++;
         player.handleScreenChange();
 
+        // Check if next screen is noAudio (e.g., sales page)
+        var nextScreenCheck = (_currentScene$screens5 = currentScene.screens) === null || _currentScene$screens5 === void 0 ? void 0 : _currentScene$screens5[player.currentScreen];
+        if (nextScreenCheck !== null && nextScreenCheck !== void 0 && (_nextScreenCheck$subt = nextScreenCheck.subtitle) !== null && _nextScreenCheck$subt !== void 0 && _nextScreenCheck$subt.noAudio) {
+          console.log('[AudioController] Next screen is noAudio, stopping playback and displaying screen');
+          player.isPlaying = false;
+          // Force render the subtitle
+          if (player.subtitleRenderer) {
+            player.subtitleRenderer.displayedSubtitle = nextScreenCheck.subtitle;
+            player.subtitleRenderer.render();
+          }
+          return;
+        }
+
         // Load and play next screen audio
         setTimeout(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8() {
-          var _currentScene$screens5;
+          var _currentScene$screens6;
           var nextScreen;
           return _regenerator().w(function (_context8) {
             while (1) switch (_context8.n) {
@@ -695,7 +715,7 @@ var AudioController = /*#__PURE__*/function () {
                 _context8.n = 1;
                 return player.ensureCurrentScreenAudio();
               case 1:
-                nextScreen = (_currentScene$screens5 = currentScene.screens) === null || _currentScene$screens5 === void 0 ? void 0 : _currentScene$screens5[player.currentScreen];
+                nextScreen = (_currentScene$screens6 = currentScene.screens) === null || _currentScene$screens6 === void 0 ? void 0 : _currentScene$screens6[player.currentScreen];
                 if (nextScreen !== null && nextScreen !== void 0 && nextScreen.audioUrl) {
                   _this5.loadAudio(nextScreen.audioUrl);
                   if (player.isPlaying) {
@@ -785,18 +805,18 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       // Event delegation for button clicks (e.g. "LET'S GET STARTED" on Scene1 screen 6)
       // Using delegation so it works regardless of re-renders
       this.container.addEventListener('click', function (e) {
-        var _currentScene$screens6;
+        var _currentScene$screens7;
         var btn = e.target.closest('.vsl-button-twinkle');
         if (!btn) return;
         console.log('[SubtitleRenderer] Button clicked - continuing to next screen');
         var player = _this6.player;
         var currentScene = player.scenes[player.currentScene];
         if (!currentScene) return;
-        if (player.currentScreen < (((_currentScene$screens6 = currentScene.screens) === null || _currentScene$screens6 === void 0 ? void 0 : _currentScene$screens6.length) || 0) - 1) {
+        if (player.currentScreen < (((_currentScene$screens7 = currentScene.screens) === null || _currentScene$screens7 === void 0 ? void 0 : _currentScene$screens7.length) || 0) - 1) {
           player.currentScreen++;
           player.handleScreenChange();
           setTimeout(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0() {
-            var _currentScene$screens7;
+            var _currentScene$screens8;
             var nextScreen;
             return _regenerator().w(function (_context0) {
               while (1) switch (_context0.n) {
@@ -804,7 +824,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
                   _context0.n = 1;
                   return player.ensureCurrentScreenAudio();
                 case 1:
-                  nextScreen = (_currentScene$screens7 = currentScene.screens) === null || _currentScene$screens7 === void 0 ? void 0 : _currentScene$screens7[player.currentScreen];
+                  nextScreen = (_currentScene$screens8 = currentScene.screens) === null || _currentScene$screens8 === void 0 ? void 0 : _currentScene$screens8[player.currentScreen];
                   if (nextScreen !== null && nextScreen !== void 0 && nextScreen.audioUrl) {
                     player.audioController.loadAudio(nextScreen.audioUrl);
                     player.isPlaying = true;
@@ -852,7 +872,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "update",
     value: function update() {
-      var _currentSceneData$scr, _this$player$audioCon, _this$displayedSubtit2;
+      var _currentSceneData$scr, _this$player$audioCon, _this$displayedSubtit3;
       if (!this.player.scenes.length || this.player.currentScene >= this.player.scenes.length) {
         this.clear();
         return;
@@ -870,12 +890,24 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       var isScene1 = this.player.currentScene === 0 || (currentSceneData === null || currentSceneData === void 0 ? void 0 : currentSceneData.id) === 'scene1-opening';
       var isScreen6 = this.player.currentScreen === 5 || (currentScreenData === null || currentScreenData === void 0 ? void 0 : currentScreenData.screenId) === 'screen-6';
       var isScene1Screen6 = isScene1 && isScreen6;
+
+      // Check if this is a noAudio screen (e.g., sales page) - render once, then preserve DOM for scrolling
+      var isNoAudio = (subtitle === null || subtitle === void 0 ? void 0 : subtitle.noAudio) === true;
+      if (isNoAudio) {
+        var _this$displayedSubtit;
+        if (((_this$displayedSubtit = this.displayedSubtitle) === null || _this$displayedSubtit === void 0 ? void 0 : _this$displayedSubtit.id) !== subtitle.id) {
+          this.displayedSubtitle = subtitle;
+          this.render();
+        }
+        // Already rendered — skip re-render to preserve scroll position
+        return;
+      }
       if (this.player.isPlaying && audioElement && !audioElement.paused) {
         var currentAudioTime = audioElement.currentTime;
         this.audioTimeRef = currentAudioTime;
         if (currentAudioTime >= subtitle.startTime && currentAudioTime <= subtitle.endTime) {
-          var _this$displayedSubtit;
-          if (((_this$displayedSubtit = this.displayedSubtitle) === null || _this$displayedSubtit === void 0 ? void 0 : _this$displayedSubtit.id) !== subtitle.id) {
+          var _this$displayedSubtit2;
+          if (((_this$displayedSubtit2 = this.displayedSubtitle) === null || _this$displayedSubtit2 === void 0 ? void 0 : _this$displayedSubtit2.id) !== subtitle.id) {
             this.displayedSubtitle = subtitle;
             this.render();
           }
@@ -888,7 +920,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
             this.render();
           }
         }
-      } else if (((_this$displayedSubtit2 = this.displayedSubtitle) === null || _this$displayedSubtit2 === void 0 ? void 0 : _this$displayedSubtit2.id) === subtitle.id) {
+      } else if (((_this$displayedSubtit3 = this.displayedSubtitle) === null || _this$displayedSubtit3 === void 0 ? void 0 : _this$displayedSubtit3.id) === subtitle.id) {
         // Keep displaying if already shown (especially for Scene1 screen 6)
         this.render();
       } else if (isScene1Screen6) {
@@ -902,9 +934,17 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "render",
     value: function render() {
-      var _this7 = this;
+      var _this$displayedSubtit4,
+        _this7 = this;
       if (!this.displayedSubtitle || !this.container) return;
       this.container.innerHTML = '';
+
+      // Sales page layout - scrollable full-page CTA
+      if (((_this$displayedSubtit4 = this.displayedSubtitle.layout) === null || _this$displayedSubtit4 === void 0 ? void 0 : _this$displayedSubtit4.type) === 'salesPage') {
+        this.renderSalesPageLayout(this.displayedSubtitle.layout);
+        this.container.style.pointerEvents = 'auto';
+        return;
+      }
 
       // Rich layout rendering
       if (this.displayedSubtitle.layout && this.displayedSubtitle.layout.sections) {
@@ -1046,7 +1086,10 @@ var SubtitleRenderer = /*#__PURE__*/function () {
         if (segment.elementType === 'button') {
           html += "<button style=\"".concat(styleStr, "; pointer-events: auto;\" class=\"vsl-button-twinkle\">").concat(text, "</button>");
         } else {
-          html += "<span style=\"".concat(styleStr, "\">").concat(text, "</span>");
+          var _segment$style;
+          var isItalic = ((_segment$style = segment.style) === null || _segment$style === void 0 ? void 0 : _segment$style.fontStyle) === 'italic';
+          var inner = isItalic ? "<em>".concat(text, "</em>") : text;
+          html += "<span style=\"".concat(styleStr, "\">").concat(inner, "</span>");
         }
       });
       html += '</div>';
@@ -1126,6 +1169,183 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       video.controls = section.controls || false;
       return video;
     }
+
+    // ─── Sales Page Rendering ───────────────────────────────────────────
+  }, {
+    key: "renderSalesPageLayout",
+    value: function renderSalesPageLayout(layout) {
+      var _this9 = this;
+      var scrollContainer = document.createElement('div');
+      scrollContainer.className = 'sales-page-scroll';
+      var inner = document.createElement('div');
+      inner.className = 'sales-page-inner';
+      (layout.sections || []).forEach(function (section) {
+        var el = _this9.renderSalesPageSection(section);
+        if (el) inner.appendChild(el);
+      });
+      scrollContainer.appendChild(inner);
+      this.container.appendChild(scrollContainer);
+    }
+  }, {
+    key: "renderSalesPageSection",
+    value: function renderSalesPageSection(section) {
+      var type = section.sectionType;
+      if (type === 'testimonials') return this.renderTestimonialsSection(section);
+      if (type === 'ctaCard') return this.renderCtaCardSection(section);
+      if (type === 'guaranteeCard') return this.renderGuaranteeCardSection(section);
+      if (type === 'finalCta') return this.renderFinalCtaSection(section);
+      return null;
+    }
+  }, {
+    key: "renderTestimonialsSection",
+    value: function renderTestimonialsSection(section) {
+      var wrap = document.createElement('div');
+      wrap.className = 'sp-testimonials';
+
+      // Heading
+      var h = document.createElement('h2');
+      h.className = 'sp-testimonials-heading';
+      h.textContent = section.heading || '';
+      wrap.appendChild(h);
+      if (section.headingHighlight) {
+        var hh = document.createElement('h2');
+        hh.className = 'sp-testimonials-heading-highlight';
+        hh.textContent = section.headingHighlight;
+        wrap.appendChild(hh);
+      }
+
+      // Cards grid
+      var grid = document.createElement('div');
+      grid.className = 'sp-testimonials-grid';
+      (section.items || []).forEach(function (item) {
+        var card = document.createElement('div');
+        card.className = 'sp-testimonial-card';
+        var avatarHtml = item.avatar ? "<img class=\"sp-testimonial-avatar\" src=\"".concat(item.avatar, "\" alt=\"").concat(item.name || '', "\">") : "<div class=\"sp-testimonial-avatar\">".concat(item.initials || '', "</div>");
+        card.innerHTML = "\n                <div class=\"sp-testimonial-header\">\n                    ".concat(avatarHtml, "\n                    <div>\n                        <div class=\"sp-testimonial-name\">").concat(item.name || '', "</div>\n                        <div class=\"sp-testimonial-stars\">").concat('★'.repeat(item.stars || 5), "</div>\n                    </div>\n                </div>\n                <p class=\"sp-testimonial-text\">").concat(item.text || '', "</p>\n            ");
+        grid.appendChild(card);
+      });
+      wrap.appendChild(grid);
+
+      // Dots
+      var dots = document.createElement('div');
+      dots.className = 'sp-dots';
+      dots.innerHTML = '<span class="sp-dot"></span><span class="sp-dot active"></span><span class="sp-dot"></span>';
+      wrap.appendChild(dots);
+      return wrap;
+    }
+  }, {
+    key: "renderCtaCardSection",
+    value: function renderCtaCardSection(section) {
+      var _this0 = this;
+      var card = document.createElement('div');
+      card.className = 'sp-cta-card';
+
+      // Heading
+      var heading = document.createElement('h2');
+      heading.className = 'sp-cta-heading';
+      if (section.heading) {
+        var strong = document.createElement('strong');
+        strong.textContent = section.heading;
+        heading.appendChild(strong);
+      }
+      if (section.headingSuffix) {
+        heading.appendChild(document.createTextNode(section.headingSuffix));
+      }
+      card.appendChild(heading);
+
+      // Segments as paragraphs
+      (section.segments || []).forEach(function (seg) {
+        var _seg$style, _seg$style2, _seg$style3;
+        if (!seg.text) return;
+        var style = _this0.getSegmentStyle(seg.style);
+        var styleStr = Object.entries(style).map(function (_ref22) {
+          var _ref23 = _slicedToArray(_ref22, 2),
+            k = _ref23[0],
+            v = _ref23[1];
+          return "".concat(k, ": ").concat(v);
+        }).join('; ');
+        var text = seg.text.replace(/\n/g, '<br>');
+
+        // Yellow bold segments → highlight style
+        var isHighlight = ((_seg$style = seg.style) === null || _seg$style === void 0 ? void 0 : _seg$style.color) === '#FAED7D' && (((_seg$style2 = seg.style) === null || _seg$style2 === void 0 ? void 0 : _seg$style2.fontWeight) === 'bold' || ((_seg$style3 = seg.style) === null || _seg$style3 === void 0 ? void 0 : _seg$style3.fontWeight) === '700');
+        var p = document.createElement('p');
+        p.className = isHighlight ? 'sp-cta-highlight' : 'sp-cta-paragraph';
+        p.style.cssText = styleStr;
+        p.innerHTML = text;
+        card.appendChild(p);
+      });
+      return card;
+    }
+  }, {
+    key: "renderGuaranteeCardSection",
+    value: function renderGuaranteeCardSection(section) {
+      var _this1 = this;
+      var card = document.createElement('div');
+      card.className = 'sp-guarantee-card';
+      (section.segments || []).forEach(function (seg) {
+        if (!seg.text) return;
+        var style = _this1.getSegmentStyle(seg.style);
+        var styleStr = Object.entries(style).map(function (_ref24) {
+          var _ref25 = _slicedToArray(_ref24, 2),
+            k = _ref25[0],
+            v = _ref25[1];
+          return "".concat(k, ": ").concat(v);
+        }).join('; ');
+        var text = seg.text.replace(/\n/g, '<br>');
+        if (seg.highlightBox) {
+          // Render inside highlight box
+          var box = document.createElement('div');
+          box.className = 'sp-guarantee-highlight-box';
+          var p = document.createElement('p');
+          p.style.cssText = styleStr;
+          p.innerHTML = text;
+          box.appendChild(p);
+          card.appendChild(box);
+        } else {
+          var _p = document.createElement('p');
+          _p.className = 'sp-guarantee-paragraph';
+          _p.style.cssText = styleStr;
+          _p.innerHTML = text;
+          card.appendChild(_p);
+        }
+      });
+      return card;
+    }
+  }, {
+    key: "renderFinalCtaSection",
+    value: function renderFinalCtaSection(section) {
+      var _this10 = this;
+      var wrap = document.createElement('div');
+      wrap.className = 'sp-final-cta';
+      (section.segments || []).forEach(function (seg) {
+        if (!seg.text) return;
+        if (seg.elementType === 'button') {
+          var btn = document.createElement('a');
+          btn.className = 'sp-cta-button vsl-button-twinkle';
+          btn.href = seg.buttonUrl || '/checkout';
+          btn.textContent = seg.text;
+          btn.style.pointerEvents = 'auto';
+          wrap.appendChild(btn);
+        } else {
+          var style = _this10.getSegmentStyle(seg.style);
+          var styleStr = Object.entries(style).map(function (_ref26) {
+            var _ref27 = _slicedToArray(_ref26, 2),
+              k = _ref27[0],
+              v = _ref27[1];
+            return "".concat(k, ": ").concat(v);
+          }).join('; ');
+          var text = seg.text.replace(/\n/g, '<br>');
+          var p = document.createElement('p');
+          p.className = 'sp-final-cta-paragraph';
+          p.style.cssText = styleStr;
+          p.innerHTML = text;
+          wrap.appendChild(p);
+        }
+      });
+      return wrap;
+    }
+
+    // ─── End Sales Page Rendering ────────────────────────────────────────
   }, {
     key: "getSegmentStyle",
     value: function getSegmentStyle(style) {
@@ -1276,9 +1496,9 @@ var SceneManager = /*#__PURE__*/function () {
   }, {
     key: "getCurrentScreen",
     value: function getCurrentScreen() {
-      var _currentScene$screens8;
+      var _currentScene$screens9;
       var currentScene = this.player.scenes[this.player.currentScene];
-      return (currentScene === null || currentScene === void 0 || (_currentScene$screens8 = currentScene.screens) === null || _currentScene$screens8 === void 0 ? void 0 : _currentScene$screens8[this.player.currentScreen]) || null;
+      return (currentScene === null || currentScene === void 0 || (_currentScene$screens9 = currentScene.screens) === null || _currentScene$screens9 === void 0 ? void 0 : _currentScene$screens9[this.player.currentScreen]) || null;
     }
   }, {
     key: "preloadNextScreen",
@@ -1382,7 +1602,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
     key: "preloadRemainingScreens",
     value: function () {
       var _preloadRemainingScreens = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11() {
-        var _this9 = this;
+        var _this11 = this;
         var _iterator, _step, _loop, _t5;
         return _regenerator().w(function (_context12) {
           while (1) switch (_context12.p = _context12.n) {
@@ -1396,9 +1616,9 @@ var ScreenPreloader = /*#__PURE__*/function () {
                   while (1) switch (_context11.n) {
                     case 0:
                       item = _step.value;
-                      if (!_this9.loadedScreens.has("".concat(item.sceneId, "-").concat(item.screenId))) {
+                      if (!_this11.loadedScreens.has("".concat(item.sceneId, "-").concat(item.screenId))) {
                         // Don't await - let it preload in background
-                        _this9.preloadScreen(item.sceneId, item.screenId, item.subtitleText)["catch"](function (err) {
+                        _this11.preloadScreen(item.sceneId, item.screenId, item.subtitleText)["catch"](function (err) {
                           console.warn("[ScreenPreloader] Failed to preload ".concat(item.sceneId, "-").concat(item.screenId, ":"), err);
                         });
                       }
@@ -1441,19 +1661,19 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "buildPreloadQueue",
     value: function buildPreloadQueue() {
-      var _this0 = this;
+      var _this12 = this;
       this.preloadQueue = [];
       this.player.scenes.forEach(function (scene) {
         if (scene.screens) {
           scene.screens.forEach(function (screen) {
-            var _screen$subtitle3, _this0$player$subtitl;
+            var _screen$subtitle4, _this12$player$subtit;
             var screenKey = "".concat(scene.id, "-").concat(screen.screenId);
-            if (_this0.loadedScreens.has(screenKey)) return;
-            var subtitleText = ((_screen$subtitle3 = screen.subtitle) === null || _screen$subtitle3 === void 0 ? void 0 : _screen$subtitle3.text) || ((_this0$player$subtitl = _this0.player.subtitleContent) === null || _this0$player$subtitl === void 0 || (_this0$player$subtitl = _this0$player$subtitl[scene.id]) === null || _this0$player$subtitl === void 0 || (_this0$player$subtitl = _this0$player$subtitl.screens) === null || _this0$player$subtitl === void 0 || (_this0$player$subtitl = _this0$player$subtitl.find(function (s) {
+            if (_this12.loadedScreens.has(screenKey)) return;
+            var subtitleText = ((_screen$subtitle4 = screen.subtitle) === null || _screen$subtitle4 === void 0 ? void 0 : _screen$subtitle4.text) || ((_this12$player$subtit = _this12.player.subtitleContent) === null || _this12$player$subtit === void 0 || (_this12$player$subtit = _this12$player$subtit[scene.id]) === null || _this12$player$subtit === void 0 || (_this12$player$subtit = _this12$player$subtit.screens) === null || _this12$player$subtit === void 0 || (_this12$player$subtit = _this12$player$subtit.find(function (s) {
               return s.screenId === screen.screenId;
-            })) === null || _this0$player$subtitl === void 0 || (_this0$player$subtitl = _this0$player$subtitl.subtitle) === null || _this0$player$subtitl === void 0 ? void 0 : _this0$player$subtitl.text);
+            })) === null || _this12$player$subtit === void 0 || (_this12$player$subtit = _this12$player$subtit.subtitle) === null || _this12$player$subtit === void 0 ? void 0 : _this12$player$subtit.text);
             if (subtitleText && subtitleText.length <= 2000) {
-              _this0.preloadQueue.push({
+              _this12.preloadQueue.push({
                 sceneId: scene.id,
                 screenId: screen.screenId,
                 subtitleText: subtitleText
@@ -1655,20 +1875,20 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "preloadImage",
     value: function preloadImage(url) {
-      var _this1 = this;
+      var _this13 = this;
       if (!url || this.preloadedImages.has(url)) {
         return Promise.resolve();
       }
       return new Promise(function (resolve) {
         var img = new Image();
         img.onload = function () {
-          _this1.preloadedImages.add(url);
+          _this13.preloadedImages.add(url);
           console.log('[ScreenPreloader] Image preloaded:', url);
           resolve();
         };
         img.onerror = function (error) {
           console.warn('[ScreenPreloader] Image preload failed:', url, error);
-          _this1.preloadedImages.add(url); // Mark as attempted
+          _this13.preloadedImages.add(url); // Mark as attempted
           resolve(); // Resolve anyway to not block
         };
         img.src = url;
@@ -1679,7 +1899,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "preloadVideo",
     value: function preloadVideo(url) {
-      var _this10 = this;
+      var _this14 = this;
       if (!url) {
         return Promise.resolve();
       }
@@ -1710,7 +1930,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
         var onCanPlay = function onCanPlay() {
           if (!hasResolved) {
             hasResolved = true;
-            _this10.preloadedVideos.set(url, video);
+            _this14.preloadedVideos.set(url, video);
             console.log('[ScreenPreloader] Video preloaded (canplay):', url);
             cleanup();
             resolve();
@@ -1720,7 +1940,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
           // Video metadata and first frame loaded
           if (!hasResolved) {
             hasResolved = true;
-            _this10.preloadedVideos.set(url, video);
+            _this14.preloadedVideos.set(url, video);
             console.log('[ScreenPreloader] Video preloaded (loadeddata):', url);
             cleanup();
             resolve();
@@ -1748,7 +1968,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
         setTimeout(function () {
           if (!hasResolved) {
             hasResolved = true;
-            _this10.preloadedVideos.set(url, video);
+            _this14.preloadedVideos.set(url, video);
             console.log('[ScreenPreloader] Video preload timeout (partial):', url);
             cleanup();
             resolve();
@@ -1763,9 +1983,9 @@ var ScreenPreloader = /*#__PURE__*/function () {
     value: function () {
       var _preloadScreenImages = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(sceneId, screenId) {
         var _scene$screens3,
-          _this11 = this,
+          _this15 = this,
           _this$player$astrolog2;
-        var scene, screen, preloadPromises, _screen$mediaInfo, format, url, _screen$subtitle4;
+        var scene, screen, preloadPromises, _screen$mediaInfo, format, url, _screen$subtitle5;
         return _regenerator().w(function (_context14) {
           while (1) switch (_context14.n) {
             case 0:
@@ -1799,12 +2019,12 @@ var ScreenPreloader = /*#__PURE__*/function () {
                 }
               } else {
                 // Fallback: parse layout sections (backward compatibility)
-                if ((_screen$subtitle4 = screen.subtitle) !== null && _screen$subtitle4 !== void 0 && (_screen$subtitle4 = _screen$subtitle4.layout) !== null && _screen$subtitle4 !== void 0 && _screen$subtitle4.sections) {
+                if ((_screen$subtitle5 = screen.subtitle) !== null && _screen$subtitle5 !== void 0 && (_screen$subtitle5 = _screen$subtitle5.layout) !== null && _screen$subtitle5 !== void 0 && _screen$subtitle5.sections) {
                   screen.subtitle.layout.sections.forEach(function (section) {
                     if (section.sectionType === 'image' && section.imageUrl) {
-                      preloadPromises.push(_this11.preloadImage(section.imageUrl));
+                      preloadPromises.push(_this15.preloadImage(section.imageUrl));
                     } else if (section.sectionType === 'video' && section.videoUrl) {
-                      preloadPromises.push(_this11.preloadVideo(section.videoUrl));
+                      preloadPromises.push(_this15.preloadVideo(section.videoUrl));
                     }
                   });
                 }
@@ -1843,7 +2063,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
   return _createClass(BackgroundMusic, [{
     key: "init",
     value: function init() {
-      var _this12 = this;
+      var _this16 = this;
       this.audioElement = document.createElement('audio');
       this.audioElement.src = '/audio/background-music.mp3';
       this.audioElement.preload = 'auto';
@@ -1854,19 +2074,19 @@ var BackgroundMusic = /*#__PURE__*/function () {
 
       // Add error event listener
       this.audioElement.addEventListener('error', function (e) {
-        var _this12$audioElement$, _this12$audioElement$2;
+        var _this16$audioElement$, _this16$audioElement$2;
         console.error('[BackgroundMusic] Audio error:', {
           error: e,
-          errorCode: (_this12$audioElement$ = _this12.audioElement.error) === null || _this12$audioElement$ === void 0 ? void 0 : _this12$audioElement$.code,
-          errorMessage: (_this12$audioElement$2 = _this12.audioElement.error) === null || _this12$audioElement$2 === void 0 ? void 0 : _this12$audioElement$2.message,
-          networkState: _this12.audioElement.networkState,
-          readyState: _this12.audioElement.readyState,
-          src: _this12.audioElement.src
+          errorCode: (_this16$audioElement$ = _this16.audioElement.error) === null || _this16$audioElement$ === void 0 ? void 0 : _this16$audioElement$.code,
+          errorMessage: (_this16$audioElement$2 = _this16.audioElement.error) === null || _this16$audioElement$2 === void 0 ? void 0 : _this16$audioElement$2.message,
+          networkState: _this16.audioElement.networkState,
+          readyState: _this16.audioElement.readyState,
+          src: _this16.audioElement.src
         });
 
         // Check for common error codes
-        if (_this12.audioElement.error) {
-          switch (_this12.audioElement.error.code) {
+        if (_this16.audioElement.error) {
+          switch (_this16.audioElement.error.code) {
             case 1:
               // MEDIA_ERR_ABORTED
               console.error('[BackgroundMusic] Media loading aborted');
@@ -1896,10 +2116,10 @@ var BackgroundMusic = /*#__PURE__*/function () {
       });
       this.audioElement.addEventListener('canplay', function () {
         console.log('[BackgroundMusic] Audio can play');
-        _this12.isReady = true;
+        _this16.isReady = true;
         // Try to play automatically when ready
-        if (!_this12.hasStarted) {
-          _this12.play();
+        if (!_this16.hasStarted) {
+          _this16.play();
         }
       });
       this.audioElement.addEventListener('canplaythrough', function () {
@@ -1913,9 +2133,9 @@ var BackgroundMusic = /*#__PURE__*/function () {
 
       // Listen for user interaction to unblock autoplay if blocked
       var startOnInteraction = function startOnInteraction() {
-        if (!_this12.hasStarted && _this12.isReady && _this12.autoplayBlocked) {
+        if (!_this16.hasStarted && _this16.isReady && _this16.autoplayBlocked) {
           console.log('[BackgroundMusic] User interaction detected, attempting to play');
-          _this12.play();
+          _this16.play();
         }
       };
 
@@ -1939,7 +2159,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
   }, {
     key: "play",
     value: function play() {
-      var _this13 = this;
+      var _this17 = this;
       if (!this.audioElement) {
         console.error('[BackgroundMusic] Audio element not initialized');
         return;
@@ -1958,28 +2178,28 @@ var BackgroundMusic = /*#__PURE__*/function () {
       if (playPromise !== undefined) {
         playPromise.then(function () {
           console.log('[BackgroundMusic] ✅ Playing successfully');
-          _this13.hasStarted = true;
-          _this13.autoplayBlocked = false;
+          _this17.hasStarted = true;
+          _this17.autoplayBlocked = false;
         })["catch"](function (error) {
           console.warn('[BackgroundMusic] ❌ Play failed:', error);
 
           // Try muted playback as fallback (many browsers allow muted autoplay)
           if (error.name === 'NotAllowedError') {
             console.log('[BackgroundMusic] Trying muted playback as fallback...');
-            var originalVolume = _this13.audioElement.volume;
-            _this13.audioElement.muted = true;
-            _this13.audioElement.volume = 0;
-            var mutedPlayPromise = _this13.audioElement.play();
+            var originalVolume = _this17.audioElement.volume;
+            _this17.audioElement.muted = true;
+            _this17.audioElement.volume = 0;
+            var mutedPlayPromise = _this17.audioElement.play();
             if (mutedPlayPromise !== undefined) {
               mutedPlayPromise.then(function () {
                 console.log('[BackgroundMusic] ✅ Playing muted (will unmute after user interaction)');
-                _this13.hasStarted = true;
-                _this13.autoplayBlocked = true; // Still marked as blocked so we can unmute later
+                _this17.hasStarted = true;
+                _this17.autoplayBlocked = true; // Still marked as blocked so we can unmute later
 
                 // Unmute on user interaction
                 var unmuteOnInteraction = function unmuteOnInteraction() {
-                  _this13.audioElement.muted = false;
-                  _this13.audioElement.volume = originalVolume;
+                  _this17.audioElement.muted = false;
+                  _this17.audioElement.volume = originalVolume;
                   console.log('[BackgroundMusic] Unmuted after user interaction');
                 };
                 document.addEventListener('click', unmuteOnInteraction, {
@@ -1992,9 +2212,9 @@ var BackgroundMusic = /*#__PURE__*/function () {
                 });
               })["catch"](function (mutedError) {
                 console.warn('[BackgroundMusic] Even muted playback failed:', mutedError);
-                _this13.autoplayBlocked = true;
-                _this13.audioElement.muted = false;
-                _this13.audioElement.volume = originalVolume;
+                _this17.autoplayBlocked = true;
+                _this17.audioElement.muted = false;
+                _this17.audioElement.volume = originalVolume;
                 console.warn('[BackgroundMusic] Music will start after user interaction.');
               });
             }
@@ -2002,7 +2222,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
             console.error('[BackgroundMusic] Audio format not supported by browser');
           } else {
             console.error('[BackgroundMusic] Unknown play error:', error);
-            _this13.autoplayBlocked = true;
+            _this17.autoplayBlocked = true;
           }
         });
       } else {
@@ -2039,7 +2259,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
   }, {
     key: "start",
     value: function start() {
-      var _this14 = this;
+      var _this18 = this;
       if (this.hasStarted) {
         console.log('[BackgroundMusic] Already started');
         return;
@@ -2051,10 +2271,10 @@ var BackgroundMusic = /*#__PURE__*/function () {
         // Audio still loading, wait for it to be ready
         console.log('[BackgroundMusic] Audio not ready yet, waiting...');
         var _onReady = function onReady() {
-          if (!_this14.hasStarted) {
-            _this14.play();
+          if (!_this18.hasStarted) {
+            _this18.play();
           }
-          _this14.audioElement.removeEventListener('canplay', _onReady);
+          _this18.audioElement.removeEventListener('canplay', _onReady);
         };
         this.audioElement.addEventListener('canplay', _onReady);
       }

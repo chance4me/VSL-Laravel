@@ -8,7 +8,7 @@ $fontStyles = require __DIR__ . '/../fontStyles.php';
  * Contains content for all Concern × Sun Sign combinations
  * Structure: [concern][sun_sign] => ['screen1' => [...], 'screen2' => [...]]
  * Each screen has 2 segments: yellowBig headline + italic body
- *
+ * 
  * Total combinations: 4 concerns × 12 Sun signs = 48
  * - 4 concerns: love, career, general, finance
  * - 12 Sun signs: Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces
@@ -324,8 +324,8 @@ return [
                     [
                         'text' => "But that's not how your system works.\nYou need emotional safety and belief.\nWhen love feels meaningful and mutual, connection flows.\nWhen illusion replaces reality, everything dissolves.",
                         'style' => $fontStyles['italic'],
-                    ],
-                ],
+            ],
+        ],
             ],
         ],
     ],
@@ -639,10 +639,10 @@ return [
                     [
                         'text' => "But that's not how your system works.\nYou need meaning to stay present.\nWhen work aligns with your values, creativity flows.\nWhen belief is lost, everything fades.",
                         'style' => $fontStyles['italic'],
-                    ],
-                ],
             ],
         ],
+            ],
+    ],
     ],
 
     'general' => [
@@ -954,10 +954,10 @@ return [
                     [
                         'text' => "But that's not how your system works.\nYou need meaning to stay present.\nWhen life feels purposeful, peace flows.\nWhen meaning fades, everything dissolves.",
                         'style' => $fontStyles['italic'],
-                    ],
-                ],
             ],
         ],
+            ],
+    ],
     ],
 
     'finance' => [
@@ -1269,8 +1269,8 @@ return [
                     [
                         'text' => "But that's not how your system works.\nYou need belief and reciprocity.\nWhen your work aligns with your values and support is mutual, money flows.\nWhen meaning is absent, everything dissolves.",
                         'style' => $fontStyles['italic'],
-                    ],
-                ],
+            ],
+        ],
             ],
         ],
     ],
