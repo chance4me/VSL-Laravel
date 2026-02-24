@@ -1744,86 +1744,658 @@ return [
     ],
     'scene5-concern' => [
         'screens' => [
-            // Screen 1: From CONCERN_FOCUS[concern]['screen1']
+            // Screen 1: CONCERN_FOCUS → [CONCERN] → screen1 (Introduction)
             [
                 'screenId' => 'screen-1',
                 'subtitle' => [
-                    'id' => 'subtitle-concern-focus-1',
-                    'dynamicContent' => [
-                        'type' => 'CONCERN_FOCUS',
-                        'key' => '[CONCERN]',
-                        'subKey' => 'screen1',
-                    ],
+                    'id' => 'subtitle-concern-1',
                     'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen1', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen1', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
             ],
-            // Screen 2: From CONCERN_FOCUS[concern]['screen2']
+            // Screen 2: CONCERN_FOCUS → [CONCERN] → screen2 (Why it matters)
             [
                 'screenId' => 'screen-2',
                 'subtitle' => [
-                    'id' => 'subtitle-concern-focus-2',
-                    'dynamicContent' => [
-                        'type' => 'CONCERN_FOCUS',
-                        'key' => '[CONCERN]',
-                        'subKey' => 'screen2',
+                    'id' => 'subtitle-concern-2',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen2', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen2', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
                 ],
             ],
-            // Screen 3: From CONCERN_SUN_BLOCK[concern][sun_sign]['screen1']
+            // Screen 3: CONCERN_SUN_BLOCK → [CONCERN] → [SUN_SIGN] → screen1 (SUN PSYCHOLOGY BLOCK - Part 1)
             [
                 'screenId' => 'screen-3',
                 'subtitle' => [
                     'id' => 'subtitle-concern-sun-1',
-                    'dynamicContent' => [
-                        'type' => 'CONCERN_SUN_BLOCK',
-                        'key' => '[CONCERN]',
-                        'subKey' => '[SUN_SIGN]',
-                        'subSubKey' => 'screen1',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernSunBlock',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['[SUN_SIGN]', 'screen1', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernSunBlock',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['[SUN_SIGN]', 'screen1', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
                 ],
             ],
-            // Screen 4: From CONCERN_SUN_BLOCK[concern][sun_sign]['screen2']
+            // Screen 4: CONCERN_SUN_BLOCK → [CONCERN] → [SUN_SIGN] → screen2 (SUN PSYCHOLOGY BLOCK - Part 2)
             [
                 'screenId' => 'screen-4',
                 'subtitle' => [
                     'id' => 'subtitle-concern-sun-2',
-                    'dynamicContent' => [
-                        'type' => 'CONCERN_SUN_BLOCK',
-                        'key' => '[CONCERN]',
-                        'subKey' => '[SUN_SIGN]',
-                        'subSubKey' => 'screen2',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernSunBlock',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['[SUN_SIGN]', 'screen2', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernSunBlock',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['[SUN_SIGN]', 'screen2', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
                 ],
             ],
-            // Screen 5: From CONCERN_MOON_BLOCK[concern][moon_element]['screen1']
+            // Screen 5: CONCERN_FOCUS → [CONCERN] → screen3 (Bridge: "tension isn't just mental – it's emotional")
             [
                 'screenId' => 'screen-5',
                 'subtitle' => [
-                    'id' => 'subtitle-concern-moon-1',
-                    'dynamicContent' => [
-                        'type' => 'CONCERN_MOON_BLOCK',
-                        'key' => '[CONCERN]',
-                        'subKey' => '[MOON_ELEMENT]',
-                        'subSubKey' => 'screen1',
+                    'id' => 'subtitle-concern-bridge-moon',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen3', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
                 ],
             ],
-            // Screen 6: From CONCERN_MOON_BLOCK[concern][moon_element]['screen2']
+            // Screen 6: CONCERN_MOON_BLOCK → [CONCERN] → [MOON_ELEMENT] → screen1 (MOON ELEMENT RESPONSE LINE)
             [
                 'screenId' => 'screen-6',
                 'subtitle' => [
-                    'id' => 'subtitle-concern-moon-2',
-                    'dynamicContent' => [
-                        'type' => 'CONCERN_MOON_BLOCK',
-                        'key' => '[CONCERN]',
-                        'subKey' => '[MOON_ELEMENT]',
-                        'subSubKey' => 'screen2',
+                    'id' => 'subtitle-concern-moon',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernMoonBlock',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['[MOON_ELEMENT]', 'screen1', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernMoonBlock',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['[MOON_ELEMENT]', 'screen1', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
                     ],
-                    'position' => 'bottom',
+                ],
+            ],
+            // Screen 7: CONCERN_FOCUS → [CONCERN] → screen4 (Emotional response after MOON)
+            [
+                'screenId' => 'screen-7',
+                'subtitle' => [
+                    'id' => 'subtitle-concern-response',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen4', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen4', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 8: CONCERN_FOCUS → [CONCERN] → screen5 (Deeper patterns / other placements)
+            [
+                'screenId' => 'screen-8',
+                'subtitle' => [
+                    'id' => 'subtitle-concern-deeper',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen5', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen5', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 9: CONCERN_FOCUS → [CONCERN] → screen6 (Surprise element)
+            [
+                'screenId' => 'screen-9',
+                'subtitle' => [
+                    'id' => 'subtitle-concern-surprise',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen6', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen6', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 10: CONCERN_FOCUS → [CONCERN] → screen7 (Evidence / hints)
+            [
+                'screenId' => 'screen-10',
+                'subtitle' => [
+                    'id' => 'subtitle-concern-hints',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen7', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen7', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            // Screen 11: CONCERN_FOCUS → [CONCERN] → screen8 (Closing)
+            [
+                'screenId' => 'screen-11',
+                'subtitle' => [
+                    'id' => 'subtitle-concern-closing',
+                    'position' => 'center',
+                    'layout' => [
+                        'type' => 'hero',
+                        'sections' => [
+                            [
+                                'id' => 'section-title',
+                                'position' => 'top',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['top' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen8', 'segments'],
+                                            'index' => 0,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => 'section-chart-image',
+                                'position' => 'center',
+                                'alignment' => 'center',
+                                'sectionType' => 'image',
+                                'imageUrl' => '[CHART_IMAGE]',
+                                'margin' => ['top' => '3rem'],
+                                'imageStyle' => [
+                                    'width' => '462px',
+                                    'height' => '462px',
+                                    'maxWidth' => '90vw',
+                                    'borderRadius' => '0.5rem',
+                                ],
+                            ],
+                            [
+                                'id' => 'section-description',
+                                'position' => 'bottom',
+                                'alignment' => 'center',
+                                'background' => false,
+                                'margin' => ['bottom' => '1.5rem'],
+                                'segments' => [
+                                    [
+                                        '_contentLibraryRef' => [
+                                            'variable' => 'concernFocus',
+                                            'key' => '[CONCERN]',
+                                            'path' => ['screen8', 'segments'],
+                                            'index' => 1,
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
                 ],
             ],
         ],

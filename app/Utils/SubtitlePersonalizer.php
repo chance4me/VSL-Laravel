@@ -611,9 +611,15 @@ class SubtitlePersonalizer
                                 $content = $library[$resolvedKey];
                                 
                                 // Navigate through the path (e.g., ['screen1', 'segments'])
+                                // Resolve placeholders in each path element
                                 foreach ($path as $pathKey) {
-                                    if (isset($content[$pathKey])) {
-                                        $content = $content[$pathKey];
+                                    $resolvedPathKey = str_replace(
+                                        ['[SUN_SIGN]', '[RISING_SIGN]', '[MOON_SIGN]', '[MOON_ELEMENT]', '[CONCERN]', '[FUSION_KEY]'],
+                                        [$sunSign, $risingSign, $moonSign, $moonElement, $concern, $fusionKey],
+                                        $pathKey
+                                    );
+                                    if (isset($content[$resolvedPathKey])) {
+                                        $content = $content[$resolvedPathKey];
                                     } else {
                                         $content = null;
                                         break;
