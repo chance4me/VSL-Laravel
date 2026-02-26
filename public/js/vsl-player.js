@@ -47,6 +47,7 @@ var VSLPlayer = /*#__PURE__*/function () {
     this.sceneManager = null;
     this.screenPreloader = null;
     this.backgroundMusic = null;
+    this.chartImageRotator = null;
     this.timeIntervalRef = null;
     this.sceneStartTimeRef = 0;
     this.sceneStartTotalTimeRef = 0;
@@ -86,6 +87,8 @@ var VSLPlayer = /*#__PURE__*/function () {
               this.sceneManager = new SceneManager(this);
               this.screenPreloader = new ScreenPreloader(this);
               this.backgroundMusic = new BackgroundMusic(this);
+              this.chartImageRotator = new ChartImageRotator(this);
+              this.chartImageRotator.init();
               _context.n = 2;
               return this.loadInitialData();
             case 2:
@@ -559,6 +562,30 @@ var VSLPlayer = /*#__PURE__*/function () {
         this.sceneManager.updateScenes();
       }
 
+      // Manage chart image rotator for Scene 1
+      if (this.chartImageRotator) {
+        var currentScene = this.scenes[this.currentScene];
+        var isScene1 = this.currentScene === 0 || (currentScene === null || currentScene === void 0 ? void 0 : currentScene.id) === 'scene1-opening';
+        var isScreen2 = this.currentScreen === 1; // screen-2 is index 1
+        var isScreen3 = this.currentScreen === 2; // screen-3 is index 2
+        var isScreen4 = this.currentScreen === 3; // screen-4 is index 3
+        var isScreen5 = this.currentScreen === 4; // screen-5 is index 4
+        var isScreen6 = this.currentScreen === 5; // screen-6 is index 5
+        var isAfterScreen6 = this.currentScreen > 5;
+        var isScene2 = this.currentScene === 1 || (currentScene === null || currentScene === void 0 ? void 0 : currentScene.id) === 'scene2-sun-sign';
+
+        // Start rotator on Scene 1 screen 2, keep it running through screens 2-5
+        if (isScene1 && (isScreen2 || isScreen3 || isScreen4 || isScreen5)) {
+          if (!this.chartImageRotator.isActive) {
+            this.chartImageRotator.start();
+          }
+        }
+        // Stop rotator when moving to screen 6 or Scene 2
+        else if (isScene1 && (isScreen6 || isAfterScreen6) || isScene2) {
+          this.chartImageRotator.stop();
+        }
+      }
+
       // Preload next screen images/videos when screen changes
       this.preloadNextScreenImages()["catch"](function (err) {
         console.warn('[VSLPlayer] Failed to preload next screen images:', err);
@@ -890,7 +917,9 @@ var SubtitleRenderer = /*#__PURE__*/function () {
 
       // Check if we're at Scene1 screen 6 - if so, keep it displayed even after audio ends
       var isScene1 = this.player.currentScene === 0 || (currentSceneData === null || currentSceneData === void 0 ? void 0 : currentSceneData.id) === 'scene1-opening';
+      var isScreen5 = this.player.currentScreen === 4 || (currentScreenData === null || currentScreenData === void 0 ? void 0 : currentScreenData.screenId) === 'screen-5';
       var isScreen6 = this.player.currentScreen === 5 || (currentScreenData === null || currentScreenData === void 0 ? void 0 : currentScreenData.screenId) === 'screen-6';
+      var isScene1Screen5 = isScene1 && isScreen5;
       var isScene1Screen6 = isScene1 && isScreen6;
 
       // Check if this is a noAudio screen (e.g., sales page) - render once, then preserve DOM for scrolling
@@ -907,6 +936,15 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       if (this.player.isPlaying && audioElement && !audioElement.paused) {
         var currentAudioTime = audioElement.currentTime;
         this.audioTimeRef = currentAudioTime;
+
+        // Check if we should fade out chart image 2 seconds before Scene 1 screen 5 ends
+        if (isScene1Screen5 && this.player.chartImageRotator) {
+          var timeRemaining = subtitle.endTime - currentAudioTime;
+          if (timeRemaining <= 2 && timeRemaining > 0) {
+            // Start fade out 2 seconds before end
+            this.player.chartImageRotator.startFadeOut();
+          }
+        }
         if (currentAudioTime >= subtitle.startTime && currentAudioTime <= subtitle.endTime) {
           var _this$displayedSubtit2;
           if (((_this$displayedSubtit2 = this.displayedSubtitle) === null || _this$displayedSubtit2 === void 0 ? void 0 : _this$displayedSubtit2.id) !== subtitle.id) {
@@ -1501,6 +1539,126 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       this.displayedSubtitle = null;
     }
   }]);
+}(); // Chart Image Rotator - Persistent rotating chart image for Scene 1
+var ChartImageRotator = /*#__PURE__*/function () {
+  function ChartImageRotator(player) {
+    _classCallCheck(this, ChartImageRotator);
+    this.player = player;
+    this.container = null;
+    this.imageEl = null;
+    this.isActive = false;
+    this.isFadingOut = false;
+  }
+  return _createClass(ChartImageRotator, [{
+    key: "init",
+    value: function init() {
+      var root = document.getElementById('vsl-player-root');
+      if (!root) {
+        console.error('[ChartImageRotator] Root element not found');
+        return;
+      }
+      this.container = document.createElement('div');
+      this.container.className = 'chart-image-rotator';
+      this.container.style.cssText = "\n            position: absolute;\n            inset: 0;\n            width: 100%;\n            height: 100%;\n            z-index: 15;\n            pointer-events: none;\n            display: flex;\n            align-items: center;\n            justify-content: center;\n        ";
+      root.appendChild(this.container);
+    }
+  }, {
+    key: "start",
+    value: function start() {
+      var _this$player$astrolog2,
+        _this13 = this;
+      if (this.isActive) return;
+      var imageUrl = (_this$player$astrolog2 = this.player.astrologyData) === null || _this$player$astrolog2 === void 0 ? void 0 : _this$player$astrolog2.chartImageUrl;
+      if (!imageUrl) {
+        console.warn('[ChartImageRotator] No chart image URL available');
+        return;
+      }
+      this.isActive = true;
+
+      // Create image element if it doesn't exist
+      if (!this.imageEl) {
+        this.imageEl = document.createElement('img');
+        this.imageEl.src = imageUrl;
+        this.imageEl.alt = 'Natal Chart';
+        this.imageEl.style.cssText = "\n                width: 462px;\n                height: 462px;\n                max-width: 90vw;\n                border-radius: 0.5rem;\n                object-fit: contain;\n                margin-top: 3rem;\n                animation: chart-rotate 20s linear infinite;\n                opacity: 0;\n                transition: opacity 0.5s ease-in-out;\n            ";
+        this.container.appendChild(this.imageEl);
+      } else {
+        // Show existing image and ensure animation continues
+        this.container.style.display = 'flex';
+        this.imageEl.style.animation = 'chart-rotate 20s linear infinite';
+        this.imageEl.style.opacity = '0';
+        this.imageEl.style.transition = 'opacity 0.5s ease-in-out';
+      }
+
+      // Fade in after 2 seconds
+      setTimeout(function () {
+        if (_this13.isActive && _this13.imageEl) {
+          _this13.imageEl.style.opacity = '1';
+        }
+      }, 2000);
+    }
+  }, {
+    key: "startFadeOut",
+    value: function startFadeOut() {
+      if (this.isFadingOut || !this.isActive) return;
+      this.isFadingOut = true;
+
+      // Fade out the image
+      if (this.imageEl) {
+        this.imageEl.style.transition = 'opacity 0.5s ease-in-out';
+        this.imageEl.style.opacity = '0';
+      }
+    }
+  }, {
+    key: "stop",
+    value: function stop() {
+      var _this14 = this;
+      if (!this.isActive) return;
+      this.isActive = false;
+
+      // If already fading out, just mark as inactive and let fade complete
+      if (this.isFadingOut) {
+        // The fade out is already in progress, just wait for it to complete
+        setTimeout(function () {
+          if (_this14.imageEl) {
+            _this14.imageEl.style.animation = 'none';
+          }
+          if (_this14.container) {
+            _this14.container.style.display = 'none';
+          }
+          _this14.isFadingOut = false;
+        }, 500);
+        return;
+      }
+
+      // Fade out the image if not already fading
+      if (this.imageEl) {
+        this.imageEl.style.transition = 'opacity 0.5s ease-in-out';
+        this.imageEl.style.opacity = '0';
+      }
+
+      // Hide container after fade out completes
+      setTimeout(function () {
+        if (_this14.imageEl) {
+          _this14.imageEl.style.animation = 'none';
+        }
+        if (_this14.container) {
+          _this14.container.style.display = 'none';
+        }
+        _this14.isFadingOut = false;
+      }, 500); // Wait for fade out to complete
+    }
+  }, {
+    key: "destroy",
+    value: function destroy() {
+      this.stop();
+      if (this.container && this.container.parentNode) {
+        this.container.parentNode.removeChild(this.container);
+      }
+      this.container = null;
+      this.imageEl = null;
+    }
+  }]);
 }(); // Scene Manager
 var SceneManager = /*#__PURE__*/function () {
   function SceneManager(player) {
@@ -1692,7 +1850,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
     key: "preloadRemainingScreens",
     value: function () {
       var _preloadRemainingScreens = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11() {
-        var _this13 = this;
+        var _this15 = this;
         var _iterator, _step, _loop, _t5;
         return _regenerator().w(function (_context12) {
           while (1) switch (_context12.p = _context12.n) {
@@ -1706,9 +1864,9 @@ var ScreenPreloader = /*#__PURE__*/function () {
                   while (1) switch (_context11.n) {
                     case 0:
                       item = _step.value;
-                      if (!_this13.loadedScreens.has("".concat(item.sceneId, "-").concat(item.screenId))) {
+                      if (!_this15.loadedScreens.has("".concat(item.sceneId, "-").concat(item.screenId))) {
                         // Don't await - let it preload in background
-                        _this13.preloadScreen(item.sceneId, item.screenId, item.subtitleText)["catch"](function (err) {
+                        _this15.preloadScreen(item.sceneId, item.screenId, item.subtitleText)["catch"](function (err) {
                           console.warn("[ScreenPreloader] Failed to preload ".concat(item.sceneId, "-").concat(item.screenId, ":"), err);
                         });
                       }
@@ -1751,19 +1909,19 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "buildPreloadQueue",
     value: function buildPreloadQueue() {
-      var _this14 = this;
+      var _this16 = this;
       this.preloadQueue = [];
       this.player.scenes.forEach(function (scene) {
         if (scene.screens) {
           scene.screens.forEach(function (screen) {
-            var _screen$subtitle4, _this14$player$subtit;
+            var _screen$subtitle4, _this16$player$subtit;
             var screenKey = "".concat(scene.id, "-").concat(screen.screenId);
-            if (_this14.loadedScreens.has(screenKey)) return;
-            var subtitleText = ((_screen$subtitle4 = screen.subtitle) === null || _screen$subtitle4 === void 0 ? void 0 : _screen$subtitle4.text) || ((_this14$player$subtit = _this14.player.subtitleContent) === null || _this14$player$subtit === void 0 || (_this14$player$subtit = _this14$player$subtit[scene.id]) === null || _this14$player$subtit === void 0 || (_this14$player$subtit = _this14$player$subtit.screens) === null || _this14$player$subtit === void 0 || (_this14$player$subtit = _this14$player$subtit.find(function (s) {
+            if (_this16.loadedScreens.has(screenKey)) return;
+            var subtitleText = ((_screen$subtitle4 = screen.subtitle) === null || _screen$subtitle4 === void 0 ? void 0 : _screen$subtitle4.text) || ((_this16$player$subtit = _this16.player.subtitleContent) === null || _this16$player$subtit === void 0 || (_this16$player$subtit = _this16$player$subtit[scene.id]) === null || _this16$player$subtit === void 0 || (_this16$player$subtit = _this16$player$subtit.screens) === null || _this16$player$subtit === void 0 || (_this16$player$subtit = _this16$player$subtit.find(function (s) {
               return s.screenId === screen.screenId;
-            })) === null || _this14$player$subtit === void 0 || (_this14$player$subtit = _this14$player$subtit.subtitle) === null || _this14$player$subtit === void 0 ? void 0 : _this14$player$subtit.text);
+            })) === null || _this16$player$subtit === void 0 || (_this16$player$subtit = _this16$player$subtit.subtitle) === null || _this16$player$subtit === void 0 ? void 0 : _this16$player$subtit.text);
             if (subtitleText && subtitleText.length <= 2000) {
-              _this14.preloadQueue.push({
+              _this16.preloadQueue.push({
                 sceneId: scene.id,
                 screenId: screen.screenId,
                 subtitleText: subtitleText
@@ -1965,20 +2123,20 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "preloadImage",
     value: function preloadImage(url) {
-      var _this15 = this;
+      var _this17 = this;
       if (!url || this.preloadedImages.has(url)) {
         return Promise.resolve();
       }
       return new Promise(function (resolve) {
         var img = new Image();
         img.onload = function () {
-          _this15.preloadedImages.add(url);
+          _this17.preloadedImages.add(url);
           console.log('[ScreenPreloader] Image preloaded:', url);
           resolve();
         };
         img.onerror = function (error) {
           console.warn('[ScreenPreloader] Image preload failed:', url, error);
-          _this15.preloadedImages.add(url); // Mark as attempted
+          _this17.preloadedImages.add(url); // Mark as attempted
           resolve(); // Resolve anyway to not block
         };
         img.src = url;
@@ -1989,7 +2147,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "preloadVideo",
     value: function preloadVideo(url) {
-      var _this16 = this;
+      var _this18 = this;
       if (!url) {
         return Promise.resolve();
       }
@@ -2020,7 +2178,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
         var onCanPlay = function onCanPlay() {
           if (!hasResolved) {
             hasResolved = true;
-            _this16.preloadedVideos.set(url, video);
+            _this18.preloadedVideos.set(url, video);
             console.log('[ScreenPreloader] Video preloaded (canplay):', url);
             cleanup();
             resolve();
@@ -2030,7 +2188,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
           // Video metadata and first frame loaded
           if (!hasResolved) {
             hasResolved = true;
-            _this16.preloadedVideos.set(url, video);
+            _this18.preloadedVideos.set(url, video);
             console.log('[ScreenPreloader] Video preloaded (loadeddata):', url);
             cleanup();
             resolve();
@@ -2058,7 +2216,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
         setTimeout(function () {
           if (!hasResolved) {
             hasResolved = true;
-            _this16.preloadedVideos.set(url, video);
+            _this18.preloadedVideos.set(url, video);
             console.log('[ScreenPreloader] Video preload timeout (partial):', url);
             cleanup();
             resolve();
@@ -2073,8 +2231,8 @@ var ScreenPreloader = /*#__PURE__*/function () {
     value: function () {
       var _preloadScreenImages = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(sceneId, screenId) {
         var _scene$screens3,
-          _this17 = this,
-          _this$player$astrolog2;
+          _this19 = this,
+          _this$player$astrolog3;
         var scene, screen, preloadPromises, _screen$mediaInfo, format, url, _screen$subtitle5;
         return _regenerator().w(function (_context14) {
           while (1) switch (_context14.n) {
@@ -2112,16 +2270,16 @@ var ScreenPreloader = /*#__PURE__*/function () {
                 if ((_screen$subtitle5 = screen.subtitle) !== null && _screen$subtitle5 !== void 0 && (_screen$subtitle5 = _screen$subtitle5.layout) !== null && _screen$subtitle5 !== void 0 && _screen$subtitle5.sections) {
                   screen.subtitle.layout.sections.forEach(function (section) {
                     if (section.sectionType === 'image' && section.imageUrl) {
-                      preloadPromises.push(_this17.preloadImage(section.imageUrl));
+                      preloadPromises.push(_this19.preloadImage(section.imageUrl));
                     } else if (section.sectionType === 'video' && section.videoUrl) {
-                      preloadPromises.push(_this17.preloadVideo(section.videoUrl));
+                      preloadPromises.push(_this19.preloadVideo(section.videoUrl));
                     }
                   });
                 }
               }
 
               // Also preload chart image if used
-              if ((_this$player$astrolog2 = this.player.astrologyData) !== null && _this$player$astrolog2 !== void 0 && _this$player$astrolog2.chartImageUrl) {
+              if ((_this$player$astrolog3 = this.player.astrologyData) !== null && _this$player$astrolog3 !== void 0 && _this$player$astrolog3.chartImageUrl) {
                 preloadPromises.push(this.preloadImage(this.player.astrologyData.chartImageUrl));
               }
               _context14.n = 3;
@@ -2153,7 +2311,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
   return _createClass(BackgroundMusic, [{
     key: "init",
     value: function init() {
-      var _this18 = this;
+      var _this20 = this;
       this.audioElement = document.createElement('audio');
       this.audioElement.src = '/audio/background-music.mp3';
       this.audioElement.preload = 'auto';
@@ -2164,19 +2322,19 @@ var BackgroundMusic = /*#__PURE__*/function () {
 
       // Add error event listener
       this.audioElement.addEventListener('error', function (e) {
-        var _this18$audioElement$, _this18$audioElement$2;
+        var _this20$audioElement$, _this20$audioElement$2;
         console.error('[BackgroundMusic] Audio error:', {
           error: e,
-          errorCode: (_this18$audioElement$ = _this18.audioElement.error) === null || _this18$audioElement$ === void 0 ? void 0 : _this18$audioElement$.code,
-          errorMessage: (_this18$audioElement$2 = _this18.audioElement.error) === null || _this18$audioElement$2 === void 0 ? void 0 : _this18$audioElement$2.message,
-          networkState: _this18.audioElement.networkState,
-          readyState: _this18.audioElement.readyState,
-          src: _this18.audioElement.src
+          errorCode: (_this20$audioElement$ = _this20.audioElement.error) === null || _this20$audioElement$ === void 0 ? void 0 : _this20$audioElement$.code,
+          errorMessage: (_this20$audioElement$2 = _this20.audioElement.error) === null || _this20$audioElement$2 === void 0 ? void 0 : _this20$audioElement$2.message,
+          networkState: _this20.audioElement.networkState,
+          readyState: _this20.audioElement.readyState,
+          src: _this20.audioElement.src
         });
 
         // Check for common error codes
-        if (_this18.audioElement.error) {
-          switch (_this18.audioElement.error.code) {
+        if (_this20.audioElement.error) {
+          switch (_this20.audioElement.error.code) {
             case 1:
               // MEDIA_ERR_ABORTED
               console.error('[BackgroundMusic] Media loading aborted');
@@ -2206,10 +2364,10 @@ var BackgroundMusic = /*#__PURE__*/function () {
       });
       this.audioElement.addEventListener('canplay', function () {
         console.log('[BackgroundMusic] Audio can play');
-        _this18.isReady = true;
+        _this20.isReady = true;
         // Try to play automatically when ready
-        if (!_this18.hasStarted) {
-          _this18.play();
+        if (!_this20.hasStarted) {
+          _this20.play();
         }
       });
       this.audioElement.addEventListener('canplaythrough', function () {
@@ -2223,9 +2381,9 @@ var BackgroundMusic = /*#__PURE__*/function () {
 
       // Listen for user interaction to unblock autoplay if blocked
       var startOnInteraction = function startOnInteraction() {
-        if (!_this18.hasStarted && _this18.isReady && _this18.autoplayBlocked) {
+        if (!_this20.hasStarted && _this20.isReady && _this20.autoplayBlocked) {
           console.log('[BackgroundMusic] User interaction detected, attempting to play');
-          _this18.play();
+          _this20.play();
         }
       };
 
@@ -2249,7 +2407,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
   }, {
     key: "play",
     value: function play() {
-      var _this19 = this;
+      var _this21 = this;
       if (!this.audioElement) {
         console.error('[BackgroundMusic] Audio element not initialized');
         return;
@@ -2268,28 +2426,28 @@ var BackgroundMusic = /*#__PURE__*/function () {
       if (playPromise !== undefined) {
         playPromise.then(function () {
           console.log('[BackgroundMusic] ✅ Playing successfully');
-          _this19.hasStarted = true;
-          _this19.autoplayBlocked = false;
+          _this21.hasStarted = true;
+          _this21.autoplayBlocked = false;
         })["catch"](function (error) {
           console.warn('[BackgroundMusic] ❌ Play failed:', error);
 
           // Try muted playback as fallback (many browsers allow muted autoplay)
           if (error.name === 'NotAllowedError') {
             console.log('[BackgroundMusic] Trying muted playback as fallback...');
-            var originalVolume = _this19.audioElement.volume;
-            _this19.audioElement.muted = true;
-            _this19.audioElement.volume = 0;
-            var mutedPlayPromise = _this19.audioElement.play();
+            var originalVolume = _this21.audioElement.volume;
+            _this21.audioElement.muted = true;
+            _this21.audioElement.volume = 0;
+            var mutedPlayPromise = _this21.audioElement.play();
             if (mutedPlayPromise !== undefined) {
               mutedPlayPromise.then(function () {
                 console.log('[BackgroundMusic] ✅ Playing muted (will unmute after user interaction)');
-                _this19.hasStarted = true;
-                _this19.autoplayBlocked = true; // Still marked as blocked so we can unmute later
+                _this21.hasStarted = true;
+                _this21.autoplayBlocked = true; // Still marked as blocked so we can unmute later
 
                 // Unmute on user interaction
                 var unmuteOnInteraction = function unmuteOnInteraction() {
-                  _this19.audioElement.muted = false;
-                  _this19.audioElement.volume = originalVolume;
+                  _this21.audioElement.muted = false;
+                  _this21.audioElement.volume = originalVolume;
                   console.log('[BackgroundMusic] Unmuted after user interaction');
                 };
                 document.addEventListener('click', unmuteOnInteraction, {
@@ -2302,9 +2460,9 @@ var BackgroundMusic = /*#__PURE__*/function () {
                 });
               })["catch"](function (mutedError) {
                 console.warn('[BackgroundMusic] Even muted playback failed:', mutedError);
-                _this19.autoplayBlocked = true;
-                _this19.audioElement.muted = false;
-                _this19.audioElement.volume = originalVolume;
+                _this21.autoplayBlocked = true;
+                _this21.audioElement.muted = false;
+                _this21.audioElement.volume = originalVolume;
                 console.warn('[BackgroundMusic] Music will start after user interaction.');
               });
             }
@@ -2312,7 +2470,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
             console.error('[BackgroundMusic] Audio format not supported by browser');
           } else {
             console.error('[BackgroundMusic] Unknown play error:', error);
-            _this19.autoplayBlocked = true;
+            _this21.autoplayBlocked = true;
           }
         });
       } else {
@@ -2349,7 +2507,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
   }, {
     key: "start",
     value: function start() {
-      var _this20 = this;
+      var _this22 = this;
       if (this.hasStarted) {
         console.log('[BackgroundMusic] Already started');
         return;
@@ -2361,10 +2519,10 @@ var BackgroundMusic = /*#__PURE__*/function () {
         // Audio still loading, wait for it to be ready
         console.log('[BackgroundMusic] Audio not ready yet, waiting...');
         var _onReady = function onReady() {
-          if (!_this20.hasStarted) {
-            _this20.play();
+          if (!_this22.hasStarted) {
+            _this22.play();
           }
-          _this20.audioElement.removeEventListener('canplay', _onReady);
+          _this22.audioElement.removeEventListener('canplay', _onReady);
         };
         this.audioElement.addEventListener('canplay', _onReady);
       }

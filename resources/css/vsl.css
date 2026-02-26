@@ -175,6 +175,32 @@
     transition: opacity 0.5s ease-in-out;
 }
 
+/* Chart Image Rotator */
+.chart-image-rotator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-image-rotator img {
+    will-change: transform;
+}
+
+@keyframes chart-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 /* Play/Pause button styles */
 .vsl-play-pause-btn {
     background-color: rgba(0, 0, 0, 0.8);

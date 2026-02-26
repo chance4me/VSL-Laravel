@@ -105,20 +105,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -163,20 +149,6 @@ return [
                                         'text' => "Reflects \n how you show up to the world,",
                                         'style' => $fontStyles['big'],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -232,20 +204,6 @@ return [
                                         'text' => "and each one reveals a different layer of who you are.",
                                         'style' => $fontStyles['big'],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -313,20 +271,6 @@ return [
                                         'text' => "you’ll also discover how the other planets\nand placements influence your big 3, ",
                                         'style' => $fontStyles['big'],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -513,20 +457,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -585,20 +515,6 @@ return [
                                             'index' => 1, // Get second segment
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -663,20 +579,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -724,20 +626,6 @@ return [
                                             'index' => 0, // Get first segment
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -798,20 +686,6 @@ return [
                                             'index' => 1, // Get second segment
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -875,20 +749,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -942,20 +802,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -999,20 +845,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -1053,20 +885,6 @@ return [
                                             'index' => 0,
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -1127,20 +945,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -1190,20 +994,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -1250,20 +1040,6 @@ return [
                                             'index' => 0,
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -1381,20 +1157,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -1443,20 +1205,6 @@ return [
                                             'index' => 0, // Get first segment
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -1511,20 +1259,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -1573,20 +1307,6 @@ return [
                                             'index' => 0, // Get first segment
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -1641,20 +1361,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -1702,20 +1408,6 @@ return [
                                             'index' => 0, // Get first segment
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -1772,20 +1464,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -1830,20 +1508,6 @@ return [
                                             'index' => 0,
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -1894,20 +1558,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -1952,20 +1602,6 @@ return [
                                             'index' => 0,
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -2060,20 +1696,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -2118,20 +1740,6 @@ return [
                                             'index' => 0,
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -2182,20 +1790,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -2240,20 +1834,6 @@ return [
                                             'index' => 0,
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -2304,20 +1884,6 @@ return [
                                 ],
                             ],
                             [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
-                                ],
-                            ],
-                            [
                                 'id' => 'section-description',
                                 'position' => 'bottom',
                                 'alignment' => 'center',
@@ -2362,20 +1928,6 @@ return [
                                             'index' => 0,
                                         ],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [
@@ -2473,20 +2025,6 @@ return [
                                         'text' => " right now.",
                                         'style' => $fontStyles['yellowBig'],
                                     ],
-                                ],
-                            ],
-                            [
-                                'id' => 'section-chart-image',
-                                'position' => 'center',
-                                'alignment' => 'center',
-                                'sectionType' => 'image',
-                                'imageUrl' => '[CHART_IMAGE]',
-                                'margin' => ['top' => '3rem'],
-                                'imageStyle' => [
-                                    'width' => '462px',
-                                    'height' => '462px',
-                                    'maxWidth' => '90vw',
-                                    'borderRadius' => '0.5rem',
                                 ],
                             ],
                             [

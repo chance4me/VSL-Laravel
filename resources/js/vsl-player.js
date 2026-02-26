@@ -17,6 +17,7 @@ class VSLPlayer {
         this.sceneManager = null;
         this.screenPreloader = null;
         this.backgroundMusic = null;
+        this.chartImageRotator = null;
         
         this.timeIntervalRef = null;
         this.sceneStartTimeRef = 0;
@@ -51,6 +52,8 @@ class VSLPlayer {
         this.sceneManager = new SceneManager(this);
         this.screenPreloader = new ScreenPreloader(this);
         this.backgroundMusic = new BackgroundMusic(this);
+        this.chartImageRotator = new ChartImageRotator(this);
+        this.chartImageRotator.init();
 
         await this.loadInitialData();
     }
@@ -369,6 +372,30 @@ class VSLPlayer {
             this.sceneManager.updateScenes();
         }
         
+        // Manage chart image rotator for Scene 1
+        if (this.chartImageRotator) {
+            const currentScene = this.scenes[this.currentScene];
+            const isScene1 = this.currentScene === 0 || currentScene?.id === 'scene1-opening';
+            const isScreen2 = this.currentScreen === 1; // screen-2 is index 1
+            const isScreen3 = this.currentScreen === 2; // screen-3 is index 2
+            const isScreen4 = this.currentScreen === 3; // screen-4 is index 3
+            const isScreen5 = this.currentScreen === 4; // screen-5 is index 4
+            const isScreen6 = this.currentScreen === 5; // screen-6 is index 5
+            const isAfterScreen6 = this.currentScreen > 5;
+            const isScene2 = this.currentScene === 1 || currentScene?.id === 'scene2-sun-sign';
+            
+            // Start rotator on Scene 1 screen 2, keep it running through screens 2-5
+            if (isScene1 && (isScreen2 || isScreen3 || isScreen4 || isScreen5)) {
+                if (!this.chartImageRotator.isActive) {
+                    this.chartImageRotator.start();
+                }
+            }
+            // Stop rotator when moving to screen 6 or Scene 2
+            else if ((isScene1 && (isScreen6 || isAfterScreen6)) || isScene2) {
+                this.chartImageRotator.stop();
+            }
+        }
+        
         // Preload next screen images/videos when screen changes
         this.preloadNextScreenImages().catch(err => {
             console.warn('[VSLPlayer] Failed to preload next screen images:', err);
@@ -645,7 +672,9 @@ class SubtitleRenderer {
         
         // Check if we're at Scene1 screen 6 - if so, keep it displayed even after audio ends
         const isScene1 = this.player.currentScene === 0 || currentSceneData?.id === 'scene1-opening';
+        const isScreen5 = this.player.currentScreen === 4 || currentScreenData?.screenId === 'screen-5';
         const isScreen6 = this.player.currentScreen === 5 || currentScreenData?.screenId === 'screen-6';
+        const isScene1Screen5 = isScene1 && isScreen5;
         const isScene1Screen6 = isScene1 && isScreen6;
         
         // Check if this is a noAudio screen (e.g., sales page) - render once, then preserve DOM for scrolling
@@ -662,6 +691,15 @@ class SubtitleRenderer {
         if (this.player.isPlaying && audioElement && !audioElement.paused) {
             const currentAudioTime = audioElement.currentTime;
             this.audioTimeRef = currentAudioTime;
+            
+            // Check if we should fade out chart image 2 seconds before Scene 1 screen 5 ends
+            if (isScene1Screen5 && this.player.chartImageRotator) {
+                const timeRemaining = subtitle.endTime - currentAudioTime;
+                if (timeRemaining <= 2 && timeRemaining > 0) {
+                    // Start fade out 2 seconds before end
+                    this.player.chartImageRotator.startFadeOut();
+                }
+            }
             
             if (currentAudioTime >= subtitle.startTime && currentAudioTime <= subtitle.endTime) {
                 if (this.displayedSubtitle?.id !== subtitle.id) {
@@ -1227,6 +1265,143 @@ class SubtitleRenderer {
             }
         }
         this.displayedSubtitle = null;
+    }
+}
+
+// Chart Image Rotator - Persistent rotating chart image for Scene 1
+class ChartImageRotator {
+    constructor(player) {
+        this.player = player;
+        this.container = null;
+        this.imageEl = null;
+        this.isActive = false;
+        this.isFadingOut = false;
+    }
+
+    init() {
+        const root = document.getElementById('vsl-player-root');
+        if (!root) {
+            console.error('[ChartImageRotator] Root element not found');
+            return;
+        }
+
+        this.container = document.createElement('div');
+        this.container.className = 'chart-image-rotator';
+        this.container.style.cssText = `
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 15;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        `;
+        root.appendChild(this.container);
+    }
+
+    start() {
+        if (this.isActive) return;
+
+        const imageUrl = this.player.astrologyData?.chartImageUrl;
+        if (!imageUrl) {
+            console.warn('[ChartImageRotator] No chart image URL available');
+            return;
+        }
+
+        this.isActive = true;
+
+        // Create image element if it doesn't exist
+        if (!this.imageEl) {
+            this.imageEl = document.createElement('img');
+            this.imageEl.src = imageUrl;
+            this.imageEl.alt = 'Natal Chart';
+            this.imageEl.style.cssText = `
+                width: 462px;
+                height: 462px;
+                max-width: 90vw;
+                border-radius: 0.5rem;
+                object-fit: contain;
+                margin-top: 3rem;
+                animation: chart-rotate 20s linear infinite;
+                opacity: 0;
+                transition: opacity 0.5s ease-in-out;
+            `;
+            this.container.appendChild(this.imageEl);
+        } else {
+            // Show existing image and ensure animation continues
+            this.container.style.display = 'flex';
+            this.imageEl.style.animation = 'chart-rotate 20s linear infinite';
+            this.imageEl.style.opacity = '0';
+            this.imageEl.style.transition = 'opacity 0.5s ease-in-out';
+        }
+
+        // Fade in after 2 seconds
+        setTimeout(() => {
+            if (this.isActive && this.imageEl) {
+                this.imageEl.style.opacity = '1';
+            }
+        }, 2000);
+    }
+
+    startFadeOut() {
+        if (this.isFadingOut || !this.isActive) return;
+
+        this.isFadingOut = true;
+
+        // Fade out the image
+        if (this.imageEl) {
+            this.imageEl.style.transition = 'opacity 0.5s ease-in-out';
+            this.imageEl.style.opacity = '0';
+        }
+    }
+
+    stop() {
+        if (!this.isActive) return;
+
+        this.isActive = false;
+
+        // If already fading out, just mark as inactive and let fade complete
+        if (this.isFadingOut) {
+            // The fade out is already in progress, just wait for it to complete
+            setTimeout(() => {
+                if (this.imageEl) {
+                    this.imageEl.style.animation = 'none';
+                }
+                if (this.container) {
+                    this.container.style.display = 'none';
+                }
+                this.isFadingOut = false;
+            }, 500);
+            return;
+        }
+
+        // Fade out the image if not already fading
+        if (this.imageEl) {
+            this.imageEl.style.transition = 'opacity 0.5s ease-in-out';
+            this.imageEl.style.opacity = '0';
+        }
+        
+        // Hide container after fade out completes
+        setTimeout(() => {
+            if (this.imageEl) {
+                this.imageEl.style.animation = 'none';
+            }
+            if (this.container) {
+                this.container.style.display = 'none';
+            }
+            this.isFadingOut = false;
+        }, 500); // Wait for fade out to complete
+    }
+
+    destroy() {
+        this.stop();
+        if (this.container && this.container.parentNode) {
+            this.container.parentNode.removeChild(this.container);
+        }
+        this.container = null;
+        this.imageEl = null;
     }
 }
 
