@@ -954,9 +954,14 @@ class SubtitleRenderer {
             width: videoStyle.width || '600px',
             height: videoStyle.height || '600px',
             maxWidth: videoStyle.maxWidth || '90vw',
+            maxHeight: videoStyle.maxHeight || 'none',
+            minWidth: videoStyle.minWidth || 'none',
+            minHeight: videoStyle.minHeight || 'none',
             borderRadius: videoStyle.borderRadius || '0.5rem',
             objectFit: 'contain',
             boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+            opacity: section.fadeIn ? '0' : '1',
+            transition: section.fadeIn ? 'opacity 0.5s ease-in-out' : 'none',
         }).map(([k, v]) => `${k}: ${v}`).join('; ');
         
         // Check if video is preloaded
@@ -977,6 +982,27 @@ class SubtitleRenderer {
         video.autoplay = section.autoplay !== false; // Default to autoplay
         video.playsInline = true;
         video.controls = section.controls || false;
+        
+        // Handle fade-in with delay
+        if (section.fadeIn && section.fadeInDelay) {
+            setTimeout(() => {
+                if (video && video.parentNode) {
+                    video.style.opacity = '1';
+                }
+            }, section.fadeInDelay);
+        } else if (section.fadeIn) {
+            // Fade in immediately if no delay specified
+            setTimeout(() => {
+                if (video && video.parentNode) {
+                    video.style.opacity = '1';
+                }
+            }, 100);
+        }
+        
+        // Keep video visible after it ends (don't hide it)
+        video.addEventListener('ended', () => {
+            // Video stays visible - do nothing
+        }, { once: true });
         
         return video;
     }
@@ -1202,6 +1228,12 @@ class SubtitleRenderer {
         else if (style.fontWeight === 'medium') css['font-weight'] = '500';
         else if (style.fontWeight) css['font-weight'] = style.fontWeight;
         
+        // Add text-stroke for thicker appearance (for big and yellowBig fonts)
+        if (style.textStroke && style.textStrokeColor) {
+            css['-webkit-text-stroke'] = `${style.textStroke} ${style.textStrokeColor}`;
+            css['text-stroke'] = `${style.textStroke} ${style.textStrokeColor}`;
+        }
+        
         if (style.fontStyle === 'italic') css['font-style'] = 'italic';
         
         return css;
@@ -1318,9 +1350,12 @@ class ChartImageRotator {
             this.imageEl.src = imageUrl;
             this.imageEl.alt = 'Natal Chart';
             this.imageEl.style.cssText = `
-                width: 462px;
-                height: 462px;
+                width: min(40vw, 462px);
+                height: auto;
                 max-width: 90vw;
+                max-height: 50vh;
+                min-width: 200px;
+                min-height: 200px;
                 border-radius: 0.5rem;
                 object-fit: contain;
                 margin-top: 3rem;

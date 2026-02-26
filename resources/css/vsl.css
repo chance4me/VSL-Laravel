@@ -190,6 +190,13 @@
 
 .chart-image-rotator img {
     will-change: transform;
+    /* Responsive sizing */
+    width: min(40vw, 462px);
+    height: auto;
+    max-width: 90vw;
+    max-height: 50vh;
+    min-width: 200px;
+    min-height: 200px;
 }
 
 @keyframes chart-rotate {
@@ -543,5 +550,14 @@
     .sp-cta-button {
         font-size: 0.85rem;
         padding: 0.9rem 1.5rem;
+    }
+
+    /* Chart image rotator mobile */
+    .chart-image-rotator img {
+        width: min(60vw, 462px);
+        min-width: 150px;
+        min-height: 150px;
+        max-height: 40vh;
+        margin-top: 2rem;
     }
 }

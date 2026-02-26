@@ -324,10 +324,19 @@ class SubtitlePersonalizer
                 $updated['imageUrl'] = $astrologyData['chartImageUrl'] ?? $section['imageUrl'];
             }
             
-            // Handle video URL placeholder
-            if (isset($section['videoUrl']) && strpos($section['videoUrl'], '[VIDEO_PLACEHOLDER]') !== false) {
-                // Replace video placeholder if needed (can be extended later)
-                $updated['videoUrl'] = $section['videoUrl'];
+            // Handle video URL placeholder with [CONCERN]
+            if (isset($section['videoUrl']) && strpos($section['videoUrl'], '[CONCERN]') !== false) {
+                // Normalize concern value to match video file names
+                $normalizedConcern = strtolower($concern);
+                // Map "career" to "work" for video file naming
+                if ($normalizedConcern === 'career') {
+                    $normalizedConcern = 'work';
+                }
+                // Ensure it's one of: love, work, general, finance
+                if (!in_array($normalizedConcern, ['love', 'work', 'general', 'finance'])) {
+                    $normalizedConcern = 'general'; // Default fallback
+                }
+                $updated['videoUrl'] = str_replace('[CONCERN]', $normalizedConcern, $section['videoUrl']);
             }
 
             return $updated;

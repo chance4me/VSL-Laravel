@@ -21,18 +21,22 @@ $strongGlow = '0 2px 8px rgba(0,0,0,0.8), 0 0 6px rgba(255, 255, 255, 0.25), 0 0
 $yellowBig = [
     'color' => $yellowColor,
     'fontSize' => '2.75rem',
-    'fontWeight' => 'bold',
+    'fontWeight' => '900', // Black/heaviest weight for maximum thickness
     'textShadow' => $strongGlow,
     'fontFamily' => $fontFamily,
+    'textStroke' => '1.5px', // Thicker stroke to make text appear much thicker
+    'textStrokeColor' => $yellowColor,
 ];
 
 // 2. big - Large white text with strong glow
 $big = [
     'color' => $whiteColor,
     'fontSize' => '2.75rem',
-    'fontWeight' => 'normal',
+    'fontWeight' => '900', // Black/heaviest weight for maximum thickness
     'textShadow' => $strongGlow,
     'fontFamily' => $fontFamily,
+    'textStroke' => '1.5px', // Thicker stroke to make text appear much thicker
+    'textStrokeColor' => $whiteColor,
 ];
 
 // 3. yellowNormal - Normal size yellow text with faint glow

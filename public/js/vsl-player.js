@@ -1227,9 +1227,14 @@ var SubtitleRenderer = /*#__PURE__*/function () {
         width: videoStyle.width || '600px',
         height: videoStyle.height || '600px',
         maxWidth: videoStyle.maxWidth || '90vw',
+        maxHeight: videoStyle.maxHeight || 'none',
+        minWidth: videoStyle.minWidth || 'none',
+        minHeight: videoStyle.minHeight || 'none',
         borderRadius: videoStyle.borderRadius || '0.5rem',
         objectFit: 'contain',
-        boxShadow: '0 20px 60px rgba(0,0,0,0.5)'
+        boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+        opacity: section.fadeIn ? '0' : '1',
+        transition: section.fadeIn ? 'opacity 0.5s ease-in-out' : 'none'
       }).map(function (_ref20) {
         var _ref21 = _slicedToArray(_ref20, 2),
           k = _ref21[0],
@@ -1252,6 +1257,29 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       video.autoplay = section.autoplay !== false; // Default to autoplay
       video.playsInline = true;
       video.controls = section.controls || false;
+
+      // Handle fade-in with delay
+      if (section.fadeIn && section.fadeInDelay) {
+        setTimeout(function () {
+          if (video && video.parentNode) {
+            video.style.opacity = '1';
+          }
+        }, section.fadeInDelay);
+      } else if (section.fadeIn) {
+        // Fade in immediately if no delay specified
+        setTimeout(function () {
+          if (video && video.parentNode) {
+            video.style.opacity = '1';
+          }
+        }, 100);
+      }
+
+      // Keep video visible after it ends (don't hide it)
+      video.addEventListener('ended', function () {
+        // Video stays visible - do nothing
+      }, {
+        once: true
+      });
       return video;
     }
 
@@ -1475,6 +1503,12 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       if (style.fontSize) css['font-size'] = style.fontSize;
       if (style.fontFamily) css['font-family'] = style.fontFamily;
       if (style.fontWeight === 'bold') css['font-weight'] = '700';else if (style.fontWeight === 'semibold') css['font-weight'] = '600';else if (style.fontWeight === 'medium') css['font-weight'] = '500';else if (style.fontWeight) css['font-weight'] = style.fontWeight;
+
+      // Add text-stroke for thicker appearance (for big and yellowBig fonts)
+      if (style.textStroke && style.textStrokeColor) {
+        css['-webkit-text-stroke'] = "".concat(style.textStroke, " ").concat(style.textStrokeColor);
+        css['text-stroke'] = "".concat(style.textStroke, " ").concat(style.textStrokeColor);
+      }
       if (style.fontStyle === 'italic') css['font-style'] = 'italic';
       return css;
     }
@@ -1580,7 +1614,7 @@ var ChartImageRotator = /*#__PURE__*/function () {
         this.imageEl = document.createElement('img');
         this.imageEl.src = imageUrl;
         this.imageEl.alt = 'Natal Chart';
-        this.imageEl.style.cssText = "\n                width: 462px;\n                height: 462px;\n                max-width: 90vw;\n                border-radius: 0.5rem;\n                object-fit: contain;\n                margin-top: 3rem;\n                animation: chart-rotate 20s linear infinite;\n                opacity: 0;\n                transition: opacity 0.5s ease-in-out;\n            ";
+        this.imageEl.style.cssText = "\n                width: min(40vw, 462px);\n                height: auto;\n                max-width: 90vw;\n                max-height: 50vh;\n                min-width: 200px;\n                min-height: 200px;\n                border-radius: 0.5rem;\n                object-fit: contain;\n                margin-top: 3rem;\n                animation: chart-rotate 20s linear infinite;\n                opacity: 0;\n                transition: opacity 0.5s ease-in-out;\n            ";
         this.container.appendChild(this.imageEl);
       } else {
         // Show existing image and ensure animation continues
