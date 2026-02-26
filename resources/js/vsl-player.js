@@ -560,6 +560,8 @@ class SubtitleRenderer {
         this.displayedSubtitle = null;
         this.lastSubtitleIdRef = null;
         this.audioTimeRef = 0;
+        this.isTransitioning = false;
+        this.fadeTimeout = null;
         
         this.init();
     }
@@ -573,7 +575,7 @@ class SubtitleRenderer {
         
         this.container = document.createElement('div');
         this.container.className = 'subtitle-container';
-        this.container.style.cssText = 'position: absolute; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none;';
+        this.container.style.cssText = 'position: absolute; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; opacity: 1;';
         root.appendChild(this.container);
         
         // Event delegation for button clicks (e.g. "LET'S GET STARTED" on Scene1 screen 6)
@@ -677,7 +679,11 @@ class SubtitleRenderer {
             }
         } else if (this.displayedSubtitle?.id === subtitle.id) {
             // Keep displaying if already shown (especially for Scene1 screen 6)
-            this.render();
+            // On Scene1 screen 6, don't re-render if already displayed to avoid fade transition
+            if (!isScene1Screen6) {
+                this.render();
+            }
+            // Otherwise, just keep it displayed without re-rendering
         } else if (isScene1Screen6) {
             // If we're at Scene1 screen 6, render it even if not playing
             this.displayedSubtitle = subtitle;
@@ -688,6 +694,46 @@ class SubtitleRenderer {
     }
 
     render() {
+        if (!this.displayedSubtitle || !this.container) return;
+
+        // Check if there's existing content to fade out
+        const hasExistingContent = this.container.children.length > 0;
+        
+        // Cancel any pending transition
+        if (this.fadeTimeout) {
+            clearTimeout(this.fadeTimeout);
+            this.fadeTimeout = null;
+        }
+        
+        if (hasExistingContent) {
+            // Fade out existing content first
+            this.isTransitioning = true;
+            this.container.style.opacity = '0';
+            
+            // After fade out completes, render new content and fade in
+            this.fadeTimeout = setTimeout(() => {
+                this.renderContent();
+                // Force reflow to ensure new content is rendered before fade in
+                this.container.offsetHeight;
+                this.container.style.opacity = '1';
+                
+                // Reset transition flag after fade in completes
+                this.fadeTimeout = setTimeout(() => {
+                    this.isTransitioning = false;
+                    this.fadeTimeout = null;
+                }, 500);
+            }, 500); // Wait for fade out to complete (0.5s)
+        } else {
+            // No existing content - render and fade in immediately
+            this.renderContent();
+            this.container.style.opacity = '0';
+            // Force reflow
+            this.container.offsetHeight;
+            this.container.style.opacity = '1';
+        }
+    }
+
+    renderContent() {
         if (!this.displayedSubtitle || !this.container) return;
 
         this.container.innerHTML = '';
@@ -1151,8 +1197,34 @@ class SubtitleRenderer {
 
     clear() {
         if (this.container) {
-            this.container.innerHTML = '';
-            this.container.style.pointerEvents = 'none';
+            // Cancel any pending render transitions
+            if (this.fadeTimeout) {
+                clearTimeout(this.fadeTimeout);
+                this.fadeTimeout = null;
+            }
+            
+            // Check if there's content to fade out
+            const hasContent = this.container.children.length > 0;
+            
+            if (hasContent) {
+                // Fade out before clearing
+                this.isTransitioning = true;
+                this.container.style.opacity = '0';
+                
+                // Clear after fade out completes
+                this.fadeTimeout = setTimeout(() => {
+                    this.container.innerHTML = '';
+                    this.container.style.pointerEvents = 'none';
+                    this.container.style.opacity = '1'; // Reset for next render
+                    this.isTransitioning = false;
+                    this.fadeTimeout = null;
+                }, 500); // Wait for fade out to complete (0.5s)
+            } else {
+                // No content - clear immediately
+                this.container.innerHTML = '';
+                this.container.style.pointerEvents = 'none';
+                this.container.style.opacity = '1'; // Reset for next render
+            }
         }
         this.displayedSubtitle = null;
     }

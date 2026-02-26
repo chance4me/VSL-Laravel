@@ -786,6 +786,8 @@ var SubtitleRenderer = /*#__PURE__*/function () {
     this.displayedSubtitle = null;
     this.lastSubtitleIdRef = null;
     this.audioTimeRef = 0;
+    this.isTransitioning = false;
+    this.fadeTimeout = null;
     this.init();
   }
   return _createClass(SubtitleRenderer, [{
@@ -799,7 +801,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       }
       this.container = document.createElement('div');
       this.container.className = 'subtitle-container';
-      this.container.style.cssText = 'position: absolute; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none;';
+      this.container.style.cssText = 'position: absolute; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; opacity: 1;';
       root.appendChild(this.container);
 
       // Event delegation for button clicks (e.g. "LET'S GET STARTED" on Scene1 screen 6)
@@ -922,7 +924,11 @@ var SubtitleRenderer = /*#__PURE__*/function () {
         }
       } else if (((_this$displayedSubtit3 = this.displayedSubtitle) === null || _this$displayedSubtit3 === void 0 ? void 0 : _this$displayedSubtit3.id) === subtitle.id) {
         // Keep displaying if already shown (especially for Scene1 screen 6)
-        this.render();
+        // On Scene1 screen 6, don't re-render if already displayed to avoid fade transition
+        if (!isScene1Screen6) {
+          this.render();
+        }
+        // Otherwise, just keep it displayed without re-rendering
       } else if (isScene1Screen6) {
         // If we're at Scene1 screen 6, render it even if not playing
         this.displayedSubtitle = subtitle;
@@ -934,8 +940,49 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "render",
     value: function render() {
+      var _this7 = this;
+      if (!this.displayedSubtitle || !this.container) return;
+
+      // Check if there's existing content to fade out
+      var hasExistingContent = this.container.children.length > 0;
+
+      // Cancel any pending transition
+      if (this.fadeTimeout) {
+        clearTimeout(this.fadeTimeout);
+        this.fadeTimeout = null;
+      }
+      if (hasExistingContent) {
+        // Fade out existing content first
+        this.isTransitioning = true;
+        this.container.style.opacity = '0';
+
+        // After fade out completes, render new content and fade in
+        this.fadeTimeout = setTimeout(function () {
+          _this7.renderContent();
+          // Force reflow to ensure new content is rendered before fade in
+          _this7.container.offsetHeight;
+          _this7.container.style.opacity = '1';
+
+          // Reset transition flag after fade in completes
+          _this7.fadeTimeout = setTimeout(function () {
+            _this7.isTransitioning = false;
+            _this7.fadeTimeout = null;
+          }, 500);
+        }, 500); // Wait for fade out to complete (0.5s)
+      } else {
+        // No existing content - render and fade in immediately
+        this.renderContent();
+        this.container.style.opacity = '0';
+        // Force reflow
+        this.container.offsetHeight;
+        this.container.style.opacity = '1';
+      }
+    }
+  }, {
+    key: "renderContent",
+    value: function renderContent() {
       var _this$displayedSubtit4,
-        _this7 = this;
+        _this8 = this;
       if (!this.displayedSubtitle || !this.container) return;
       this.container.innerHTML = '';
 
@@ -959,9 +1006,9 @@ var SubtitleRenderer = /*#__PURE__*/function () {
           return 0;
         });
         sortedSections.forEach(function (section) {
-          var sectionEl = _this7.renderSection(section);
+          var sectionEl = _this8.renderSection(section);
           if (sectionEl) {
-            _this7.container.appendChild(sectionEl);
+            _this8.container.appendChild(sectionEl);
           }
         });
 
@@ -1068,12 +1115,12 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "renderTextSection",
     value: function renderTextSection(section) {
-      var _this8 = this;
+      var _this9 = this;
       var hasBackground = section.background !== false;
       var alignment = section.alignment || 'center';
       var html = '<div style="line-height: 1.4; text-align: ' + alignment + ';">';
       (section.segments || []).forEach(function (segment) {
-        var style = _this8.getSegmentStyle(segment.style, segment.elementType);
+        var style = _this9.getSegmentStyle(segment.style, segment.elementType);
         var styleStr = Object.entries(style).map(function (_ref16) {
           var _ref17 = _slicedToArray(_ref16, 2),
             k = _ref17[0],
@@ -1174,13 +1221,13 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "renderSalesPageLayout",
     value: function renderSalesPageLayout(layout) {
-      var _this9 = this;
+      var _this0 = this;
       var scrollContainer = document.createElement('div');
       scrollContainer.className = 'sales-page-scroll';
       var inner = document.createElement('div');
       inner.className = 'sales-page-inner';
       (layout.sections || []).forEach(function (section) {
-        var el = _this9.renderSalesPageSection(section);
+        var el = _this0.renderSalesPageSection(section);
         if (el) inner.appendChild(el);
       });
       scrollContainer.appendChild(inner);
@@ -1236,7 +1283,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "renderCtaCardSection",
     value: function renderCtaCardSection(section) {
-      var _this0 = this;
+      var _this1 = this;
       var card = document.createElement('div');
       card.className = 'sp-cta-card';
 
@@ -1257,7 +1304,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
       (section.segments || []).forEach(function (seg) {
         var _seg$style, _seg$style2, _seg$style3;
         if (!seg.text) return;
-        var style = _this0.getSegmentStyle(seg.style);
+        var style = _this1.getSegmentStyle(seg.style);
         var styleStr = Object.entries(style).map(function (_ref22) {
           var _ref23 = _slicedToArray(_ref22, 2),
             k = _ref23[0],
@@ -1279,12 +1326,12 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "renderGuaranteeCardSection",
     value: function renderGuaranteeCardSection(section) {
-      var _this1 = this;
+      var _this10 = this;
       var card = document.createElement('div');
       card.className = 'sp-guarantee-card';
       (section.segments || []).forEach(function (seg) {
         if (!seg.text) return;
-        var style = _this1.getSegmentStyle(seg.style);
+        var style = _this10.getSegmentStyle(seg.style);
         var styleStr = Object.entries(style).map(function (_ref24) {
           var _ref25 = _slicedToArray(_ref24, 2),
             k = _ref25[0],
@@ -1314,7 +1361,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "renderFinalCtaSection",
     value: function renderFinalCtaSection(section) {
-      var _this10 = this;
+      var _this11 = this;
       var wrap = document.createElement('div');
       wrap.className = 'sp-final-cta';
       (section.segments || []).forEach(function (seg) {
@@ -1327,7 +1374,7 @@ var SubtitleRenderer = /*#__PURE__*/function () {
           btn.style.pointerEvents = 'auto';
           wrap.appendChild(btn);
         } else {
-          var style = _this10.getSegmentStyle(seg.style);
+          var style = _this11.getSegmentStyle(seg.style);
           var styleStr = Object.entries(style).map(function (_ref26) {
             var _ref27 = _slicedToArray(_ref26, 2),
               k = _ref27[0],
@@ -1421,9 +1468,35 @@ var SubtitleRenderer = /*#__PURE__*/function () {
   }, {
     key: "clear",
     value: function clear() {
+      var _this12 = this;
       if (this.container) {
-        this.container.innerHTML = '';
-        this.container.style.pointerEvents = 'none';
+        // Cancel any pending render transitions
+        if (this.fadeTimeout) {
+          clearTimeout(this.fadeTimeout);
+          this.fadeTimeout = null;
+        }
+
+        // Check if there's content to fade out
+        var hasContent = this.container.children.length > 0;
+        if (hasContent) {
+          // Fade out before clearing
+          this.isTransitioning = true;
+          this.container.style.opacity = '0';
+
+          // Clear after fade out completes
+          this.fadeTimeout = setTimeout(function () {
+            _this12.container.innerHTML = '';
+            _this12.container.style.pointerEvents = 'none';
+            _this12.container.style.opacity = '1'; // Reset for next render
+            _this12.isTransitioning = false;
+            _this12.fadeTimeout = null;
+          }, 500); // Wait for fade out to complete (0.5s)
+        } else {
+          // No content - clear immediately
+          this.container.innerHTML = '';
+          this.container.style.pointerEvents = 'none';
+          this.container.style.opacity = '1'; // Reset for next render
+        }
       }
       this.displayedSubtitle = null;
     }
@@ -1619,7 +1692,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
     key: "preloadRemainingScreens",
     value: function () {
       var _preloadRemainingScreens = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11() {
-        var _this11 = this;
+        var _this13 = this;
         var _iterator, _step, _loop, _t5;
         return _regenerator().w(function (_context12) {
           while (1) switch (_context12.p = _context12.n) {
@@ -1633,9 +1706,9 @@ var ScreenPreloader = /*#__PURE__*/function () {
                   while (1) switch (_context11.n) {
                     case 0:
                       item = _step.value;
-                      if (!_this11.loadedScreens.has("".concat(item.sceneId, "-").concat(item.screenId))) {
+                      if (!_this13.loadedScreens.has("".concat(item.sceneId, "-").concat(item.screenId))) {
                         // Don't await - let it preload in background
-                        _this11.preloadScreen(item.sceneId, item.screenId, item.subtitleText)["catch"](function (err) {
+                        _this13.preloadScreen(item.sceneId, item.screenId, item.subtitleText)["catch"](function (err) {
                           console.warn("[ScreenPreloader] Failed to preload ".concat(item.sceneId, "-").concat(item.screenId, ":"), err);
                         });
                       }
@@ -1678,19 +1751,19 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "buildPreloadQueue",
     value: function buildPreloadQueue() {
-      var _this12 = this;
+      var _this14 = this;
       this.preloadQueue = [];
       this.player.scenes.forEach(function (scene) {
         if (scene.screens) {
           scene.screens.forEach(function (screen) {
-            var _screen$subtitle4, _this12$player$subtit;
+            var _screen$subtitle4, _this14$player$subtit;
             var screenKey = "".concat(scene.id, "-").concat(screen.screenId);
-            if (_this12.loadedScreens.has(screenKey)) return;
-            var subtitleText = ((_screen$subtitle4 = screen.subtitle) === null || _screen$subtitle4 === void 0 ? void 0 : _screen$subtitle4.text) || ((_this12$player$subtit = _this12.player.subtitleContent) === null || _this12$player$subtit === void 0 || (_this12$player$subtit = _this12$player$subtit[scene.id]) === null || _this12$player$subtit === void 0 || (_this12$player$subtit = _this12$player$subtit.screens) === null || _this12$player$subtit === void 0 || (_this12$player$subtit = _this12$player$subtit.find(function (s) {
+            if (_this14.loadedScreens.has(screenKey)) return;
+            var subtitleText = ((_screen$subtitle4 = screen.subtitle) === null || _screen$subtitle4 === void 0 ? void 0 : _screen$subtitle4.text) || ((_this14$player$subtit = _this14.player.subtitleContent) === null || _this14$player$subtit === void 0 || (_this14$player$subtit = _this14$player$subtit[scene.id]) === null || _this14$player$subtit === void 0 || (_this14$player$subtit = _this14$player$subtit.screens) === null || _this14$player$subtit === void 0 || (_this14$player$subtit = _this14$player$subtit.find(function (s) {
               return s.screenId === screen.screenId;
-            })) === null || _this12$player$subtit === void 0 || (_this12$player$subtit = _this12$player$subtit.subtitle) === null || _this12$player$subtit === void 0 ? void 0 : _this12$player$subtit.text);
+            })) === null || _this14$player$subtit === void 0 || (_this14$player$subtit = _this14$player$subtit.subtitle) === null || _this14$player$subtit === void 0 ? void 0 : _this14$player$subtit.text);
             if (subtitleText && subtitleText.length <= 2000) {
-              _this12.preloadQueue.push({
+              _this14.preloadQueue.push({
                 sceneId: scene.id,
                 screenId: screen.screenId,
                 subtitleText: subtitleText
@@ -1892,20 +1965,20 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "preloadImage",
     value: function preloadImage(url) {
-      var _this13 = this;
+      var _this15 = this;
       if (!url || this.preloadedImages.has(url)) {
         return Promise.resolve();
       }
       return new Promise(function (resolve) {
         var img = new Image();
         img.onload = function () {
-          _this13.preloadedImages.add(url);
+          _this15.preloadedImages.add(url);
           console.log('[ScreenPreloader] Image preloaded:', url);
           resolve();
         };
         img.onerror = function (error) {
           console.warn('[ScreenPreloader] Image preload failed:', url, error);
-          _this13.preloadedImages.add(url); // Mark as attempted
+          _this15.preloadedImages.add(url); // Mark as attempted
           resolve(); // Resolve anyway to not block
         };
         img.src = url;
@@ -1916,7 +1989,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
   }, {
     key: "preloadVideo",
     value: function preloadVideo(url) {
-      var _this14 = this;
+      var _this16 = this;
       if (!url) {
         return Promise.resolve();
       }
@@ -1947,7 +2020,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
         var onCanPlay = function onCanPlay() {
           if (!hasResolved) {
             hasResolved = true;
-            _this14.preloadedVideos.set(url, video);
+            _this16.preloadedVideos.set(url, video);
             console.log('[ScreenPreloader] Video preloaded (canplay):', url);
             cleanup();
             resolve();
@@ -1957,7 +2030,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
           // Video metadata and first frame loaded
           if (!hasResolved) {
             hasResolved = true;
-            _this14.preloadedVideos.set(url, video);
+            _this16.preloadedVideos.set(url, video);
             console.log('[ScreenPreloader] Video preloaded (loadeddata):', url);
             cleanup();
             resolve();
@@ -1985,7 +2058,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
         setTimeout(function () {
           if (!hasResolved) {
             hasResolved = true;
-            _this14.preloadedVideos.set(url, video);
+            _this16.preloadedVideos.set(url, video);
             console.log('[ScreenPreloader] Video preload timeout (partial):', url);
             cleanup();
             resolve();
@@ -2000,7 +2073,7 @@ var ScreenPreloader = /*#__PURE__*/function () {
     value: function () {
       var _preloadScreenImages = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(sceneId, screenId) {
         var _scene$screens3,
-          _this15 = this,
+          _this17 = this,
           _this$player$astrolog2;
         var scene, screen, preloadPromises, _screen$mediaInfo, format, url, _screen$subtitle5;
         return _regenerator().w(function (_context14) {
@@ -2039,9 +2112,9 @@ var ScreenPreloader = /*#__PURE__*/function () {
                 if ((_screen$subtitle5 = screen.subtitle) !== null && _screen$subtitle5 !== void 0 && (_screen$subtitle5 = _screen$subtitle5.layout) !== null && _screen$subtitle5 !== void 0 && _screen$subtitle5.sections) {
                   screen.subtitle.layout.sections.forEach(function (section) {
                     if (section.sectionType === 'image' && section.imageUrl) {
-                      preloadPromises.push(_this15.preloadImage(section.imageUrl));
+                      preloadPromises.push(_this17.preloadImage(section.imageUrl));
                     } else if (section.sectionType === 'video' && section.videoUrl) {
-                      preloadPromises.push(_this15.preloadVideo(section.videoUrl));
+                      preloadPromises.push(_this17.preloadVideo(section.videoUrl));
                     }
                   });
                 }
@@ -2080,7 +2153,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
   return _createClass(BackgroundMusic, [{
     key: "init",
     value: function init() {
-      var _this16 = this;
+      var _this18 = this;
       this.audioElement = document.createElement('audio');
       this.audioElement.src = '/audio/background-music.mp3';
       this.audioElement.preload = 'auto';
@@ -2091,19 +2164,19 @@ var BackgroundMusic = /*#__PURE__*/function () {
 
       // Add error event listener
       this.audioElement.addEventListener('error', function (e) {
-        var _this16$audioElement$, _this16$audioElement$2;
+        var _this18$audioElement$, _this18$audioElement$2;
         console.error('[BackgroundMusic] Audio error:', {
           error: e,
-          errorCode: (_this16$audioElement$ = _this16.audioElement.error) === null || _this16$audioElement$ === void 0 ? void 0 : _this16$audioElement$.code,
-          errorMessage: (_this16$audioElement$2 = _this16.audioElement.error) === null || _this16$audioElement$2 === void 0 ? void 0 : _this16$audioElement$2.message,
-          networkState: _this16.audioElement.networkState,
-          readyState: _this16.audioElement.readyState,
-          src: _this16.audioElement.src
+          errorCode: (_this18$audioElement$ = _this18.audioElement.error) === null || _this18$audioElement$ === void 0 ? void 0 : _this18$audioElement$.code,
+          errorMessage: (_this18$audioElement$2 = _this18.audioElement.error) === null || _this18$audioElement$2 === void 0 ? void 0 : _this18$audioElement$2.message,
+          networkState: _this18.audioElement.networkState,
+          readyState: _this18.audioElement.readyState,
+          src: _this18.audioElement.src
         });
 
         // Check for common error codes
-        if (_this16.audioElement.error) {
-          switch (_this16.audioElement.error.code) {
+        if (_this18.audioElement.error) {
+          switch (_this18.audioElement.error.code) {
             case 1:
               // MEDIA_ERR_ABORTED
               console.error('[BackgroundMusic] Media loading aborted');
@@ -2133,10 +2206,10 @@ var BackgroundMusic = /*#__PURE__*/function () {
       });
       this.audioElement.addEventListener('canplay', function () {
         console.log('[BackgroundMusic] Audio can play');
-        _this16.isReady = true;
+        _this18.isReady = true;
         // Try to play automatically when ready
-        if (!_this16.hasStarted) {
-          _this16.play();
+        if (!_this18.hasStarted) {
+          _this18.play();
         }
       });
       this.audioElement.addEventListener('canplaythrough', function () {
@@ -2150,9 +2223,9 @@ var BackgroundMusic = /*#__PURE__*/function () {
 
       // Listen for user interaction to unblock autoplay if blocked
       var startOnInteraction = function startOnInteraction() {
-        if (!_this16.hasStarted && _this16.isReady && _this16.autoplayBlocked) {
+        if (!_this18.hasStarted && _this18.isReady && _this18.autoplayBlocked) {
           console.log('[BackgroundMusic] User interaction detected, attempting to play');
-          _this16.play();
+          _this18.play();
         }
       };
 
@@ -2176,7 +2249,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
   }, {
     key: "play",
     value: function play() {
-      var _this17 = this;
+      var _this19 = this;
       if (!this.audioElement) {
         console.error('[BackgroundMusic] Audio element not initialized');
         return;
@@ -2195,28 +2268,28 @@ var BackgroundMusic = /*#__PURE__*/function () {
       if (playPromise !== undefined) {
         playPromise.then(function () {
           console.log('[BackgroundMusic] ✅ Playing successfully');
-          _this17.hasStarted = true;
-          _this17.autoplayBlocked = false;
+          _this19.hasStarted = true;
+          _this19.autoplayBlocked = false;
         })["catch"](function (error) {
           console.warn('[BackgroundMusic] ❌ Play failed:', error);
 
           // Try muted playback as fallback (many browsers allow muted autoplay)
           if (error.name === 'NotAllowedError') {
             console.log('[BackgroundMusic] Trying muted playback as fallback...');
-            var originalVolume = _this17.audioElement.volume;
-            _this17.audioElement.muted = true;
-            _this17.audioElement.volume = 0;
-            var mutedPlayPromise = _this17.audioElement.play();
+            var originalVolume = _this19.audioElement.volume;
+            _this19.audioElement.muted = true;
+            _this19.audioElement.volume = 0;
+            var mutedPlayPromise = _this19.audioElement.play();
             if (mutedPlayPromise !== undefined) {
               mutedPlayPromise.then(function () {
                 console.log('[BackgroundMusic] ✅ Playing muted (will unmute after user interaction)');
-                _this17.hasStarted = true;
-                _this17.autoplayBlocked = true; // Still marked as blocked so we can unmute later
+                _this19.hasStarted = true;
+                _this19.autoplayBlocked = true; // Still marked as blocked so we can unmute later
 
                 // Unmute on user interaction
                 var unmuteOnInteraction = function unmuteOnInteraction() {
-                  _this17.audioElement.muted = false;
-                  _this17.audioElement.volume = originalVolume;
+                  _this19.audioElement.muted = false;
+                  _this19.audioElement.volume = originalVolume;
                   console.log('[BackgroundMusic] Unmuted after user interaction');
                 };
                 document.addEventListener('click', unmuteOnInteraction, {
@@ -2229,9 +2302,9 @@ var BackgroundMusic = /*#__PURE__*/function () {
                 });
               })["catch"](function (mutedError) {
                 console.warn('[BackgroundMusic] Even muted playback failed:', mutedError);
-                _this17.autoplayBlocked = true;
-                _this17.audioElement.muted = false;
-                _this17.audioElement.volume = originalVolume;
+                _this19.autoplayBlocked = true;
+                _this19.audioElement.muted = false;
+                _this19.audioElement.volume = originalVolume;
                 console.warn('[BackgroundMusic] Music will start after user interaction.');
               });
             }
@@ -2239,7 +2312,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
             console.error('[BackgroundMusic] Audio format not supported by browser');
           } else {
             console.error('[BackgroundMusic] Unknown play error:', error);
-            _this17.autoplayBlocked = true;
+            _this19.autoplayBlocked = true;
           }
         });
       } else {
@@ -2276,7 +2349,7 @@ var BackgroundMusic = /*#__PURE__*/function () {
   }, {
     key: "start",
     value: function start() {
-      var _this18 = this;
+      var _this20 = this;
       if (this.hasStarted) {
         console.log('[BackgroundMusic] Already started');
         return;
@@ -2288,10 +2361,10 @@ var BackgroundMusic = /*#__PURE__*/function () {
         // Audio still loading, wait for it to be ready
         console.log('[BackgroundMusic] Audio not ready yet, waiting...');
         var _onReady = function onReady() {
-          if (!_this18.hasStarted) {
-            _this18.play();
+          if (!_this20.hasStarted) {
+            _this20.play();
           }
-          _this18.audioElement.removeEventListener('canplay', _onReady);
+          _this20.audioElement.removeEventListener('canplay', _onReady);
         };
         this.audioElement.addEventListener('canplay', _onReady);
       }
