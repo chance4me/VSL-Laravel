@@ -1435,6 +1435,8 @@ var SceneManager = /*#__PURE__*/function () {
     this.player = player;
     this.container = null;
     this.isTransitioning = false;
+    this.videoEl = null; // Store video element to reuse
+
     this.init();
   }
   return _createClass(SceneManager, [{
@@ -1449,6 +1451,16 @@ var SceneManager = /*#__PURE__*/function () {
       this.container.className = 'scene-manager';
       this.container.style.cssText = 'position: relative; width: 100%; height: 100vh; overflow: hidden;';
       root.appendChild(this.container);
+
+      // Create video element once - it will persist across screen changes
+      this.videoEl = document.createElement('video');
+      this.videoEl.src = '/images/backgrounds/main-background.webm';
+      this.videoEl.loop = true;
+      this.videoEl.autoplay = true;
+      this.videoEl.muted = true;
+      this.videoEl.playsInline = true;
+      this.videoEl.style.cssText = "\n            position: absolute;\n            inset: 0;\n            width: 100%;\n            height: 100%;\n            object-fit: cover;\n            object-position: center;\n            z-index: 0;\n        ";
+      this.container.appendChild(this.videoEl);
       this.updateScenes();
     }
   }, {
@@ -1457,12 +1469,17 @@ var SceneManager = /*#__PURE__*/function () {
       if (!this.container) return;
       var currentScene = this.player.scenes[this.player.currentScene];
       if (!currentScene) return;
-      this.container.innerHTML = '';
+
+      // Remove only the scene container, not the video element
+      var existingSceneEl = this.container.querySelector('.scene-container');
+      if (existingSceneEl) {
+        existingSceneEl.remove();
+      }
       var sceneEl = document.createElement('div');
       sceneEl.className = 'scene-container';
-      sceneEl.style.cssText = "\n            position: absolute;\n            inset: 0;\n            width: 100%;\n            height: 100%;\n            background-image: url('/images/backgrounds/main-background.jpg');\n            background-size: cover;\n            background-position: center;\n            background-repeat: no-repeat;\n        ";
+      sceneEl.style.cssText = "\n            position: absolute;\n            inset: 0;\n            width: 100%;\n            height: 100%;\n        ";
       var overlay = document.createElement('div');
-      overlay.style.cssText = 'position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.4);';
+      overlay.style.cssText = 'position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.4); z-index: 1;';
       sceneEl.appendChild(overlay);
 
       // Play/Pause button - HIDDEN
